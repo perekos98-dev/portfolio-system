@@ -1,35 +1,68 @@
-import { LabelList } from "@/components/LabelList";
-
-const groups = [
-  { title: "Tools", items: ["Figma", "AI Tools"] },
-  { title: "Focus", items: ["UI/UX Design", "Web Design", "Mobile Design"] },
+const directions = [
+  { number: "01", title: "UI/UX Design", text: "Clear flows, wireframes and a UI kit." },
+  { number: "02", title: "Web Design", text: "Websites with a strong visual concept." },
+  { number: "03", title: "Mobile Design", text: "App screens easy to use every day." },
 ];
 
-// A thin line at the top of the content box, then the caption, the heading and the groups.
-// Narrow screens: everything in one column.
-// From 1024 px: a three-column grid. The caption and the heading take the left two thirds, the groups
-// the right third. Both columns sit at the bottom of the row (self-end), so the bottom edge of the
-// groups lines up with the bottom edge of the heading whichever column is taller.
+const tools = ["Figma", "Claude", "Claude Code", "ChatGPT", "Midjourney"];
+
+// A band in the accent colour from edge to edge of the screen: <main> is a full-width grid column,
+// so the section itself is as wide as the screen and carries the background; the content inside
+// is limited to max-w-page.
+// Order: caption, manifesto, then the directions and the tools. On narrow screens the directions
+// come first (order); from 1024 px the tools take the left third, the directions the right two thirds.
+// On the accent background only text-canvas and text-accent-soft are used. accent-soft is for large
+// text only (the manifesto words): on accent it is just under AA for small text, so captions stay canvas.
 export function SkillsSection() {
   return (
-    <section id="skills" aria-labelledby="skills-heading" className="mt-section scroll-mt-8">
-      <div className="mx-auto w-full max-w-page px-4 md:px-8">
-        <div className="flex flex-col gap-8 border-t border-line pt-8 lg:grid lg:grid-cols-3">
-          <div className="flex flex-col gap-4 lg:col-span-2 lg:self-end">
-            <p className="text-caption uppercase text-ink-muted">01 — Skills</p>
-            <h2 id="skills-heading" className="text-heading font-normal text-ink xl:text-display">
-              Skills.
-              <br />
-              Tools. Focus.
-            </h2>
-          </div>
-          <div className="flex flex-col gap-6 lg:self-end">
-            {groups.map((group) => (
-              <div key={group.title} className="flex flex-col gap-2">
-                <h3 className="text-caption uppercase text-ink-muted">{group.title}</h3>
-                <LabelList items={group.items} label={group.title} />
-              </div>
+    <section
+      id="skills"
+      aria-labelledby="skills-heading"
+      className="mt-section scroll-mt-8 bg-accent text-canvas"
+    >
+      <div className="mx-auto flex w-full max-w-page flex-col gap-8 px-4 py-6 md:px-8 md:py-8">
+        <h2 id="skills-heading" className="flex items-center gap-2 text-caption uppercase">
+          <span className="border border-canvas px-2">01</span>
+          <span aria-hidden="true">—</span>
+          Skills
+        </h2>
+
+        <p className="text-lead font-normal uppercase md:text-heading lg:text-justify">
+          UI/UX, <span className="text-accent-soft">web</span> and{" "}
+          <span className="text-accent-soft">mobile design</span> built in Figma and{" "}
+          <span className="text-accent-soft">AI tools</span> to make products that are clear,{" "}
+          <span className="text-accent-soft">useful</span> and easy to use.
+        </p>
+
+        <div className="flex flex-col gap-8 lg:grid lg:grid-cols-3">
+          <ul className="order-1 lg:order-2 lg:col-span-2">
+            {directions.map((item) => (
+              <li
+                key={item.number}
+                className="flex flex-col gap-2 border-t border-canvas py-4 md:grid md:grid-cols-6 md:items-baseline md:gap-4 md:py-6"
+              >
+                <span className="text-caption md:col-span-1">{item.number}</span>
+                <h3 className="text-lead font-semibold md:col-span-2">{item.title}</h3>
+                <p className="text-caption md:col-span-3">{item.text}</p>
+              </li>
             ))}
+          </ul>
+
+          <div className="order-2 flex flex-col gap-4 lg:order-1 lg:col-span-1">
+            <p className="text-caption md:text-justify md:hyphens-auto">
+              Figma for interfaces. Claude, ChatGPT and Midjourney for ideas, texts and visuals.
+              Claude Code turns designs into live sites.
+            </p>
+            <ul aria-label="Tools" className="flex flex-wrap gap-2">
+              {tools.map((tool) => (
+                <li
+                  key={tool}
+                  className="rounded-control border border-canvas px-3 py-2 text-caption"
+                >
+                  {tool}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

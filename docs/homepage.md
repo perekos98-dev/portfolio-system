@@ -32,14 +32,23 @@
 
 ## 3. Навички — `skills`
 
-**Зміст:** зверху тонка лінія `border-t border-line` (у межах ширини контенту). Підпис «01 — Skills» (`text-caption`, `ink-muted`, великими літерами), заголовок `h2` «Skills. / Tools. Focus.» з розривом рядка після «Skills.» (`font-normal`; `text-heading`, на 1440 `text-display`). Дві групи: назва групи — `h3` (`text-caption`, `ink-muted`, великими літерами), під нею `LabelList`. Tools: Figma, AI Tools. Focus: UI/UX Design, Web Design, Mobile Design.
+**Зміст:** смуга `bg-accent` на всю ширину екрана (фон на самій `section`, контент усередині в `max-w-page`, `px-4 md:px-8`, `py-6 md:py-8`). На смузі лише `text-canvas` і `text-accent-soft`; `accent-soft` тільки на великому тексті (слова маніфесту), дрібний текст `canvas`: контраст `accent-soft` на `accent` трохи нижчий за AA для дрібного тексту.
 
-- **375:** підпис, заголовок, під ними групи одна під одною.
-- **768:** підпис, заголовок, під ними групи одна під одною.
-- **1024:** підпис і заголовок ліворуч (дві третини), групи праворуч (третина) одна під одною; нижній край груп на одному рівні з нижнім краєм заголовка.
-- **1440:** як на 1024, заголовок `text-display`.
+1. `h2` «01 — Skills»: `text-caption`, великими літерами, «01» у тонкій рамці `border border-canvas`.
+2. Маніфест (абзац, `font-normal`, великими літерами): «UI/UX, web and mobile design built in Figma and AI tools to make products that are clear, useful and easy to use.»; слова «web», «mobile design», «AI tools», «useful» — `text-accent-soft`.
+3. Напрямки (список): три рядки з лінією `border-t border-canvas` зверху, `py-4` (з 768 `py-6`). У рядку номер (`text-caption`), назва `h3` (`text-lead`, `font-semibold`), опис (`text-caption`): 01 UI/UX Design — «Clear flows, wireframes and a UI kit.»; 02 Web Design — «Websites with a strong visual concept.»; 03 Mobile Design — «App screens easy to use every day.»
+4. Інструменти: абзац «Figma for interfaces. Claude, ChatGPT and Midjourney for ideas, texts and visuals. Claude Code turns designs into live sites.» (`text-caption`), під ним мітки-капсули Figma, Claude, Claude Code, ChatGPT, Midjourney (звичайна розмітка `li`: `border border-canvas rounded-control px-3 py-2`, `text-caption`, `flex-wrap gap-2`; не інтерактивні).
 
-**Компоненти:** `LabelList` для кожної групи.
+Про конкретні проєкти в секції нічого немає: кейсів ще нема.
+
+- **375:** одна колонка: підпис, маніфест `text-lead`, напрямки (номер, назва, опис стовпчиком), потім інструменти. Звичайне вирівнювання тексту.
+- **768:** одна колонка, маніфест `text-heading`; рядок напрямку — сітка на 6 (номер 1, назва 2, опис 3); абзац інструментів `text-justify` з `hyphens-auto` (мова з `lang="en"` на `html`). Напрямки над інструментами.
+- **1024:** маніфест `text-justify`. Під ним сітка на 3 колонки: інструменти ліворуч (третина), напрямки праворуч (дві третини).
+- **1440:** як на 1024.
+
+**Відступ від першого екрана:** `mt-section` на всіх ширинах. Візуально до кнопки «Contact Me» ще додається нижній відступ першого екрана (`pb-4`, з 768 `pb-8`) у `HeroSection`; він лишається, щоб кнопка не стояла впритул до краю першого екрана. Окремого компактного відступу для 375 у системі немає.
+
+**Компоненти:** немає, розмітка на токенах.
 
 ## 4. Про мене — `about`
 
@@ -97,6 +106,6 @@
 
 ## Зроблено в секції «Навички»
 
-- Підпис «01 — Skills», заголовок «Skills. Tools. Focus.» (`font-normal`), групи Tools і Focus з `LabelList`, лінія `border-line` зверху.
-- 1024+: сітка на три колонки, підпис і заголовок у двох лівих, групи в правій; обидві колонки притиснуті донизу (`self-end`), тож низ груп і низ заголовка на одній лінії незалежно від того, яка колонка вища.
+- Секцію перероблено на смугу `accent` на всю ширину: підпис, маніфест, напрямки й інструменти. Групи Tools/Focus і `LabelList` із секції прибрано.
+- `page.tsx` не змінювався: `main` уже займає всю ширину, тож фон стоїть на `section`.
 - Перевірено на 375, 768, 1024, 1440: горизонтальної прокрутки немає, нічого не налазить.
