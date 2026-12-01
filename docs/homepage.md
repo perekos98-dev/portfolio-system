@@ -83,8 +83,9 @@
 - **`TextLink`** — новий компонент посилання зі станами default, hover, focus; історія й docs у Storybook. Для email біля форми й посилань футера.
 - **`FormField`** — багаторядковий варіант і проп підказки під полем; оновити історію й docs. На кроці форми.
 
-## Що змінити в поточному коді
+## Зроблено в каркасі сторінки
 
-- Меню: Works (`#cases`) замінити на Skills (`#skills`); лишаються About і Contact.
-- `header` отримує `id="nav"`, секція першого екрана — `id="hero"`.
-- `HeroActions`: прибрати «View My Work», «Contact Me» перевести на `primary`.
+- Меню: Skills (`#skills`), About (`#about`), Contact (`#contact`).
+- Кожна секція — компонент у `src/components/sections/` з id з опису; нові секції поки лише із заголовком.
+- Перший екран: лише кнопка «Contact Me» (`primary`, `#contact`).
+- Токен `max-w-content` додано в `@theme`, CLAUDE.md і `Foundations/Tokens`.

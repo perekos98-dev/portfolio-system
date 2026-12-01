@@ -54,5 +54,6 @@
   --spacing-section: 160px; /* py-section, gap-section, ... */
   --container-figure: 42%; /* w-figure: width of the hero figure box */
   --container-lead: 28rem; /* max-w-lead: width of the lead paragraph */
+  --container-content: 40rem; /* max-w-content: width of text and form blocks; pages only */
   --tracking-logo: -0.1em; /* tracking-logo: tightens "T." in the logo */
 }
