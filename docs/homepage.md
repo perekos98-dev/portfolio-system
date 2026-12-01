@@ -52,13 +52,17 @@
 
 ## 4. Про мене — `about`
 
-**Зміст:** заголовок «About Me» (як у «Навичках»), абзац `text-lead`:
-«I'm a Web & Mobile UI/UX Designer who creates clear and easy-to-use websites and mobile products for businesses and their users. I care about connecting what people need with what the business wants to achieve. I have commercial experience at a design agency as a UI/UX Designer and Web Designer, working on websites, redesigns and interface improvements.»
+**Зміст:** біла секція без смуги (щоб не було двох акцентних смуг поспіль), `mt-section scroll-mt-8`, контент у `max-w-page`, `px-4 md:px-8`. Тонкі лінії `border-line`, `font-normal`.
 
-- **375:** на всю ширину.
-- **768:** ширина абзацу обмежена `max-w-content`.
-- **1024:** заголовок ліворуч (третина), абзац праворуч (дві третини).
-- **1440:** заголовок ліворуч (третина), абзац праворуч (дві третини).
+1. `h2` «02 — About»: `text-caption`, великими літерами, `text-ink-muted`, «02» у тонкій рамці `border border-ink-muted`.
+2. Абзац `text-body text-ink`, вирівняний по ширині (`text-justify`, `hyphens-auto`): «I'm a Web & Mobile UI/UX designer. I design websites and mobile apps. I worked at a design agency on websites, redesigns and interface improvements. In my projects I cover the full path: research, user flows, wireframes, a UI kit and final screens.»
+3. Портрет `src/assets/about-portrait.jpg` (`next/image` з `fill`, `object-cover`, `rounded-card`, `aspect-4/5` на всіх ширинах), alt «Stylised portrait of Taisiia Perekos».
+4. Три факти (`border-t border-line py-3`, підпис `text-caption text-ink-muted` над значенням `text-body`): Directions — Web, Mobile; Experience — Design agency; Status — Open to full-time and freelance.
+
+- **375:** одна колонка: підпис, портрет, абзац, факти один під одним.
+- **768:** три колонки: портрет ліворуч (третина), справа підпис і абзац; факти нижче на всю ширину в три колонки (`gap-6`).
+- **1024:** сітка на 12 колонок: портрет ліворуч на 5 колонок, на два рядки; справа 7 колонок: зверху підпис і абзац, знизу, біля нижнього краю портрета, три факти в ряд.
+- **1440:** як на 1024 (контент обмежений `max-w-page`).
 
 **Компоненти:** немає, текст на токенах.
 
