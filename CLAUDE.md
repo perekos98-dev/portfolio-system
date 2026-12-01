@@ -68,4 +68,5 @@
 # Посилання
 
 - План сайту: `plan.html` (у корені проєкту).
+- Опис головної сторінки (секції, id, поведінка на 375, 768, 1024, 1440): `docs/homepage.md`.
 - Storybook: `npm run storybook`, адреса `http://localhost:6006` (токени на сторінці `Foundations/Tokens`).
