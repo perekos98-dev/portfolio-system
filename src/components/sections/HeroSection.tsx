@@ -4,22 +4,26 @@ import { HeroActions } from "./HeroActions";
 import orbits from "@/assets/hero-orbits.png";
 import orbitsCropped from "@/assets/hero-orbits-cropped.png";
 
-// Renders inside the first-screen container of the page (a flex column, min-h-screen, centred from 1024 px),
-// next to the navigation. The large figure is a sibling of the section, not a child, so it is positioned
-// against that container.
-export function HeroSection() {
+// The figure from 768 px. It lives outside <main> (decorative, aria-hidden), in a box that spans the
+// header row and the first-screen row of the page grid (see src/app/page.tsx) and makes them at least
+// as tall as the viewport. It is relative and as wide as the page, so the
+// figure keeps its width and right edge against the whole screen.
+// - 768 px: the figure is placed in the first-screen row (row 2 of the box), top-6 under the header,
+//   so it never goes under the header.
+// - From 1024 px: it spans both rows and is centred in them (inset-y-0 with self-center). The visible
+//   part of the picture is a little smaller than its box and the button sits on the baseline of the
+//   heading, so a small shift (mb-6 / mb-8 and a fraction of the figure's own height) centres the
+//   visible figure exactly between the language switcher and the button.
+export function HeroFigure() {
   return (
-    <>
-      {/* From 768 px: the original image, pinned to the right edge of the screen.
-          From 1024 px it has no `top`: the first-screen container is a centring flex column there, so the
-          figure sits at its static position, the vertical centre of the container. The visible part of the
-          picture is a little smaller than its box and the button sits on the baseline of the heading, so a
-          small shift (mb-6 / mb-8 and a fraction of the figure's own height) centres the visible figure
-          exactly between the language switcher and the button. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none hidden aspect-hero md:absolute md:-right-8 md:top-6 md:-z-10 md:block md:w-figure lg:top-auto lg:mb-6 lg:-translate-y-1/120 xl:mb-8"
-      >
+    <div
+      aria-hidden="true"
+      className="pointer-events-none relative -z-10 col-start-1 -row-start-3 row-end-2 grid grid-rows-subgrid"
+    >
+      {/* Spans both rows: header + first screen are at least as tall as the viewport. A subgrid's own
+          height does not size the rows, its children do, so the min-height sits on this child. */}
+      <div className="row-start-1 row-end-3 min-h-screen" />
+      <div className="hidden aspect-hero md:absolute md:-right-8 md:top-6 md:row-start-2 md:block md:w-figure lg:row-start-1 lg:row-end-3 lg:inset-y-0 lg:mb-6 lg:-translate-y-1/120 lg:self-center xl:mb-8">
         <Image
           src={orbits}
           alt=""
@@ -28,7 +32,15 @@ export function HeroSection() {
           className="object-contain"
         />
       </div>
+    </div>
+  );
+}
 
+// Renders inside the first-screen container of the page (a flex column that fills the first-screen row,
+// centred from 1024 px). The large figure is HeroFigure, outside this section.
+export function HeroSection() {
+  return (
+    <>
       <section
         id="hero"
         className="flex flex-1 flex-col gap-4 pb-4 pt-2 md:gap-8 md:pb-8 md:pt-8"

@@ -15,28 +15,36 @@ const languages = [
   { code: "es", label: "ES" },
 ];
 
+// The site header, outside <main>. row-end-1 puts it in its own grid row above the first screen
+// (see src/app/page.tsx).
+// Narrow screens: logo and the Menu button in the first row, the language switcher in the second
+// (basis-full). The open menu is positioned against the inner box (relative), so it lies over the
+// page at the width of the content.
+// From 768 px: one row. The logo and the switcher take equal flexible columns (flex-1) around the
+// menu, so the menu is centred whenever there is room, and gap-6 keeps them apart when there is not.
 export function NavSection() {
   return (
-    <header
-      id="nav"
-      className="relative flex flex-wrap items-center justify-between gap-2 py-4 md:grid md:grid-cols-3 md:gap-4 md:py-6"
-    >
-      <a
-        href="#top"
-        className="origin-left justify-self-start rounded-control text-lead font-semibold text-ink outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink motion-safe:transition-transform motion-safe:hover:scale-105"
-      >
-        .perekos <span className="tracking-logo">T.</span>
-      </a>
-      <div className="md:justify-self-center">
-        <Navigation
-          items={menu}
-          label="Main"
-          menuLabel="Menu"
-          closeLabel="Close"
-        />
-      </div>
-      <div className="md:justify-self-end">
-        <LanguageSwitcher languages={languages} defaultValue="en" />
+    <header id="nav" className="col-start-1 row-end-1">
+      <div className="mx-auto w-full max-w-page px-4 md:px-8">
+        <div className="relative flex flex-wrap items-center justify-between gap-2 py-4 md:flex-nowrap md:gap-6 md:py-6">
+          <div className="flex md:flex-1">
+            <a
+              href="#top"
+              className="origin-left rounded-control text-lead font-semibold text-ink outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink motion-safe:transition-transform motion-safe:hover:scale-105"
+            >
+              .perekos <span className="tracking-logo">T.</span>
+            </a>
+          </div>
+          <Navigation
+            items={menu}
+            label="Main"
+            menuLabel="Menu"
+            closeLabel="Close"
+          />
+          <div className="basis-full md:flex md:flex-1 md:justify-end">
+            <LanguageSwitcher languages={languages} defaultValue="en" />
+          </div>
+        </div>
       </div>
     </header>
   );
