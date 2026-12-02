@@ -70,7 +70,7 @@
 
 **Зміст:** `section#contact` (`mt-section scroll-mt-8`), усередині `max-w-page`, `px-4 md:px-8`. Панель `bg-surface rounded-card relative overflow-hidden`, `p-6 md:p-8`.
 
-Ліва частина: `h2` «03 — Contact» (`text-caption`, великими літерами, `text-ink-muted`, «03» у тонкій рамці `border border-ink-muted`), заголовок «Looking for a designer?» (`text-heading font-normal`), підзаголовок «Tell me about your project, freelance task or vacancy.», рядок «Prefer email? perekos98@gmail.com» (звичайне посилання `mailto` зі станами hover і focus).
+Ліва частина: `h2` «03 — Contact» (`text-caption`, великими літерами, `text-ink-muted`, «03» у тонкій рамці `border border-ink-muted`), заголовок «Looking for a designer?» (`text-heading font-normal`), підзаголовок «Tell me about your project, freelance task or vacancy.», рядок «Prefer email? perekos98@gmail.com» (`TextLink`, `mailto`, не зовнішнє; стани hover і focus).
 
 Карточка форми (`ContactForm`): матове скло `bg-canvas/60 backdrop-blur-md border border-canvas rounded-card p-6`. Усередині: контейнер `role="status"` (є завжди), зведення помилок, форма (`noValidate`): Name (`autocomplete="name"`), Email (`type="email"`, `autocomplete="email"`), Message (багаторядкове, підказка «Up to 1000 characters»), кнопка «Send Request» (`primary`), рядок «I reply within one working day.». Поля — `FormField` на `surface` з межею `line`.
 
@@ -89,23 +89,27 @@
 - **1024:** два стовпці: ліворуч підпис, заголовок, підзаголовок і запасна пошта; праворуч карточка форми над ілюстрацією.
 - **1440:** як на 1024 (панель обмежена `max-w-page`).
 
-**Компоненти:** `FormField` (Name — `text`, Email — `email`, Message — `multiline`), `Button`. Посилання на пошту поки звичайне; `TextLink` з'явиться на кроці футера.
+**Компоненти:** `FormField` (Name — `text`, Email — `email`, Message — `multiline`), `Button`, `TextLink` (запасна пошта).
 
 ## 6. Футер — `footer`
 
-**Зміст:** «© 2026 Taisiia Perekos»; посилання: perekos98@gmail.com (`mailto`, текст — сама адреса), Behance https://www.behance.net/81eaad19 і LinkedIn https://www.linkedin.com/in/taya-perekos/ (обидва в новій вкладці).
+**Зміст:** `footer#footer` (`mt-section`), усередині `max-w-page`, `px-4 md:px-8`. Зверху `LabelList` з тими самими мітками, що на першому екрані (Websites, Web services, Mobile apps); під ним лінія `border-t border-line`, `py-6 md:py-8`.
 
-- **375:** усе одне під одним.
-- **768:** ім'я й рік ліворуч, посилання праворуч в один рядок (чи вміщується — перевірити під час збірки).
-- **1024:** ім'я й рік ліворуч, посилання праворуч в один рядок.
-- **1440:** ім'я й рік ліворуч, посилання праворуч в один рядок.
+Нижня частина:
+- Ліворуч: логотип «.perekos T.» (веде на `#top`, без `tracking-logo`) і під ним «© 2026 Taisiia Perekos» (`text-caption text-ink-muted`).
+- Праворуч дві групи з малим заголовком (`text-caption`, великі літери, `text-ink-muted`): Navigate (`nav aria-label="Footer"`): Skills → `#skills`, About → `#about`, Contact → `#contact`; Contact: Email (`mailto:perekos98@gmail.com`, звичайне), Behance https://www.behance.net/81eaad19 і LinkedIn https://www.linkedin.com/in/taya-perekos/ (зовнішні: стрілка ↗, нова вкладка).
+- У кінці правої частини «Back to top ↑» → `#top`.
 
-**Компоненти:** `TextLink`.
+- **375:** одна колонка: мітки, логотип із роком, групи одна під одною, «Back to top».
+- **768:** логотип ліворуч, дві групи поруч праворуч.
+- **1024:** як на 768, групи притиснуті до правого краю контенту.
+- **1440:** як на 1024 (контент обмежений `max-w-page`).
+
+**Компоненти:** `LabelList`, `TextLink`.
 
 ## Що додати в систему
 
 - **Токен розкладки `max-w-content` (40rem)** — лише для сторінок: абзац «Про мене» і форма на 768.
-- **`TextLink`** — новий компонент посилання зі станами default, hover, focus; історія й docs у Storybook. Для email біля форми й посилань футера.
 - **`FormField`** — багаторядковий варіант і проп підказки під полем; оновити історію й docs. На кроці форми.
 
 ## Зроблено в каркасі сторінки

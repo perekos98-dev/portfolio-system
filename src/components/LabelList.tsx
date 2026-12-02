@@ -5,23 +5,26 @@ type LabelListProps = {
   label?: string;
 };
 
+// Every label owns the dot to its left (inside its pl-6 / md:pl-8 zone). The list is shifted left by
+// one zone and the wrapper clips it, so the dot of the first label of any line, including a line
+// that starts after a wrap, is cut off and a line never starts with a dot.
 export function LabelList({ items, label }: LabelListProps) {
   return (
-    <ul
-      aria-label={label}
-      className="flex flex-wrap items-center font-sans text-caption text-ink"
-    >
-      {items.map((item, index) => (
-        <li key={item} className="flex items-center">
-          {index > 0 && (
+    <div className="overflow-hidden">
+      <ul
+        aria-label={label}
+        className="-ml-6 flex flex-wrap items-center font-sans text-caption text-ink md:-ml-8"
+      >
+        {items.map((item) => (
+          <li key={item} className="relative flex items-center pl-6 md:pl-8">
             <span
               aria-hidden="true"
-              className="mx-2 size-2 md:mx-3 rounded-control bg-accent"
+              className="absolute left-2 top-1/2 size-2 -translate-y-1/2 rounded-control bg-accent md:left-3"
             />
-          )}
-          {item}
-        </li>
-      ))}
-    </ul>
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

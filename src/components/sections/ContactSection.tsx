@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import orbitsCropped from "@/assets/hero-orbits-cropped.png";
+import { TextLink } from "@/components/TextLink";
 import { ContactForm } from "./ContactForm";
 
 // A panel on surface. The picture from the first screen lies behind the form card on the right and
@@ -35,12 +36,7 @@ export function ContactSection() {
               </p>
               <p className="text-body text-ink-muted">
                 Prefer email?{" "}
-                <a
-                  href="mailto:perekos98@gmail.com"
-                  className="text-ink underline underline-offset-4 outline-offset-2 hover:text-accent focus-visible:outline-2 focus-visible:outline-ink"
-                >
-                  perekos98@gmail.com
-                </a>
+                <TextLink href="mailto:perekos98@gmail.com">perekos98@gmail.com</TextLink>
               </p>
             </div>
 

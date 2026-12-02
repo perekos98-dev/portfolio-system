@@ -49,6 +49,7 @@
 - `Navigation`: пункти меню (`items` з `label` і `href`, `active` з `href`, `menuLabel`, `closeLabel`). Активний пункт: `accent` з підкресленням, `aria-current="page"`. На вузькому екрані меню в кнопці, відкрите лежить поверх контенту й закривається Escape; батько має бути `relative`.
 - `LanguageSwitcher`: перемикач мов (`languages` з `code` і `label`, `defaultValue`, `onChange`). Вибрана мова на `accent` (`aria-pressed`), решта `ink-muted`.
 - `LabelList`: рядок коротких міток із крапкою `accent` між ними (`items`). Не інтерактивний.
+- `TextLink`: текстове посилання (`href`, `children`, `external`, `disabled`). `text-ink` з підкресленням, hover `accent`, focus `outline-ink`, disabled `ink-muted` з `aria-disabled`. `external`: нова вкладка, стрілка ↗ і прихований текст «(opens in a new tab)» для скрінрідера.
 
 # Правила
 

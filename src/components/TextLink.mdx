@@ -1,0 +1,48 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as TextLinkStories from "./TextLink.stories";
+
+<Meta of={TextLinkStories} />
+
+# TextLink (текстове посилання)
+
+Посилання в тексті й у футері: підкреслений текст. Підходить для якорів на секції, пошти та зовнішніх сайтів. Для дії на сторінці (відправити, відкрити) бери `Button`.
+
+<Canvas of={TextLinkStories.Playground} />
+
+<Controls of={TextLinkStories.Playground} />
+
+## Параметри
+
+- `href`: адреса. Обов'язковий. Якір (`#about`), `mailto:` або зовнішня адреса.
+- `children`: текст посилання. Обов'язковий.
+- `external`: зовнішнє посилання. Відкривається в новій вкладці, після тексту стоїть стрілка ↗ (для скрінрідерів прихована), а скрінрідер додатково читає «(opens in a new tab)». За замовчуванням вимкнено.
+- `disabled`: вимкнене посилання. За замовчуванням вимкнено.
+
+## Стани
+
+- Default: текст `ink`, підкреслення.
+- Hover: текст `accent`.
+- Focus: контур `ink` (`outline-2`, `outline-offset-2`), видно лише з клавіатури.
+- Disabled: текст `ink-muted`, `aria-disabled`, hover немає, клік нічого не робить. Посилання лишається в порядку Tab, тож скрінрідер його знаходить.
+
+## Токени
+
+- Кольори: `ink`, `accent`, `ink-muted`.
+- Розмір тексту: `text-body`.
+- Підкреслення: `underline-offset-4`. Контур фокуса: `outline-2`, `outline-offset-2`.
+
+## Коли використовувати
+
+- Для переходу на іншу секцію чи сторінку, пошту, зовнішній сайт.
+- Зовнішні сайти завжди з `external`.
+- Не для дій на сторінці: для них `Button`.
+
+## Як брати в код
+
+```tsx
+import { TextLink } from "@/components/TextLink";
+
+<TextLink href="#about">About</TextLink>
+<TextLink href="mailto:perekos98@gmail.com">perekos98@gmail.com</TextLink>
+<TextLink href="https://www.behance.net/81eaad19" external>Behance</TextLink>
+```
