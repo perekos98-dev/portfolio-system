@@ -7,6 +7,8 @@ type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "disabled"> & {
   size?: "md" | "lg";
   /** Вимкнена кнопка. Лишається у фокусі (aria-disabled), клік не спрацьовує. */
   disabled?: boolean;
+  /** Стан відправки: нативний `disabled` і `aria-busy`, вигляд як у вимкненої. Текст задають через children. */
+  loading?: boolean;
   /** Пояснення під вимкненою кнопкою, чому вона недоступна. Зв'язане через aria-describedby. */
   disabledReason?: string;
 };
@@ -34,6 +36,7 @@ export function Button({
   variant = "primary",
   size = "md",
   disabled = false,
+  loading = false,
   disabledReason,
   className = "",
   onClick,
@@ -49,11 +52,13 @@ export function Button({
       <button
         {...rest}
         type={type}
+        disabled={loading}
+        aria-busy={loading || undefined}
         aria-disabled={disabled || undefined}
         aria-describedby={hasReason ? reasonId : rest["aria-describedby"]}
         onClick={disabled ? (e) => e.preventDefault() : onClick}
         className={`${base} ${sizes[size]} ${
-          disabled ? disabledStyle : variants[variant]
+          disabled || loading ? disabledStyle : variants[variant]
         } ${className}`}
       >
         {children}

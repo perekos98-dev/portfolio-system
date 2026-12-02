@@ -138,7 +138,7 @@ export function ContactForm() {
 
             <div className="flex flex-col gap-3">
               <div className="*:w-full md:*:w-auto">
-                <Button type="submit" disabled={pending} className="w-full md:w-auto">
+                <Button type="submit" loading={pending} className="w-full md:w-auto">
                   {pending ? contactTexts.sending : "Send Request"}
                 </Button>
               </div>

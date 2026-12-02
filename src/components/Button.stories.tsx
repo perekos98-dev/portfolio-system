@@ -8,6 +8,7 @@ const meta = {
     variant: { control: "select", options: ["primary", "secondary", "soft"] },
     size: { control: "select", options: ["md", "lg"] },
     disabled: { control: "boolean" },
+    loading: { control: "boolean" },
     disabledReason: { control: "text" },
   },
   args: {
@@ -15,6 +16,7 @@ const meta = {
     variant: "primary",
     size: "md",
     disabled: false,
+    loading: false,
     disabledReason: "Заповніть форму, щоб надіслати повідомлення.",
   },
 } satisfies Meta<typeof Button>;
