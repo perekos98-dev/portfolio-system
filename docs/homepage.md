@@ -68,15 +68,28 @@
 
 ## 5. Форма заявки — `contact`
 
-**Зміст:** заголовок «Looking for a designer?», підзаголовок «Tell me about your project, freelance task or vacancy.», поля Name, Email, Message (підказка «Up to 1000 characters»), кнопка «Send Request», рядок «I reply within one working day.», рядок «Prefer email? perekos98@gmail.com» (адреса — `mailto`).
-Кнопка не вимикається; під час надсилання показує «Sending…». Надсилання (Server Action і Resend), тексти помилок, стани відправки, успіху й збою — кроки 4–5, тексти з таблиці текстів форми.
+**Зміст:** `section#contact` (`mt-section scroll-mt-8`), усередині `max-w-page`, `px-4 md:px-8`. Панель `bg-surface rounded-card relative overflow-hidden`, `p-6 md:p-8`.
 
-- **375:** одна колонка, поля й кнопка на всю ширину.
-- **768:** одна колонка, ширина форми обмежена `max-w-content`.
-- **1024:** ліворуч заголовок, підзаголовок і рядок «Prefer email? …»; праворуч форма, під кнопкою рядок «I reply within one working day.».
-- **1440:** як на 1024.
+Ліва частина: `h2` «03 — Contact» (`text-caption`, великими літерами, `text-ink-muted`, «03» у тонкій рамці `border border-ink-muted`), заголовок «Looking for a designer?» (`text-heading font-normal`), підзаголовок «Tell me about your project, freelance task or vacancy.», рядок «Prefer email? perekos98@gmail.com» (звичайне посилання `mailto` зі станами hover і focus).
 
-**Компоненти:** `FormField` (Name — `text`, Email — `email`, Message — багаторядковий варіант), `Button`, `TextLink`.
+Карточка форми (`ContactForm`): матове скло `bg-canvas/60 backdrop-blur-md border border-canvas rounded-card p-6`. Усередині: контейнер `role="status"` (є завжди), зведення помилок, форма (`noValidate`): Name (`autocomplete="name"`), Email (`type="email"`, `autocomplete="email"`), Message (багаторядкове, підказка «Up to 1000 characters»), кнопка «Send Request» (`primary`), рядок «I reply within one working day.». Поля — `FormField` на `surface` з межею `line`.
+
+Ілюстрація: обрізана фігура з першого екрана, декоративна (`alt=""`, `aria-hidden`), `w-figure`, лежить за карточкою справа й частково обрізана краєм панелі. З 768; на 375 прихована.
+
+**Перевірка (Server Action `submitContact`, `src/app/actions/contact.ts`; тексти й правила в `src/lib/contact-form.ts`):** пробіли на початку й у кінці ігноруються; ім'я не порожнє; пошта не порожня й у форматі name@example.com; повідомлення не порожнє й не довше за 1000 символів. Помилки під час друку не показуються.
+- Після натискання: над формою зведення «Check the form» (`tabIndex={-1}`, фокус переходить на нього), кожна помилка в ньому — посилання на своє поле; біля поля той самий текст, `aria-invalid`, `aria-describedby` і прихований префікс «Error:» (усе це вже робить `FormField`). Введене не стирається: сервер повертає значення, вони підставляються через `defaultValue`.
+- Надсилання: кнопка показує «Sending…» і на цей час позначена `aria-disabled` (у `Button` немає стану loading, нативний `disabled` не використано, щоб фокус не губився); повторне надсилання скасовується.
+- Успіх: форма зникає, у контейнері `role="status"` текст «Thank you! Your request has been sent. I'll reply within one working day.»
+- Збій (також якщо виклик серверної функції впав): форма лишається з введеним, над нею текст «Your request was not sent. Try again or email me at perekos98@gmail.com».
+- Захист від ботів: приховане поле-пастка `ref_code` (`sr-only`, `aria-hidden`, `tabIndex={-1}`, `autocomplete="off"`, мітка «Do not fill in this field»). Якщо воно заповнене, сервер відповідає як на успіх і нічого не робить.
+- Лист поки не надсилається; Resend — наступний крок.
+
+- **375:** одна колонка, ілюстрації немає, поля й кнопка на всю ширину карточки.
+- **768:** одна колонка, карточка під заголовком, ширина обмежена `max-w-content`; ілюстрація позаду, справа.
+- **1024:** два стовпці: ліворуч підпис, заголовок, підзаголовок і запасна пошта; праворуч карточка форми над ілюстрацією.
+- **1440:** як на 1024 (панель обмежена `max-w-page`).
+
+**Компоненти:** `FormField` (Name — `text`, Email — `email`, Message — `multiline`), `Button`. Посилання на пошту поки звичайне; `TextLink` з'явиться на кроці футера.
 
 ## 6. Футер — `footer`
 

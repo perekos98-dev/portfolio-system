@@ -1,0 +1,152 @@
+"use client";
+
+import { useActionState, useEffect, useRef, type MouseEvent } from "react";
+
+import { submitContact } from "@/app/actions/contact";
+import { Button } from "@/components/Button";
+import { FormField } from "@/components/FormField";
+import {
+  contactTexts,
+  HONEYPOT_NAME,
+  initialContactState,
+  readContactValues,
+  type ContactState,
+} from "@/lib/contact-form";
+
+const fieldIds = {
+  name: "contact-name",
+  email: "contact-email",
+  message: "contact-message",
+} as const;
+
+// A network or server crash must not lose what the person typed: it becomes the "failed" state.
+async function submitSafely(previous: ContactState, formData: FormData): Promise<ContactState> {
+  try {
+    return await submitContact(previous, formData);
+  } catch {
+    return { status: "failed", values: readContactValues(formData), errors: {} };
+  }
+}
+
+export function ContactForm() {
+  const [state, formAction, pending] = useActionState(submitSafely, initialContactState);
+  const summaryRef = useRef<HTMLDivElement>(null);
+  const { values, errors } = state;
+  const errorList = (Object.keys(fieldIds) as (keyof typeof fieldIds)[])
+    .filter((key) => errors[key])
+    .map((key) => ({ key, text: errors[key] as string }));
+
+  // Every new result with errors is a new state object, so the focus moves again after each submit.
+  useEffect(() => {
+    if (state.status === "invalid") summaryRef.current?.focus();
+  }, [state]);
+
+  function focusField(event: MouseEvent<HTMLAnchorElement>, id: string) {
+    event.preventDefault();
+    document.getElementById(id)?.focus();
+  }
+
+  const status =
+    state.status === "success" ? contactTexts.success : state.status === "failed" ? contactTexts.failure : "";
+
+  return (
+    <div className="rounded-card border border-canvas bg-canvas/60 p-6 backdrop-blur-md">
+      {/* Always in the page; the text is filled in after sending. */}
+      <div role="status">
+        {status && (
+          <p
+            className={state.status === "success" ? "text-lead text-ink" : "mb-6 text-body text-danger"}
+          >
+            {status}
+          </p>
+        )}
+      </div>
+
+      {state.status !== "success" && (
+        <>
+          {errorList.length > 0 && (
+            <div
+              ref={summaryRef}
+              tabIndex={-1}
+              className="mb-6 rounded-card border border-danger p-4 outline-offset-2 focus:outline-2 focus:outline-ink"
+            >
+              <h3 className="text-body font-semibold text-danger">{contactTexts.summaryTitle}</h3>
+              <ul className="mt-2 flex flex-col gap-2">
+                {errorList.map(({ key, text }) => (
+                  <li key={key}>
+                    <a
+                      href={`#${fieldIds[key]}`}
+                      onClick={(event) => focusField(event, fieldIds[key])}
+                      className="text-caption text-danger underline underline-offset-4 outline-offset-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-ink"
+                    >
+                      {text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <form
+            action={formAction}
+            noValidate
+            onSubmit={(event) => {
+              if (pending) event.preventDefault();
+            }}
+            className="flex flex-col gap-6"
+          >
+            <FormField
+              id={fieldIds.name}
+              name="name"
+              label="Name"
+              type="text"
+              autoComplete="name"
+              defaultValue={values.name}
+              error={errors.name}
+            />
+            <FormField
+              id={fieldIds.email}
+              name="email"
+              label="Email"
+              type="email"
+              autoComplete="email"
+              defaultValue={values.email}
+              error={errors.email}
+            />
+            <FormField
+              id={fieldIds.message}
+              name="message"
+              label="Message"
+              multiline
+              rows={6}
+              defaultValue={values.message}
+              hint="Up to 1000 characters"
+              error={errors.message}
+            />
+
+            {/* Honeypot: off the screen, out of the Tab order, hidden from screen readers. */}
+            <div aria-hidden="true" className="sr-only">
+              <label htmlFor="contact-ref-code">Do not fill in this field</label>
+              <input
+                id="contact-ref-code"
+                name={HONEYPOT_NAME}
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+              />
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <div className="*:w-full md:*:w-auto">
+                <Button type="submit" disabled={pending} className="w-full md:w-auto">
+                  {pending ? contactTexts.sending : "Send Request"}
+                </Button>
+              </div>
+              <p className="text-caption text-ink-muted">I reply within one working day.</p>
+            </div>
+          </form>
+        </>
+      )}
+    </div>
+  );
+}
