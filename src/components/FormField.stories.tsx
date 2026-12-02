@@ -9,6 +9,14 @@ const meta = {
     placeholder: { control: "text" },
     defaultValue: { control: "text" },
     error: { control: "text" },
+    hint: {
+      control: "text",
+      description: "Підказка під полем. Видно, поки немає помилки.",
+    },
+    multiline: {
+      control: "boolean",
+      description: "Багаторядкове поле для повідомлення.",
+    },
     disabled: {
       control: "boolean",
       description: "Вимкнене поле. Помилка в такому полі не показується.",
@@ -20,6 +28,8 @@ const meta = {
     placeholder: "Як до вас звертатися",
     defaultValue: "",
     error: "",
+    hint: "",
+    multiline: false,
     disabled: false,
     type: "text",
   },

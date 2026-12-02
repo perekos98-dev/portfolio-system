@@ -20,11 +20,11 @@
 
 - `canvas`: фон сторінки, текст на `accent` (`bg-canvas`, `text-canvas`).
 - `surface`: підкладка полів і карток, заливка вимкнених елементів (`bg-surface`).
-- `line`: декоративні лінії й межі карток, роздільники (`border-line`).
+- `line`: декоративні лінії, межі карток і полів, роздільники (`border-line`).
 - `accent`: головний акцент: основна кнопка, активний пункт, крапки, виділене слово (`bg-accent`, `text-accent`).
 - `accent-soft`: світла підкладка під акцентом, фон hover і кнопки `soft` (`bg-accent-soft`).
 - `ink`: основний текст і контур фокуса (`text-ink`, `outline-ink`).
-- `ink-muted`: другорядний текст, межі полів і кнопки `secondary` (`text-ink-muted`, `border-ink-muted`).
+- `ink-muted`: другорядний текст і кнопки `secondary` (`text-ink-muted`, `border-ink-muted`).
 - `danger`: помилка, текст і межа поля (`text-danger`, `border-danger`).
 
 # Типографіка
@@ -45,7 +45,7 @@
 Кожен має історію `Components/<Назва>` і docs `<Назва>.mdx` поруч у `src/components`.
 
 - `Button`: кнопка. Варіанти `primary`, `secondary` (межа `ink-muted`), `soft` (на `accent-soft`); розміри `md`, `lg`; стани default, hover, focus, disabled. Вимкнена через `aria-disabled`, пояснення під нею: проп `disabledReason`.
-- `FormField`: текстове поле з підписом над ним (`label`). Типи `text`, `email`, `tel`; стани default, hover, focus, заповнене, помилка, disabled. Помилка: проп `error` (текст `danger`, іконка, межа `danger`).
+- `FormField`: поле з підписом над ним (`label`) на `surface` з тонкою межею `line`, hover `accent-soft`. Типи `text`, `email`, `tel`, багаторядкове `multiline`; стани default, hover, focus, заповнене, помилка, disabled. Помилка: проп `error` (текст `danger`, іконка, межа `danger`, прихований префікс «Error:»). Підказка: проп `hint` (замість неї показується помилка). Також `id` і `autoComplete`.
 - `Navigation`: пункти меню (`items` з `label` і `href`, `active` з `href`, `menuLabel`, `closeLabel`). Активний пункт: `accent` з підкресленням, `aria-current="page"`. На вузькому екрані меню в кнопці, відкрите лежить поверх контенту й закривається Escape; батько має бути `relative`.
 - `LanguageSwitcher`: перемикач мов (`languages` з `code` і `label`, `defaultValue`, `onChange`). Вибрана мова на `accent` (`aria-pressed`), решта `ink-muted`.
 - `LabelList`: рядок коротких міток із крапкою `accent` між ними (`items`). Не інтерактивний.

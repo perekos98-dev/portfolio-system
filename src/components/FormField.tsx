@@ -1,9 +1,20 @@
-import { useId, type InputHTMLAttributes } from "react";
+import {
+  useId,
+  type InputHTMLAttributes,
+  type TextareaHTMLAttributes,
+} from "react";
 
 type FormFieldProps = Omit<
-  InputHTMLAttributes<HTMLInputElement>,
-  "id" | "type"
+  InputHTMLAttributes<HTMLInputElement> &
+    TextareaHTMLAttributes<HTMLTextAreaElement>,
+  "type"
 > & {
+  /** Власний id поля (для посилань зі зведення помилок). Без нього id створюється сам. */
+  id?: string;
+  /** Багаторядкове поле (для повідомлення). Кількість рядків: `rows`. */
+  multiline?: boolean;
+  /** Підказка під полем. Видно, поки немає помилки; з помилкою замість неї текст помилки. */
+  hint?: string;
   /** Підпис поля. Завжди стоїть над полем. */
   label: string;
   /** Текст помилки. Якщо задано, поле в стані помилки: межа `danger`, іконка й текст під полем. */
@@ -13,13 +24,12 @@ type FormFieldProps = Omit<
 };
 
 const fieldBase =
-  "w-full rounded-control border-2 px-6 py-3 font-sans text-body text-ink " +
+  "w-full rounded-control border px-6 py-3 font-sans text-body text-ink " +
   "placeholder:text-ink-muted outline-offset-2 focus:outline-2 focus:outline-ink";
 
-const fieldDefault =
-  "border-ink-muted bg-canvas hover:border-ink not-placeholder-shown:border-ink";
+const fieldDefault = "border-line bg-surface hover:bg-accent-soft";
 
-const fieldError = "border-danger bg-canvas";
+const fieldError = "border-danger bg-surface hover:bg-accent-soft";
 
 const fieldDisabled =
   "cursor-not-allowed border-surface bg-surface text-ink-muted";
@@ -27,33 +37,53 @@ const fieldDisabled =
 export function FormField({
   label,
   error,
+  hint,
+  multiline = false,
+  id: idProp,
   type = "text",
   disabled = false,
-  placeholder = " ", // потрібен, щоб відрізняти «заповнене» від порожнього
   className = "",
   ...rest
 }: FormFieldProps) {
-  const id = useId();
+  const generatedId = useId();
+  const id = idProp ?? generatedId;
+  const hintId = `${id}-hint`;
   const errorId = `${id}-error`;
   const hasError = Boolean(error) && !disabled;
+  const hasHint = Boolean(hint) && !hasError;
+  const describedBy =
+    (hasError ? errorId : hasHint ? hintId : undefined) ??
+    rest["aria-describedby"];
+  const controlClass = `${fieldBase} ${
+    disabled ? fieldDisabled : hasError ? fieldError : fieldDefault
+  }`;
 
   return (
     <div className={`flex w-full flex-col items-start gap-2 ${className}`}>
       <label htmlFor={id} className="text-caption font-semibold text-ink">
         {label}
       </label>
-      <input
-        {...rest}
-        id={id}
-        type={type}
-        disabled={disabled}
-        placeholder={placeholder}
-        aria-invalid={hasError || undefined}
-        aria-describedby={hasError ? errorId : rest["aria-describedby"]}
-        className={`${fieldBase} ${
-          disabled ? fieldDisabled : hasError ? fieldError : fieldDefault
-        }`}
-      />
+      {multiline ? (
+        <textarea
+          {...(rest as TextareaHTMLAttributes<HTMLTextAreaElement>)}
+          id={id}
+          rows={rest.rows ?? 4}
+          disabled={disabled}
+          aria-invalid={hasError || undefined}
+          aria-describedby={describedBy}
+          className={`${controlClass} resize-y`}
+        />
+      ) : (
+        <input
+          {...rest}
+          id={id}
+          type={type}
+          disabled={disabled}
+          aria-invalid={hasError || undefined}
+          aria-describedby={describedBy}
+          className={controlClass}
+        />
+      )}
       {hasError && (
         <p
           id={errorId}
@@ -71,7 +101,13 @@ export function FormField({
             <circle cx="12" cy="12" r="10" />
             <path d="M12 7v6M12 17h.01" />
           </svg>
+          <span className="sr-only">Error: </span>
           {error}
+        </p>
+      )}
+      {hasHint && (
+        <p id={hintId} className="text-caption text-ink-muted">
+          {hint}
         </p>
       )}
     </div>
