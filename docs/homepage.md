@@ -21,7 +21,7 @@
 
 ## 2. Перший екран — `hero`
 
-**Зміст:** як зараз у `page.tsx`: абзац «I design intuitive websites and mobile experiences that connect user needs with business goals.», мітки WEBSITES · WEB SERVICES · MOBILE APPS, заголовок «WEB & MOBILE UI/UX DESIGNER.», фігура з орбітами. Одна кнопка «Contact Me», варіант `primary`, веде на `#contact`.
+**Зміст:** як зараз у `page.tsx`: абзац «I design intuitive websites and mobile experiences that connect user needs with business goals.», мітки WEBSITES · WEB SERVICES · MOBILE APPS, заголовок «WEB & MOBILE UI/UX DESIGNER.», фігура з орбітами. Дві кнопки в ряд праворуч унизу, звичайної ширини: «About Me» (`primary`, `#about`) і «Contact Me» (`soft`, `#contact`); на 375 так само в ряд, переносяться, якщо не вміщаються.
 
 - **375:** як зараз: текст, під ним обрізана фігура на всю ширину, далі заголовок і кнопка.
 - **768:** фігура праворуч біля краю екрана, на `top-6` нижче шапки (під шапку не заходить).

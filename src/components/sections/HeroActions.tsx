@@ -10,7 +10,10 @@ function goTo(hash: string) {
 export function HeroActions() {
   return (
     <div className="flex flex-wrap gap-3">
-      <Button onClick={() => goTo("#contact")}>Contact Me</Button>
+      <Button onClick={() => goTo("#about")}>About Me</Button>
+      <Button variant="soft" onClick={() => goTo("#contact")}>
+        Contact Me
+      </Button>
     </div>
   );
 }
