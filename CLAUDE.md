@@ -45,7 +45,7 @@
 Кожен має історію `Components/<Назва>` і docs `<Назва>.mdx` поруч у `src/components`.
 
 - `Button`: кнопка. Варіанти `primary`, `secondary` (межа `ink-muted`), `soft` (на `accent-soft`); розміри `md`, `lg`; стани default, hover, focus, disabled. Вимкнена через `aria-disabled`, пояснення під нею: проп `disabledReason`.
-- `FormField`: поле з підписом над ним (`label`) на `surface` з тонкою межею `line`, hover `accent-soft`. Типи `text`, `email`, `tel`, багаторядкове `multiline`; стани default, hover, focus, заповнене, помилка, disabled. Помилка: проп `error` (текст `danger`, іконка, межа `danger`, прихований префікс «Error:»). Підказка: проп `hint` (замість неї показується помилка). Також `id` і `autoComplete`.
+- `FormField`: поле з підписом над ним (`label`) на `surface` з тонкою межею `line`, hover `accent-soft`. Типи `text`, `email`, `tel`, багаторядкове `multiline` (з `rounded-card`, решта `rounded-control`); стани default, hover, focus, заповнене, помилка, disabled (`canvas`, межа `line`, без hover). Помилка: проп `error` (текст `danger`, іконка, межа `danger`, прихований префікс «Error:»). Підказка: проп `hint` (замість неї показується помилка). Також `id` і `autoComplete`.
 - `Navigation`: пункти меню (`items` з `label` і `href`, `active` з `href`, `menuLabel`, `closeLabel`). Активний пункт: `accent` з підкресленням, `aria-current="page"`. На вузькому екрані меню в кнопці, відкрите лежить поверх контенту й закривається Escape; батько має бути `relative`.
 - `LanguageSwitcher`: перемикач мов (`languages` з `code` і `label`, `defaultValue`, `onChange`). Вибрана мова на `accent` (`aria-pressed`), решта `ink-muted`.
 - `LabelList`: рядок коротких міток із крапкою `accent` між ними (`items`). Не інтерактивний.

@@ -24,7 +24,7 @@ type FormFieldProps = Omit<
 };
 
 const fieldBase =
-  "w-full rounded-control border px-6 py-3 font-sans text-body text-ink " +
+  "w-full border px-6 py-3 font-sans text-body text-ink " +
   "placeholder:text-ink-muted outline-offset-2 focus:outline-2 focus:outline-ink";
 
 const fieldDefault = "border-line bg-surface hover:bg-accent-soft";
@@ -32,7 +32,7 @@ const fieldDefault = "border-line bg-surface hover:bg-accent-soft";
 const fieldError = "border-danger bg-surface hover:bg-accent-soft";
 
 const fieldDisabled =
-  "cursor-not-allowed border-surface bg-surface text-ink-muted";
+  "cursor-not-allowed border-line bg-canvas text-ink-muted";
 
 export function FormField({
   label,
@@ -55,6 +55,8 @@ export function FormField({
     (hasError ? errorId : hasHint ? hintId : undefined) ??
     rest["aria-describedby"];
   const controlClass = `${fieldBase} ${
+    multiline ? "rounded-card" : "rounded-control"
+  } ${
     disabled ? fieldDisabled : hasError ? fieldError : fieldDefault
   }`;
 
