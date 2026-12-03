@@ -17,7 +17,7 @@ const groupTitle = "text-caption font-normal uppercase text-canvas";
 export function FooterSection() {
   return (
     <footer id="footer" className="mt-section bg-accent text-canvas">
-      <div className="mx-auto w-full max-w-page px-4 md:px-8">
+      <div className="mx-auto w-full max-w-page px-4 pt-6 md:px-8">
         <LabelList
           inverse
           items={["WEBSITES", "WEB SERVICES", "MOBILE APPS"]}

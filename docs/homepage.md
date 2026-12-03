@@ -93,7 +93,7 @@
 
 ## 6. Футер — `footer`
 
-**Зміст:** `footer#footer` (`mt-section bg-accent text-canvas`): смуга кольору Skills на всю ширину сторінки, усередині `max-w-page`, `px-4 md:px-8`. На смузі лише `text-canvas` і `text-accent-soft`. Зверху `LabelList inverse` з тими самими мітками, що на першому екрані (Websites, Web services, Mobile apps); під ним лінія `border-t border-canvas`, `py-6 md:py-8`.
+**Зміст:** `footer#footer` (`mt-section bg-accent text-canvas`): смуга кольору Skills на всю ширину сторінки, усередині `max-w-page`, `px-4 md:px-8`. На смузі лише `text-canvas` і `text-accent-soft`. Зверху `LabelList inverse` з тими самими мітками, що на першому екрані (Websites, Web services, Mobile apps) з відступом зверху від краю смуги; під ним лінія `border-t border-canvas`, `py-6 md:py-8`.
 
 Нижня частина:
 - Ліворуч: логотип «.perekos T.» (веде на `#top`, без `tracking-logo`) і під ним «© 2026 Taisiia Perekos» (`text-caption text-canvas`); логотип `text-canvas`, hover `accent-soft`, фокус `outline-canvas`.
