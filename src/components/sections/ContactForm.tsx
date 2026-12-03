@@ -50,7 +50,7 @@ export function ContactForm() {
     state.status === "success" ? contactTexts.success : state.status === "failed" ? contactTexts.failure : "";
 
   return (
-    <div className="rounded-card border border-canvas bg-canvas/60 p-6 backdrop-blur-md">
+    <div>
       {/* Always in the page; the text is filled in after sending. */}
       <div role="status">
         {status && (
@@ -136,13 +136,10 @@ export function ContactForm() {
               />
             </div>
 
-            <div className="flex flex-col gap-3">
-              <div className="*:w-full md:*:w-auto">
-                <Button type="submit" loading={pending} className="w-full md:w-auto">
-                  {pending ? contactTexts.sending : "Send Request"}
-                </Button>
-              </div>
-              <p className="text-caption text-ink-muted">I reply within one working day.</p>
+            <div className="*:w-full md:*:w-auto">
+              <Button type="submit" loading={pending} className="w-full md:w-auto">
+                {pending ? contactTexts.sending : "Send Request"}
+              </Button>
             </div>
           </form>
         </>

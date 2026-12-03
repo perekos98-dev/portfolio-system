@@ -57,8 +57,8 @@
 - Класи, яких немає в `@theme` (`text-white`, `bg-black`, `text-sm`, `rounded-md`), не використовувати: вони мовчки не працюють.
 - Відступи в компонентах лише з кроків 8, 12, 16, 24, 32 px (числа 2, 3, 4, 6, 8 у класах). Токени розкладки (`max-w-page`, `*-section`, `w-figure`, `max-w-lead`, `max-w-content`) лише на сторінках і в секціях. Ширина контенту й відстань між секціями тільки через них; бічні поля з кроків системи (`px-4 md:px-8`).
 - Довільні значення в квадратних дужках (`p-[13px]`, `h-[150px]`, `text-[#...]`) заборонені.
-- Прийняті стандартні класи Tailwind, окремих токенів не створюємо й не змінюємо: жирність (`font-normal`, `font-semibold`, `font-bold`), товщини (`border-2`, `outline-2`, `outline-offset-2`, `underline-offset-4`), hover-анімація (`motion-safe:hover:scale-105`, `motion-safe:transition-transform`, лише через `motion-safe`).
-- `backdrop-blur-md` і прозорість токена з `/60` (`bg-canvas/60`) прийняті лише для карточки форми Contact; в інших місцях не використовувати.
+- Прийняті стандартні класи Tailwind, окремих токенів не створюємо й не змінюємо: жирність (`font-normal`, `font-semibold`, `font-bold`), товщини (`border-2`, `border-4` (лише для зовнішньої панелі Contact), `outline-2`, `outline-offset-2`, `underline-offset-4`), hover-анімація (`motion-safe:hover:scale-105`, `motion-safe:transition-transform`, лише через `motion-safe`).
+- `backdrop-blur-md` і прозорість токена з `/60` (`bg-canvas/60`) прийняті лише для двох скляних плашок секції Contact; в інших місцях не використовувати.
 - Готові компоненти використовувати замість нових. Бракує елемента: перелічити, чого бракує, і спитати мене.
 - Кожен інтерактивний елемент має стани default, hover, focus і disabled; поле форми ще й помилку.
 - Вимкнена кнопка через `aria-disabled` з поясненням (`disabledReason`).

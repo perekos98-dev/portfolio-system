@@ -68,13 +68,15 @@
 
 ## 5. Форма заявки — `contact`
 
-**Зміст:** `section#contact` (`mt-section scroll-mt-8`), усередині `max-w-page`, `px-4 md:px-8`. Панель `bg-surface rounded-card relative overflow-hidden`, `p-6 md:p-8`.
+**Зміст:** `section#contact` (`mt-section scroll-mt-8`), усередині `max-w-page`, `px-4 md:px-8`. Зовнішня панель: `bg-canvas border-4 border-accent rounded-card relative overflow-hidden p-3`. На ній ілюстрація й дві скляні плашки.
 
-Ліва частина: `h2` «03 — Contact» (`text-caption`, великими літерами, `text-ink-muted`, «03» у тонкій рамці `border border-ink-muted`), заголовок «Looking for a designer?» (`text-heading font-normal`), підзаголовок «Tell me about your project, freelance task or vacancy.», рядок «Prefer email? perekos98@gmail.com» (`TextLink`, `mailto`, не зовнішнє; стани hover і focus).
+Ілюстрація: обрізана фігура з першого екрана, декоративна (`alt=""`, `aria-hidden`), велика (`w-3/5`, `aspect-hero`), по центру панелі по вертикалі, притиснута праворуч, лежить під плашками. З 768; на 375 прихована.
 
-Карточка форми (`ContactForm`): матове скло `bg-canvas/60 backdrop-blur-md border border-canvas rounded-card p-6`. Усередині: контейнер `role="status"` (є завжди), зведення помилок, форма (`noValidate`): Name (`autocomplete="name"`), Email (`type="email"`, `autocomplete="email"`), Message (багаторядкове, підказка «Up to 1000 characters»), кнопка «Send Request» (`primary`), рядок «I reply within one working day.». Поля — `FormField` на `surface` з межею `line`.
+Скло (обидві плашки однакові): `bg-canvas/60 backdrop-blur-md rounded-card`, без обводки, `p-6 md:p-8`. Текст на плашках `text-ink` (`ink-muted` на розмитій фігурі читається гірше).
 
-Ілюстрація: обрізана фігура з першого екрана, декоративна (`alt=""`, `aria-hidden`), `w-figure`, лежить за карточкою справа й частково обрізана краєм панелі. З 768; на 375 прихована.
+Плашка 1: `h2` «03 — Contact» (`text-caption`, великими літерами, «03» у тонкій рамці `border border-ink`), заголовок «Looking for a designer?» (`text-heading font-normal`), підзаголовок «Tell me about your project, freelance task or vacancy.» і форма (`ContactForm` без власної карточки: скло на плашці). Усередині форми: контейнер `role="status"` (є завжди), зведення помилок, форма (`noValidate`): Name (`autocomplete="name"`), Email (`type="email"`, `autocomplete="email"`), Message (багаторядкове, підказка «Up to 1000 characters»), кнопка «Send Request» (`primary`). Поля — `FormField` на `surface` з межею `line`.
+
+Плашка 2: «Prefer email? perekos98@gmail.com» (`TextLink`, `mailto`, не зовнішнє; стани hover і focus) і «I reply within one working day.» (`text-caption`).
 
 **Перевірка (Server Action `submitContact`, `src/app/actions/contact.ts`; тексти й правила в `src/lib/contact-form.ts`):** пробіли на початку й у кінці ігноруються; ім'я не порожнє; пошта не порожня й у форматі name@example.com; повідомлення не порожнє й не довше за 1000 символів. Помилки під час друку не показуються.
 - Після натискання: над формою зведення «Check the form» (`tabIndex={-1}`, фокус переходить на нього), кожна помилка в ньому — посилання на своє поле; біля поля той самий текст, `aria-invalid`, `aria-describedby` і прихований префікс «Error:» (усе це вже робить `FormField`). Введене не стирається: сервер повертає значення, вони підставляються через `defaultValue`.
@@ -84,9 +86,9 @@
 - Захист від ботів: приховане поле-пастка `ref_code` (`sr-only`, `aria-hidden`, `tabIndex={-1}`, `autocomplete="off"`, мітка «Do not fill in this field»). Якщо воно заповнене, сервер відповідає як на успіх і нічого не робить.
 - Надсилання: після перевірки й honeypot сервер надсилає лист через Resend (від «Портфоліо <onboarding@resend.dev>», на пошту власниці, `replyTo` — пошта відвідувача, тема «Заявка з сайту від [ім'я]», звичайний текст з іменем, поштою й повідомленням). Ключ береться зі змінної `RESEND_API_KEY`. Якщо ключа немає, виняток або Resend повернув `error`, успіх не показується: статус `failed`, форма лишається з введеним, над нею текст збою; помилка пишеться в `console.error` на сервері без ключа.
 
-- **375:** одна колонка, ілюстрації немає, поля й кнопка на всю ширину карточки.
-- **768:** одна колонка, карточка під заголовком, ширина обмежена `max-w-content`; ілюстрація позаду, справа.
-- **1024:** два стовпці: ліворуч підпис, заголовок, підзаголовок і запасна пошта; праворуч карточка форми над ілюстрацією.
+- **375:** одна колонка: плашка 1 на всю ширину, плашка 2 під нею; ілюстрації немає.
+- **768:** одна колонка, плашки обмежені `max-w-content`, плашка 2 під плашкою 1; ілюстрація проглядає праворуч позаду (розмита крізь скло, чітка за краєм плашки).
+- **1024:** сітка на 5 колонок: плашка 1 на 3 (60%) на всю висоту; плашка 2 унизу праворуч (колонки 4–5). Ліва частина ілюстрації під плашкою 1 (розмита), права виходить з-під плашки й видна чітко.
 - **1440:** як на 1024 (панель обмежена `max-w-page`).
 
 **Компоненти:** `FormField` (Name — `text`, Email — `email`, Message — `multiline`), `Button`, `TextLink` (запасна пошта).
