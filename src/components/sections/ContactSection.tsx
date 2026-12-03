@@ -18,9 +18,9 @@ export function ContactSection() {
         <div className="relative overflow-hidden rounded-card border-4 border-accent bg-canvas p-3">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-0 top-1/2 hidden aspect-hero w-3/5 translate-x-1/4 -translate-y-1/2 md:block lg:translate-x-0"
+            className="pointer-events-none absolute right-0 top-1/2 hidden aspect-hero w-1/2 translate-x-1/4 -translate-y-1/2 md:block lg:translate-x-0"
           >
-            <Image src={orbitsCropped} alt="" fill sizes="60vw" className="object-contain" />
+            <Image src={orbitsCropped} alt="" fill sizes="50vw" className="object-contain" />
           </div>
 
           <div className="relative flex flex-col gap-3 lg:grid lg:grid-cols-5">
