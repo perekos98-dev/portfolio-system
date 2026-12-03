@@ -10,9 +10,17 @@ type TextLinkProps = {
   external?: boolean;
   /** Вимкнене: `aria-disabled`, без hover, клік нічого не робить. */
   disabled?: boolean;
+  /** Світлий варіант для смуги `accent`: текст `canvas`, hover `accent-soft`, фокус `canvas`, disabled `accent-soft`. */
+  inverse?: boolean;
 };
 
-export function TextLink({ href, children, external = false, disabled = false }: TextLinkProps) {
+export function TextLink({
+  href,
+  children,
+  external = false,
+  disabled = false,
+  inverse = false,
+}: TextLinkProps) {
   return (
     <a
       href={href}
@@ -20,8 +28,14 @@ export function TextLink({ href, children, external = false, disabled = false }:
       rel={external ? "noopener noreferrer" : undefined}
       aria-disabled={disabled || undefined}
       onClick={disabled ? (event) => event.preventDefault() : undefined}
-      className={`text-body underline underline-offset-4 outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink ${
-        disabled ? "cursor-not-allowed text-ink-muted" : "text-ink hover:text-accent"
+      className={`text-body underline underline-offset-4 outline-offset-2 focus-visible:outline-2 ${
+        inverse ? "focus-visible:outline-canvas" : "focus-visible:outline-ink"
+      } ${
+        disabled
+          ? `cursor-not-allowed ${inverse ? "text-accent-soft" : "text-ink-muted"}`
+          : inverse
+            ? "text-canvas hover:text-accent-soft"
+            : "text-ink hover:text-accent"
       }`}
     >
       {children}

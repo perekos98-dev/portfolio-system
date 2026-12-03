@@ -48,8 +48,8 @@
 - `FormField`: поле з підписом над ним (`label`) на `surface` з тонкою межею `line`, hover `accent-soft`. Типи `text`, `email`, `tel`, багаторядкове `multiline` (з `rounded-card`, решта `rounded-control`); стани default, hover, focus, заповнене, помилка, disabled (`canvas`, межа `line`, без hover). Помилка: проп `error` (текст `danger`, іконка, межа `danger`, прихований префікс «Error:»). Підказка: проп `hint` (замість неї показується помилка). Також `id` і `autoComplete`.
 - `Navigation`: пункти меню (`items` з `label` і `href`, `active` з `href`, `menuLabel`, `closeLabel`). Активний пункт: `accent` з підкресленням, `aria-current="page"`. На вузькому екрані меню в кнопці, відкрите лежить поверх контенту й закривається Escape; батько має бути `relative`.
 - `LanguageSwitcher`: перемикач мов (`languages` з `code` і `label`, `defaultValue`, `onChange`). Вибрана мова на `accent` (`aria-pressed`), решта `ink-muted`.
-- `LabelList`: рядок коротких міток із крапкою `accent` між ними (`items`). Не інтерактивний.
-- `TextLink`: текстове посилання (`href`, `children`, `external`, `disabled`). `text-ink` з підкресленням, hover `accent`, focus `outline-ink`, disabled `ink-muted` з `aria-disabled`. `external`: нова вкладка, стрілка ↗ і прихований текст «(opens in a new tab)» для скрінрідера.
+- `LabelList`: рядок коротких міток із крапкою `accent` між ними (`items`, `inverse` для смуги `accent`: текст `canvas`, крапки `accent-soft`). Не інтерактивний.
+- `TextLink`: текстове посилання (`href`, `children`, `external`, `disabled`, `inverse`). `text-ink` з підкресленням, hover `accent`, focus `outline-ink`, disabled `ink-muted` з `aria-disabled`. `inverse` для смуги `accent`: `text-canvas` з підкресленням, hover `accent-soft`, focus `outline-canvas`, disabled `accent-soft`. `external`: нова вкладка, стрілка ↗ і прихований текст «(opens in a new tab)» для скрінрідера.
 
 # Правила
 

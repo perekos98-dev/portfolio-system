@@ -15,6 +15,7 @@ import * as LabelListStories from "./LabelList.stories";
 
 - `items`: список підписів у порядку показу. Обов'язковий. Крапка стоїть лише між підписами в одному рядку: на початку рядка її обрізає контейнер.
 - `label`: підпис списку для скрінрідерів. За замовчуванням не задано.
+- `inverse`: світлий варіант для смуги `accent`: текст `canvas`, крапки `accent-soft`. За замовчуванням вимкнено.
 
 ## Варіанти і стани
 
@@ -22,7 +23,7 @@ import * as LabelListStories from "./LabelList.stories";
 
 ## Токени
 
-- Кольори: `ink` (текст), `accent` (крапки).
+- Кольори: `ink` (текст), `accent` (крапки); для `inverse`: `canvas` (текст), `accent-soft` (крапки, бо `accent` на смузі невидимий).
 - Шрифт: `font-sans`. Розмір тексту: `text-caption`.
 - Радіус: `rounded-control` (крапка).
 - Відступи: крапка `size-2`, зона під крапкою зліва від підпису `pl-8` (на вузькому екрані `pl-6`).
@@ -39,4 +40,5 @@ import * as LabelListStories from "./LabelList.stories";
 import { LabelList } from "@/components/LabelList";
 
 <LabelList items={["WEBSITES", "WEB SERVICES", "MOBILE APPS"]} />
+<LabelList items={["WEBSITES", "WEB SERVICES"]} inverse />
 ```

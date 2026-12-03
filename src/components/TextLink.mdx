@@ -17,6 +17,7 @@ import * as TextLinkStories from "./TextLink.stories";
 - `children`: текст посилання. Обов'язковий.
 - `external`: зовнішнє посилання. Відкривається в новій вкладці, після тексту стоїть стрілка ↗ (для скрінрідерів прихована), а скрінрідер додатково читає «(opens in a new tab)». За замовчуванням вимкнено.
 - `disabled`: вимкнене посилання. За замовчуванням вимкнено.
+- `inverse`: світлий варіант для смуги `accent`. За замовчуванням вимкнено.
 
 ## Стани
 
@@ -24,10 +25,11 @@ import * as TextLinkStories from "./TextLink.stories";
 - Hover: текст `accent`.
 - Focus: контур `ink` (`outline-2`, `outline-offset-2`), видно лише з клавіатури.
 - Disabled: текст `ink-muted`, `aria-disabled`, hover немає, клік нічого не робить. Посилання лишається в порядку Tab, тож скрінрідер його знаходить.
+- З `inverse`: текст `canvas` з підкресленням, hover `accent-soft`, контур фокуса `canvas`, disabled `accent-soft`. `external` працює так само.
 
 ## Токени
 
-- Кольори: `ink`, `accent`, `ink-muted`.
+- Кольори: `ink`, `accent`, `ink-muted`; для `inverse`: `canvas`, `accent-soft`.
 - Розмір тексту: `text-body`.
 - Підкреслення: `underline-offset-4`. Контур фокуса: `outline-2`, `outline-offset-2`.
 
@@ -37,12 +39,15 @@ import * as TextLinkStories from "./TextLink.stories";
 - Зовнішні сайти завжди з `external`.
 - Не для дій на сторінці: для них `Button`.
 
+- На смузі кольору `accent` став `inverse`, на світлому фоні звичайне.
+
 ## Як брати в код
 
 ```tsx
 import { TextLink } from "@/components/TextLink";
 
 <TextLink href="#about">About</TextLink>
+<TextLink href="#about" inverse>About</TextLink>
 <TextLink href="mailto:perekos98@gmail.com">perekos98@gmail.com</TextLink>
 <TextLink href="https://www.behance.net/81eaad19" external>Behance</TextLink>
 ```

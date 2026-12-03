@@ -95,11 +95,11 @@
 
 ## 6. Футер — `footer`
 
-**Зміст:** `footer#footer` (`mt-section`), усередині `max-w-page`, `px-4 md:px-8`. Зверху `LabelList` з тими самими мітками, що на першому екрані (Websites, Web services, Mobile apps); під ним лінія `border-t border-line`, `py-6 md:py-8`.
+**Зміст:** `footer#footer` (`mt-section bg-accent text-canvas`): смуга кольору Skills на всю ширину сторінки, усередині `max-w-page`, `px-4 md:px-8`. На смузі лише `text-canvas` і `text-accent-soft`. Зверху `LabelList inverse` з тими самими мітками, що на першому екрані (Websites, Web services, Mobile apps); під ним лінія `border-t border-canvas`, `py-6 md:py-8`.
 
 Нижня частина:
-- Ліворуч: логотип «.perekos T.» (веде на `#top`, без `tracking-logo`) і під ним «© 2026 Taisiia Perekos» (`text-caption text-ink-muted`).
-- Праворуч дві групи з малим заголовком (`text-caption`, великі літери, `text-ink-muted`): Navigate (`nav aria-label="Footer"`): Skills → `#skills`, About → `#about`, Contact → `#contact`; Contact: Email (`mailto:perekos98@gmail.com`, звичайне), Behance https://www.behance.net/81eaad19 і LinkedIn https://www.linkedin.com/in/taya-perekos/ (зовнішні: стрілка ↗, нова вкладка).
+- Ліворуч: логотип «.perekos T.» (веде на `#top`, без `tracking-logo`) і під ним «© 2026 Taisiia Perekos» (`text-caption text-canvas`); логотип `text-canvas`, hover `accent-soft`, фокус `outline-canvas`.
+- Праворуч дві групи з малим заголовком (`text-caption`, великі літери, `text-canvas`; ієрархія лише розміром і регістром): Navigate (`nav aria-label="Footer"`): Skills → `#skills`, About → `#about`, Contact → `#contact`; Contact: Email (`mailto:perekos98@gmail.com`, звичайне), Behance https://www.behance.net/81eaad19 і LinkedIn https://www.linkedin.com/in/taya-perekos/ (зовнішні: стрілка ↗, нова вкладка). Усі посилання `TextLink inverse`.
 - У кінці правої частини «Back to top ↑» → `#top`.
 
 - **375:** одна колонка: мітки, логотип із роком, групи одна під одною, «Back to top».
@@ -107,7 +107,7 @@
 - **1024:** як на 768, групи притиснуті до правого краю контенту.
 - **1440:** як на 1024 (контент обмежений `max-w-page`).
 
-**Компоненти:** `LabelList`, `TextLink`.
+**Компоненти:** `LabelList` (`inverse`), `TextLink` (`inverse`).
 
 ## Що додати в систему
 
