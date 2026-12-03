@@ -137,7 +137,7 @@ export function ContactForm() {
               />
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
               <div className="w-full *:w-full md:w-auto md:*:w-auto">
                 <Button type="submit" loading={pending} className="w-full md:w-auto">
                   {pending ? contactTexts.sending : "Send Request"}
