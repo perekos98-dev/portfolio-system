@@ -34,7 +34,7 @@ export function AboutSection() {
             About
           </h2>
 
-          <p className="order-2 text-justify text-body font-normal text-ink hyphens-auto">
+          <p className="order-2 text-justify text-body font-normal text-ink hyphens-auto lg:text-lead">
             I&apos;m a Web &amp; Mobile UI/UX designer. I design websites and mobile apps. I worked
             at a design agency on websites, redesigns and interface improvements. In my projects I
             cover the full path: research, user flows, wireframes, a UI kit and final screens.
