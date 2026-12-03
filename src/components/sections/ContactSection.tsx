@@ -1,7 +1,6 @@
 import Image from "next/image";
 
 import orbits from "@/assets/hero-orbits.png";
-import { TextLink } from "@/components/TextLink";
 import { ContactForm } from "./ContactForm";
 
 // An outer panel: canvas, accent border, content centred. The picture from the first screen (the
@@ -39,13 +38,6 @@ export function ContactSection() {
               </p>
             </div>
             <ContactForm />
-            <div className="flex flex-col gap-2 border-t border-line pt-4 text-caption text-ink">
-              <p>
-                Prefer email?{" "}
-                <TextLink href="mailto:perekos98@gmail.com">perekos98@gmail.com</TextLink>
-              </p>
-              <p>I reply within one working day.</p>
-            </div>
           </div>
         </div>
       </div>

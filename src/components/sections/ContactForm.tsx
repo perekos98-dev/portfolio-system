@@ -5,6 +5,7 @@ import { useActionState, useEffect, useRef, type MouseEvent } from "react";
 import { submitContact } from "@/app/actions/contact";
 import { Button } from "@/components/Button";
 import { FormField } from "@/components/FormField";
+import { TextLink } from "@/components/TextLink";
 import {
   contactTexts,
   HONEYPOT_NAME,
@@ -136,10 +137,19 @@ export function ContactForm() {
               />
             </div>
 
-            <div className="*:w-full md:*:w-auto">
-              <Button type="submit" loading={pending} className="w-full md:w-auto">
-                {pending ? contactTexts.sending : "Send Request"}
-              </Button>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+              <div className="w-full *:w-full md:w-auto md:*:w-auto">
+                <Button type="submit" loading={pending} className="w-full md:w-auto">
+                  {pending ? contactTexts.sending : "Send Request"}
+                </Button>
+              </div>
+              <div className="flex flex-col gap-2 text-caption text-ink">
+                <p>
+                  Prefer email?{" "}
+                  <TextLink href="mailto:perekos98@gmail.com">perekos98@gmail.com</TextLink>
+                </p>
+                <p>I reply within one working day.</p>
+              </div>
             </div>
           </form>
         </>
