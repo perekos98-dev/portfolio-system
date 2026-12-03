@@ -68,15 +68,13 @@
 
 ## 5. Форма заявки — `contact`
 
-**Зміст:** `section#contact` (`mt-section scroll-mt-8`), усередині `max-w-page`, `px-4 md:px-8`. Зовнішня панель: `bg-canvas border-4 border-accent rounded-card relative overflow-hidden p-3`. На ній ілюстрація й дві скляні плашки.
+**Зміст:** `section#contact` (`mt-section scroll-mt-8`), усередині `max-w-page`, `px-4 md:px-8`. Зовнішня панель: `bg-canvas border-4 border-accent rounded-card relative overflow-hidden p-6 md:p-8`, вміст по центру по горизонталі й вертикалі (`flex items-center justify-center`). На ній ілюстрація й одна скляна плашка.
 
-Ілюстрація: обрізана фігура з першого екрана, декоративна (`alt=""`, `aria-hidden`), менша (`w-1/2`, `aspect-hero`), по центру панелі по вертикалі, притиснута праворуч, лежить під плашками. З 768; на 375 прихована.
+Ілюстрація: повна фігура з першого екрана без обрізання (`hero-orbits.png`, власне прозоре поле навколо, тому краї м'які й градієнта не потрібно), декоративна (`alt=""`, `aria-hidden`), по центру панелі, вписана за висотою панелі з вільним полем (`object-contain`, `inset-6 md:inset-8`), лежить під плашкою. З 768; на 375 прихована.
 
-Скло (обидві плашки однакові): `bg-canvas/60 backdrop-blur-md rounded-card`, без обводки, `p-6 md:p-8`. Текст на плашках `text-ink` (`ink-muted` на розмитій фігурі читається гірше).
+Скло: одна плашка по центру, `max-w-content`, `bg-canvas/60 backdrop-blur-md rounded-card p-6`, без обводки, шаром вище ілюстрації. Текст на ній `text-ink` (`ink-muted` на розмитій фігурі читається гірше).
 
-Плашка 1: `h2` «03 — Contact» (`text-caption`, великими літерами, «03» у тонкій рамці `border border-ink`), заголовок «Looking for a designer?» (`text-heading font-normal`), підзаголовок «Tell me about your project, freelance task or vacancy.» і форма (`ContactForm` без власної карточки: скло на плашці). Усередині форми: контейнер `role="status"` (є завжди), зведення помилок, форма (`noValidate`): Name (`autocomplete="name"`), Email (`type="email"`, `autocomplete="email"`), Message (багаторядкове, підказка «Up to 1000 characters»), кнопка «Send Request» (`primary`). Поля — `FormField` на `surface` з межею `line`.
-
-Плашка 2: «Prefer email? perekos98@gmail.com» (`TextLink`, `mailto`, не зовнішнє; стани hover і focus) і «I reply within one working day.» (`text-caption`).
+Зверху вниз у плашці: `h2` «03 — Contact» (`text-caption`, великими літерами, «03» у тонкій рамці `border border-ink`), заголовок «Looking for a designer?» (`text-heading font-normal`), підзаголовок «Tell me about your project, freelance task or vacancy.», форма (`ContactForm` без власної карточки). Усередині форми: контейнер `role="status"` (є завжди), зведення помилок, форма (`noValidate`): Name (`autocomplete="name"`), Email (`type="email"`, `autocomplete="email"`), Message (багаторядкове, підказка «Up to 1000 characters»), кнопка «Send Request» (`primary`). Поля — `FormField` на `surface` з межею `line`. Внизу під лінією `border-t border-line` дрібний рядок `text-caption text-ink`: «Prefer email?» з `TextLink` (`mailto`, не зовнішнє) на perekos98@gmail.com і «I reply within one working day.».
 
 **Перевірка (Server Action `submitContact`, `src/app/actions/contact.ts`; тексти й правила в `src/lib/contact-form.ts`):** пробіли на початку й у кінці ігноруються; ім'я не порожнє; пошта не порожня й у форматі name@example.com; повідомлення не порожнє й не довше за 1000 символів. Помилки під час друку не показуються.
 - Після натискання: над формою зведення «Check the form» (`tabIndex={-1}`, фокус переходить на нього), кожна помилка в ньому — посилання на своє поле; біля поля той самий текст, `aria-invalid`, `aria-describedby` і прихований префікс «Error:» (усе це вже робить `FormField`). Введене не стирається: сервер повертає значення, вони підставляються через `defaultValue`.
@@ -86,9 +84,9 @@
 - Захист від ботів: приховане поле-пастка `ref_code` (`sr-only`, `aria-hidden`, `tabIndex={-1}`, `autocomplete="off"`, мітка «Do not fill in this field»). Якщо воно заповнене, сервер відповідає як на успіх і нічого не робить.
 - Надсилання: після перевірки й honeypot сервер надсилає лист через Resend (від «Портфоліо <onboarding@resend.dev>», на пошту власниці, `replyTo` — пошта відвідувача, тема «Заявка з сайту від [ім'я]», звичайний текст з іменем, поштою й повідомленням). Ключ береться зі змінної `RESEND_API_KEY`. Якщо ключа немає, виняток або Resend повернув `error`, успіх не показується: статус `failed`, форма лишається з введеним, над нею текст збою; помилка пишеться в `console.error` на сервері без ключа.
 
-- **375:** одна колонка: плашка 1 на всю ширину, плашка 2 під нею; ілюстрації немає.
-- **768:** одна колонка, плашки обмежені `max-w-content`, плашка 2 під плашкою 1; ілюстрація проглядає праворуч позаду (розмита крізь скло, чітка за краєм плашки).
-- **1024:** сітка на 5 колонок: плашка 1 на 3 (60%) на всю висоту; плашка 2 унизу праворуч (колонки 4–5). Ліва частина ілюстрації під плашкою 1 (розмита), права виходить з-під плашки й видна чітко.
+- **375:** плашка на всю ширину панелі; ілюстрації немає.
+- **768:** плашка по центру, `max-w-content`; ілюстрація трохи ширша за плашку, чітка по її краях і розмита крізь скло в центрі.
+- **1024:** як на 768, ілюстрація більша разом із висотою панелі.
 - **1440:** як на 1024 (панель обмежена `max-w-page`).
 
 **Компоненти:** `FormField` (Name — `text`, Email — `email`, Message — `multiline`), `Button`, `TextLink` (запасна пошта).
