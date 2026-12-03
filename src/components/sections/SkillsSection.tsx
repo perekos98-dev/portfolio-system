@@ -39,7 +39,7 @@ export function SkillsSection() {
             {directions.map((item) => (
               <li
                 key={item.number}
-                className="flex flex-col gap-2 border-t border-canvas py-4 md:grid md:grid-cols-6 md:items-baseline md:gap-4 md:py-6"
+                className="flex flex-col gap-2 border-t border-canvas py-4 lg:last:border-b md:grid md:grid-cols-6 md:items-baseline md:gap-4 md:py-6"
               >
                 <span className="text-caption md:col-span-1">{item.number}</span>
                 <h3 className="text-lead font-semibold md:col-span-2">{item.title}</h3>
@@ -48,7 +48,7 @@ export function SkillsSection() {
             ))}
           </ul>
 
-          <div className="order-2 flex flex-col gap-4 lg:order-1 lg:col-span-1">
+          <div className="order-2 flex flex-col gap-4 lg:order-1 lg:col-span-1 lg:justify-between">
             <p className="text-caption md:text-justify md:hyphens-auto">
               Figma for interfaces. Claude, ChatGPT and Midjourney for ideas, texts and visuals.
               Claude Code turns designs into live sites.
