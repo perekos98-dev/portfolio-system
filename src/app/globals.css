@@ -49,8 +49,14 @@
   --animate-float: float 14s ease-in-out infinite;
   --animate-float-reverse: float-reverse 18s ease-in-out infinite;
 
+  /* One full turn, for the figure of the home page hero. Use only with motion-safe: */
+  --animate-turn: turn 30s linear infinite;
+
   --animate-blink: blink 1s step-end infinite; /* decorative text cursor */
 
+  @keyframes turn {
+    to { transform: rotate(360deg); }
+  }
   @keyframes blink {
     50% { opacity: 0; }
   }

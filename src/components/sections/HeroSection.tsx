@@ -29,7 +29,7 @@ export function HeroFigure() {
           alt=""
           fill
           sizes="53vw"
-          className="object-contain"
+          className="object-contain motion-safe:animate-turn"
         />
       </div>
     </div>
@@ -66,7 +66,7 @@ export function HeroSection() {
             alt=""
             fill
             sizes="100vw"
-            className="object-contain"
+            className="object-contain motion-safe:animate-turn"
           />
         </div>
 
