@@ -66,6 +66,33 @@ import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks';
   <div><span className="font-sans text-caption text-ink-muted">text-lead</span><p className="font-sans text-lead">Швидка руда лисиця стрибає через ліниву собаку</p></div>
   <div><span className="font-sans text-caption text-ink-muted">text-heading</span><p className="font-sans text-heading">Швидка руда лисиця</p></div>
   <div><span className="font-sans text-caption text-ink-muted">text-display</span><p className="font-sans text-display">Дизайн</p></div>
+  <div><span className="font-sans text-caption text-ink-muted">text-display-xl (лише для `h1` сторінки «Про мене» на широкому екрані)</span><p className="font-sans text-display-xl">Дизайн</p></div>
+  <div><span className="font-sans text-caption text-ink-muted">text-title (заголовки секцій сторінки «Про мене»)</span><p className="font-sans text-title">Швидка руда лисиця</p></div>
+  <div><span className="font-sans text-caption text-ink-muted">text-intro (абзац вступу сторінки «Про мене» на широкому екрані)</span><p className="font-sans text-intro">Швидка руда лисиця стрибає через ліниву собаку</p></div>
+  <div><span className="font-sans text-caption text-ink-muted">leading-display (щільні рядки великого заголовка)</span><p className="font-sans text-heading leading-display">Швидка<br />руда лисиця</p></div>
+</div>
+
+</section>
+
+<section className="mb-8">
+
+<h2 className="mb-4 font-sans text-lead font-semibold text-ink">Анімація</h2>
+
+<p className="mb-4 font-sans text-body">Повільне плавання з легким обертанням для декоративних фігур. Лише через `motion-safe:`, тож при зменшеному русі фігури стоять.</p>
+
+<div className="flex flex-wrap gap-8 py-4">
+  <div className="flex flex-col items-center gap-4">
+    <div className="rounded-card bg-accent-soft p-8 motion-safe:animate-float" />
+    <span className="font-sans text-caption text-ink-muted">animate-float</span>
+  </div>
+  <div className="flex flex-col items-center gap-4">
+    <div className="rounded-card bg-accent-soft p-8 motion-safe:animate-float-reverse" />
+    <span className="font-sans text-caption text-ink-muted">animate-float-reverse</span>
+  </div>
+  <div className="flex flex-col items-center gap-4">
+    <div className="h-6 w-0.5 bg-accent motion-safe:animate-blink" />
+    <span className="font-sans text-caption text-ink-muted">animate-blink (миготливий курсор)</span>
+  </div>
 </div>
 
 </section>
@@ -109,6 +136,7 @@ import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks';
 <h2 className="mb-4 font-sans text-lead font-semibold text-ink">Розкладка сторінки</h2>
 
 <div className="flex flex-col gap-6">
+  <div><span className="font-sans text-caption text-ink-muted">--spacing-section-compact (mt-section-compact)</span><p className="font-sans text-body">Компактна відстань між секціями на сторінці «Про мене». Лише для сторінок, не для компонентів.</p></div>
   <div><span className="font-sans text-caption text-ink-muted">--container-figure (w-figure)</span><p className="font-sans text-body">Ширина блоку 3D-фігури на першому екрані. Лише для сторінок, не для компонентів.</p></div>
   <div><span className="font-sans text-caption text-ink-muted">--container-lead (max-w-lead)</span><p className="font-sans text-body">Найбільша ширина вступного абзацу на першому екрані. Лише для сторінок, не для компонентів.</p></div>
   <div><span className="font-sans text-caption text-ink-muted">--container-content (max-w-content)</span><p className="font-sans text-body">Найбільша ширина текстових блоків і форми в секціях головної. Лише для сторінок, не для компонентів.</p></div>

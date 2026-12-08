@@ -2,7 +2,7 @@
 
 # Проєкт і стек
 
-Сайт-портфоліо Taisiia Perekos (Web & Mobile UI/UX Designer) на власній дизайн-системі. Головна зібрана в `src/app/page.tsx` із секцій у `src/components/sections` (опис: `docs/homepage.md`).
+Сайт-портфоліо Taisiia Perekos (Web & Mobile UI/UX Designer) на власній дизайн-системі. Головна зібрана в `src/app/page.tsx` із секцій у `src/components/sections` (опис: `docs/homepage.md`), сторінка `/about` — у `src/app/about/page.tsx` (опис: `docs/about.md`).
 
 - Next.js (App Router), TypeScript, Tailwind CSS.
 - Storybook (`@storybook/nextjs-vite`) показує токени й компоненти окремо від сайту.
@@ -31,6 +31,8 @@
 
 - Шрифт `font-sans`: Inter (`next/font`, latin і cyrillic), запасні Helvetica Neue, Arial, sans-serif.
 - Розміри `text-*` (висота рядка вбудована): `caption`, `body`, `button` (жирність 600), `lead`, `heading`, `display` (трекінг −0.03em, жирність 700). Приклад: `text-lead`.
+- `text-display-xl` (110px; висота рядка, трекінг і жирність як у `display`): лише для `h1` сторінки `/about` на `xl:`.
+- Лише для `/about`: `text-title` (36px, `h2` «HOW I THINK» і «EXPERIENCE»), `text-intro` (20–22px, абзац вступу від `lg:`), `leading-display` (0.9, рядки `h1` від `lg:`).
 - `tracking-logo` (−0.1em): лише для «T.» у логотипі шапки.
 
 # Відступи, радіуси й пропорції
@@ -38,13 +40,18 @@
 - Відступи окремих токенів не мають: лише кроки Tailwind 2, 3, 4, 6, 8 (8, 12, 16, 24, 32 px), напр. `p-4`, `gap-6`.
 - Радіуси: `rounded-control` (кнопки, поля, 9999px), `rounded-card` (картки, 16px).
 - Пропорції картинок: `aspect-hero` (1/1), `aspect-cover` (4/3); стандартні `aspect-*` Tailwind збережені.
-- Токени розкладки, лише для розкладки сторінок і секцій, не для компонентів системи: `max-w-page` (1280px, ширина контенту), `*-section` (160px, відстань між секціями, напр. `mt-section`), `w-figure` (42%, блок фігури першого екрана), `max-w-lead` (28rem, абзац першого екрана), `max-w-content` (40rem, текстові блоки й форма в секціях).
+- Токени розкладки, лише для розкладки сторінок і секцій, не для компонентів системи: `max-w-page` (1280px, ширина контенту), `*-section` (160px, відстань між секціями, напр. `mt-section`), `*-section-compact` (80px, компактна відстань, сторінка `/about`), `w-figure` (42%, блок фігури першого екрана), `max-w-lead` (28rem, абзац першого екрана), `max-w-content` (40rem, текстові блоки й форма в секціях).
+
+# Анімація
+
+- `animate-float`, `animate-float-reverse`: повільне плавання з легким обертанням декоративних фігур (два напрямки). Лише через `motion-safe:`.
+- `animate-blink`: миготливий декоративний курсор у смузі `about-question`. Лише через `motion-safe:`.
 
 # Компоненти
 
 Кожен має історію `Components/<Назва>` і docs `<Назва>.mdx` поруч у `src/components`.
 
-- `Button`: кнопка. Варіанти `primary`, `secondary` (межа `ink-muted`), `soft` (на `accent-soft`); розміри `md`, `lg`; стани default, hover, focus, disabled, loading. Вимкнена через `aria-disabled`, пояснення під нею: проп `disabledReason`. Відправка: проп `loading` (нативний `disabled`, `aria-busy`, вигляд як у вимкненої, текст у children).
+- `Button`: кнопка. Варіанти `primary`, `secondary` (межа `ink-muted`), `soft` (на `accent-soft`), `outline` (межа `accent`); з `href` це посилання (`next/link`); розміри `md`, `lg`; стани default, hover, focus, disabled, loading. Вимкнена через `aria-disabled`, пояснення під нею: проп `disabledReason`. Відправка: проп `loading` (нативний `disabled`, `aria-busy`, вигляд як у вимкненої, текст у children).
 - `FormField`: поле з підписом над ним (`label`) на `surface` з тонкою межею `line`, hover `accent-soft`. Типи `text`, `email`, `tel`, багаторядкове `multiline` (з `rounded-card`, решта `rounded-control`); стани default, hover, focus, заповнене, помилка, disabled (`canvas`, межа `line`, без hover). Помилка: проп `error` (текст `danger`, іконка, межа `danger`, прихований префікс «Error:»). Підказка: проп `hint` (замість неї показується помилка). Також `id` і `autoComplete`.
 - `Navigation`: пункти меню (`items` з `label` і `href`, `active` з `href`, `menuLabel`, `closeLabel`). Активний пункт: `accent` з підкресленням, `aria-current="page"`. На вузькому екрані меню в кнопці, відкрите лежить поверх контенту й закривається Escape; батько має бути `relative`.
 - `LanguageSwitcher`: перемикач мов (`languages` з `code` і `label`, `defaultValue`, `onChange`). Вибрана мова на `accent` (`aria-pressed`), решта `ink-muted`.
@@ -55,10 +62,10 @@
 
 - Кольори, розміри тексту, радіуси й пропорції картинок тільки з токенів. Нові кольори не додавати.
 - Класи, яких немає в `@theme` (`text-white`, `bg-black`, `text-sm`, `rounded-md`), не використовувати: вони мовчки не працюють.
-- Відступи в компонентах лише з кроків 8, 12, 16, 24, 32 px (числа 2, 3, 4, 6, 8 у класах). Токени розкладки (`max-w-page`, `*-section`, `w-figure`, `max-w-lead`, `max-w-content`) лише на сторінках і в секціях. Ширина контенту й відстань між секціями тільки через них; бічні поля з кроків системи (`px-4 md:px-8`).
+- Відступи в компонентах лише з кроків 8, 12, 16, 24, 32 px (числа 2, 3, 4, 6, 8 у класах). Токени розкладки (`max-w-page`, `*-section`, `*-section-compact`, `w-figure`, `max-w-lead`, `max-w-content`) лише на сторінках і в секціях. Ширина контенту й відстань між секціями тільки через них; бічні поля з кроків системи (`px-4 md:px-8`).
 - Довільні значення в квадратних дужках (`p-[13px]`, `h-[150px]`, `text-[#...]`) заборонені.
 - Прийняті стандартні класи Tailwind, окремих токенів не створюємо й не змінюємо: жирність (`font-normal`, `font-semibold`, `font-bold`), товщини (`border-2`, `border-4` (лише для зовнішньої панелі Contact), `outline-2`, `outline-offset-2`, `underline-offset-4`), hover-анімація (`motion-safe:hover:scale-105`, `motion-safe:transition-transform`, лише через `motion-safe`).
-- `backdrop-blur-md` і прозорість токена з `/60` (`bg-canvas/60`) прийняті лише для однієї скляної плашки секції Contact; в інших місцях не використовувати.
+- `backdrop-blur-md` і прозорість токена з `/60` (`bg-canvas/60`) прийняті лише для однієї скляної плашки секції Contact і матових карток 01 та 02 секції `about-thinking` на `/about`; в інших місцях не використовувати.
 - Готові компоненти використовувати замість нових. Бракує елемента: перелічити, чого бракує, і спитати мене.
 - Кожен інтерактивний елемент має стани default, hover, focus і disabled; поле форми ще й помилку.
 - Вимкнена кнопка через `aria-disabled` з поясненням (`disabledReason`).
@@ -81,5 +88,6 @@
 
 - План сайту: `plan.html` (у корені проєкту).
 - Опис головної сторінки (секції, id, поведінка на 375, 768, 1024, 1440): `docs/homepage.md`.
+- Опис сторінки «Про мене» `/about` (секції, id, поведінка на 375, 768, 1024, 1440): `docs/about.md`.
 - Спільне для всіх сторінок (навігація, футер, обгортка): `docs/layout.md`.
 - Storybook: `npm run storybook`, адреса `http://localhost:6006` (токени на сторінці `Foundations/Tokens`).

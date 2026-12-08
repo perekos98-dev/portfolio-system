@@ -1,8 +1,11 @@
-import { useId, type ButtonHTMLAttributes } from "react";
+import Link from "next/link";
+import { useId, type AnchorHTMLAttributes, type ButtonHTMLAttributes } from "react";
 
 type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "disabled"> & {
-  /** Вигляд кнопки: `primary` — на кольорі accent, `secondary` — без заливки, з межею, `soft` — на світлій підкладці accent-soft. */
-  variant?: "primary" | "secondary" | "soft";
+  /** Вигляд кнопки: `primary` — на кольорі accent, `secondary` — без заливки, з межею, `soft` — на світлій підкладці accent-soft, `outline` — без заливки, з межею accent. */
+  variant?: "primary" | "secondary" | "soft" | "outline";
+  /** Адреса. Якщо задана, замість `button` рендериться посилання (`next/link`) з тим самим виглядом. */
+  href?: string;
   /** Розмір: `md` — звичайний, `lg` — великий. */
   size?: "md" | "lg";
   /** Вимкнена кнопка. Лишається у фокусі (aria-disabled), клік не спрацьовує. */
@@ -27,6 +30,7 @@ const variants = {
   secondary:
     "border-ink-muted text-ink hover:bg-accent-soft",
   soft: "border-accent-soft bg-accent-soft text-ink hover:border-ink",
+  outline: "border-accent text-ink hover:bg-accent-soft",
 };
 
 const disabledStyle =
@@ -41,28 +45,54 @@ export function Button({
   className = "",
   onClick,
   type = "button",
+  href,
   children,
   ...rest
 }: ButtonProps) {
   const reasonId = useId();
   const hasReason = disabled && Boolean(disabledReason);
+  const describedBy = hasReason ? reasonId : rest["aria-describedby"];
+  const classes = `${base} ${sizes[size]} ${
+    disabled || loading ? disabledStyle : variants[variant]
+  } ${className}`;
 
   return (
     <div className="inline-flex flex-col items-start gap-2">
-      <button
-        {...rest}
-        type={type}
-        disabled={loading}
-        aria-busy={loading || undefined}
-        aria-disabled={disabled || undefined}
-        aria-describedby={hasReason ? reasonId : rest["aria-describedby"]}
-        onClick={disabled ? (e) => e.preventDefault() : onClick}
-        className={`${base} ${sizes[size]} ${
-          disabled || loading ? disabledStyle : variants[variant]
-        } ${className}`}
-      >
-        {children}
-      </button>
+      {href === undefined ? (
+        <button
+          {...rest}
+          type={type}
+          disabled={loading}
+          aria-busy={loading || undefined}
+          aria-disabled={disabled || undefined}
+          aria-describedby={describedBy}
+          onClick={disabled ? (e) => e.preventDefault() : onClick}
+          className={classes}
+        >
+          {children}
+        </button>
+      ) : disabled ? (
+        // A disabled link has no address, so it cannot be followed; it stays focusable.
+        <a
+          {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}
+          role="link"
+          tabIndex={0}
+          aria-disabled
+          aria-describedby={describedBy}
+          className={classes}
+        >
+          {children}
+        </a>
+      ) : (
+        <Link
+          {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}
+          href={href}
+          onClick={onClick as AnchorHTMLAttributes<HTMLAnchorElement>["onClick"]}
+          className={classes}
+        >
+          {children}
+        </Link>
+      )}
       {hasReason && (
         <p id={reasonId} className="text-caption text-ink-muted">
           {disabledReason}

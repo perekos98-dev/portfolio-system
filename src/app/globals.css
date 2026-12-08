@@ -39,6 +39,35 @@
   --text-display--line-height: 1.05;
   --text-display--letter-spacing: -0.03em;
   --text-display--font-weight: 700;
+  --text-display-xl: 110px; /* only the h1 of /about, from xl: */
+  --text-display-xl--line-height: 1.05;
+  --text-display-xl--letter-spacing: -0.03em;
+  --text-display-xl--font-weight: 700;
+
+  /* Slow float with a slight turn, for decorative figures; two directions so that copies
+     do not move alike. Use only with motion-safe: */
+  --animate-float: float 14s ease-in-out infinite;
+  --animate-float-reverse: float-reverse 18s ease-in-out infinite;
+
+  --animate-blink: blink 1s step-end infinite; /* decorative text cursor */
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(8deg); }
+  }
+  @keyframes float-reverse {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(12px) rotate(-8deg); }
+  }
+
+  --text-title: 36px; /* h2 of "How I think" and "Experience" on /about */
+  --text-title--line-height: 1.2;
+  --text-intro: clamp(20px, 1.53vw, 22px); /* intro paragraph of /about from lg:, 22/36 at 1440 */
+  --text-intro--line-height: 1.636;
+  --leading-display: 0.9; /* leading-display: tight lines of the /about h1 from lg: */
 
   /* Radii */
   --radius-*: initial;
@@ -52,6 +81,7 @@
   /* Page layout: for pages only, not for components */
   --container-page: 1280px; /* max-w-page */
   --spacing-section: 160px; /* py-section, gap-section, ... */
+  --spacing-section-compact: 80px; /* mt-section-compact: tighter section spacing, /about */
   --container-figure: 42%; /* w-figure: width of the hero figure box */
   --container-lead: 28rem; /* max-w-lead: width of the lead paragraph */
   --container-content: 40rem; /* max-w-content: width of text and form blocks; pages only */

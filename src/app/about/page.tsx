@@ -1,0 +1,21 @@
+import { AboutCtaSection } from "@/components/sections/AboutCtaSection";
+import { AboutExperienceSection } from "@/components/sections/AboutExperienceSection";
+import { AboutIntroSection } from "@/components/sections/AboutIntroSection";
+import { AboutQuestionSection } from "@/components/sections/AboutQuestionSection";
+import { AboutThinkingSection } from "@/components/sections/AboutThinkingSection";
+
+// Sections and their order: docs/about.md. The header, the footer and the grid around the page
+// come from src/app/layout.tsx; <main> takes the row between them.
+// -mb-section cancels the footer's top margin on this page only: the space above the footer is the
+// bottom padding of the last section, about half of what it is elsewhere.
+export default function About() {
+  return (
+    <main className="col-start-1 row-start-1 -mb-section min-w-0">
+      <AboutIntroSection />
+      <AboutQuestionSection />
+      <AboutThinkingSection />
+      <AboutExperienceSection />
+      <AboutCtaSection />
+    </main>
+  );
+}

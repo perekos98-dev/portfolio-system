@@ -5,7 +5,7 @@ import * as ButtonStories from "./Button.stories";
 
 # Button (кнопка)
 
-Кнопка запускає дію: надіслати форму, відкрити проєкт, написати мені. Є три варіанти (основна, другорядна й м'яка), два розміри та стани default, hover, focus, disabled і loading.
+Кнопка запускає дію: надіслати форму, відкрити проєкт, написати мені. Є чотири варіанти (основна, другорядна, м'яка й з акцентною обводкою), два розміри та стани default, hover, focus, disabled і loading. З `href` це посилання з виглядом кнопки.
 
 <Canvas of={ButtonStories.Playground} />
 
@@ -13,7 +13,8 @@ import * as ButtonStories from "./Button.stories";
 
 ## Параметри
 
-- `variant`: `primary`, `secondary` або `soft`. За замовчуванням `primary`.
+- `variant`: `primary`, `secondary`, `soft` або `outline`. За замовчуванням `primary`.
+- `href`: адреса. Якщо задана, рендериться посилання (`next/link`). За замовчуванням не задано.
 - `size`: `md` (звичайний) або `lg` (великий). За замовчуванням `md`.
 - `disabled`: `true` або `false`. За замовчуванням `false`.
 - `loading`: `true` або `false`. Стан відправки, окремий від `disabled`. За замовчуванням `false`.
@@ -25,10 +26,15 @@ import * as ButtonStories from "./Button.stories";
 - **primary**: заливка `accent`, текст `canvas`. Контраст тексту достатній для читання.
 - **secondary**: без заливки, межа `ink-muted`, текст `ink`.
 - **soft**: підкладка `accent-soft`, межа того ж кольору, текст `ink`. Для додаткової дії поруч з основною, коли межа зайва.
-- **hover**: primary темнішає до `ink`; secondary отримує підкладку `accent-soft`; soft отримує межу `ink`.
+- **outline**: без заливки, межа `accent`, текст `ink`.
+- **hover**: primary темнішає до `ink`; secondary та outline отримують підкладку `accent-soft`; soft отримує межу `ink`.
 - **focus** (клавіша Tab): чіткий контур кольору `ink` з відступом від кнопки. Добре видно і на сторінці, і на кнопці.
 - **disabled**: підкладка `surface`, текст `ink-muted`, без видимої межі (вона збігається з підкладкою `surface`), курсор «заборонено». Кнопка робиться через `aria-disabled`, а не атрибут `disabled`, тому лишається у фокусі, а клік нічого не робить. Пояснення з `disabledReason` стоїть під кнопкою й зв'язане з нею через `aria-describedby`.
 - **loading**: кнопка відправки, поки йде надсилання. На `button` стоїть нативний атрибут `disabled` і `aria-busy="true"`, тож повторне натискання неможливе. Вигляд той самий, що й у вимкненої: підкладка `surface`, текст `ink-muted`, курсор «заборонено», hover не діє. Текст стану (наприклад «Sending…») передають через children; `disabledReason` для нього не потрібен.
+
+## Кнопка-посилання
+
+З пропом `href` замість `button` стоїть справжнє посилання (`next/link`): вигляд, hover і focus ті самі. Вимкнене посилання лишається без адреси, з `role="link"`, `aria-disabled` і в черзі Tab; `disabledReason` працює так само. Стану `loading` посилання не має: не передавай його разом з `href`.
 
 ## Токени
 
@@ -43,7 +49,7 @@ import * as ButtonStories from "./Button.stories";
 - Другорядну або м'яку — для додаткових дій поруч з основною. М'яка легша візуально, бо без межі.
 - Вимкнену — коли дія тимчасово недоступна; завжди додавай `disabledReason`.
 - Стан `loading` — на час відправки форми, поки не прийшла відповідь.
-- Для переходу на іншу сторінку краще посилання, а не кнопка.
+- Для переходу на іншу сторінку чи секцію передавай `href`, а не обробник кліку.
 
 ## Як брати в код
 
@@ -59,4 +65,6 @@ import { Button } from "@/components/Button";
 </Button>
 
 <Button loading>Sending…</Button>
+
+<Button variant="outline" href="/#contact">Contact me →</Button>
 ```

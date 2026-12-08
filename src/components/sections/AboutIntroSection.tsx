@@ -1,0 +1,68 @@
+import Image from "next/image";
+
+import portrait from "@/assets/about-portrait.jpg";
+
+// Four accent corner brackets around the photo.
+const corners = [
+  "left-0 top-0 border-l-2 border-t-2",
+  "right-0 top-0 border-r-2 border-t-2",
+  "bottom-0 left-0 border-b-2 border-l-2",
+  "bottom-0 right-0 border-b-2 border-r-2",
+];
+
+// - 375, 768: one column: label, heading, photo (half width), paragraph (full width);
+// - 1024: two columns. The heading is as wide as its longest word, on the right; the photo and the
+//   paragraph take the rest, so the paragraph ends just before the heading;
+// - 1440: the same, the heading takes the right half.
+// From 1024 the label stands left of the heading (right-full), its top level with the top of the
+// letters: lg:top-2 with lg:leading-none against the heading's leading-display. The photo with its
+// brackets takes 4/7 of the left column; the paragraph may end below the heading, that is intended.
+export function AboutIntroSection() {
+  return (
+    <section id="about-intro" aria-labelledby="about-intro-heading">
+      <div className="mx-auto flex w-full max-w-page flex-col gap-8 px-4 pt-4 md:px-8 md:pt-8 lg:flex-row-reverse lg:items-start lg:gap-4">
+        <div className="relative flex flex-col gap-4 lg:shrink-0 xl:w-1/2">
+          <p className="text-caption text-accent lg:absolute lg:right-full lg:top-2 lg:mr-4 lg:whitespace-nowrap lg:leading-none">
+            [ ABOUT ]
+          </p>
+          <h1
+            id="about-intro-heading"
+            className="text-heading font-bold text-ink md:text-display lg:leading-display xl:text-display-xl"
+          >
+            <span className="block">TAISIIA </span>
+            <span className="block">PEREKOS </span>
+            <span className="block">UI/UX </span>
+            <span className="block">DESIGNER</span>
+          </h1>
+        </div>
+
+        <div className="flex flex-col gap-8 lg:min-w-0 lg:flex-1 lg:gap-4">
+          <div className="relative w-1/2 p-3 lg:w-4/7 lg:p-4">
+            <div className="relative aspect-4/5">
+              <Image
+                src={portrait}
+                alt="Neon-lit portrait of Taisiia Perekos"
+                fill
+                loading="eager"
+                sizes="(min-width: 1280px) 306px, (min-width: 1024px) 23vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+            {corners.map((corner) => (
+              <span
+                key={corner}
+                aria-hidden="true"
+                className={`absolute size-6 border-accent ${corner}`}
+              />
+            ))}
+          </div>
+          <p className="text-justify text-body text-ink hyphens-auto lg:text-intro">
+            I came to digital design from visual merchandising. There I combined products in layers,
+            with matching items close by, to cover what a shopper needed. Now I design websites and
+            mobile apps with a logical structure, so people can find what they are looking for.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

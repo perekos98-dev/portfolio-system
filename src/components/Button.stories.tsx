@@ -5,11 +5,12 @@ const meta = {
   title: "Components/Button",
   component: Button,
   argTypes: {
-    variant: { control: "select", options: ["primary", "secondary", "soft"] },
+    variant: { control: "select", options: ["primary", "secondary", "soft", "outline"] },
     size: { control: "select", options: ["md", "lg"] },
     disabled: { control: "boolean" },
     loading: { control: "boolean" },
     disabledReason: { control: "text" },
+    href: { control: "text" },
   },
   args: {
     children: "Написати мені",
