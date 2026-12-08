@@ -1,17 +1,18 @@
+import Link from "next/link";
 import { LabelList } from "@/components/LabelList";
 import { TextLink } from "@/components/TextLink";
 
 const navigate = [
-  { label: "Skills", href: "#skills" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Skills", href: "/#skills" },
+  { label: "About", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 const groupTitle = "text-caption font-normal uppercase text-canvas";
 
 // The footer is a band in the accent colour from edge to edge (like Skills; content limited to
 // max-w-page). Only text-canvas / text-accent-soft on it. Labels from the first screen, a line, then the logo and year on the left and two
-// link groups on the right (docs/homepage.md).
+// link groups on the right (docs/layout.md).
 // - 375: one column: labels, logo, groups, Back to top;
 // - 768+: logo on the left, groups side by side, pushed to the right edge of the content.
 export function FooterSection() {
@@ -25,12 +26,12 @@ export function FooterSection() {
         />
         <div className="mt-6 flex flex-col gap-8 border-t border-canvas py-6 md:mt-8 md:flex-row md:justify-between md:py-8">
           <div className="flex flex-col gap-2">
-            <a
-              href="#top"
+            <Link
+              href="/#top"
               className="self-start rounded-control text-lead font-semibold text-canvas outline-offset-2 hover:text-accent-soft focus-visible:outline-2 focus-visible:outline-canvas"
             >
               .perekos T.
-            </a>
+            </Link>
             <p className="text-caption text-canvas">© 2026 Taisiia Perekos</p>
           </div>
 
