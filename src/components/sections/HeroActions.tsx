@@ -1,17 +1,11 @@
-"use client";
-
 import { Button } from "@/components/Button";
 
-// Button is a real <button>, so the jump to the contact form is done on click.
-function goTo(hash: string) {
-  window.location.hash = hash;
-}
-
+// Real links: the anchors are on the home page (scroll-mt-8 keeps the section off the edge).
 export function HeroActions() {
   return (
     <div className="flex flex-wrap gap-3">
-      <Button onClick={() => goTo("#about")}>About Me</Button>
-      <Button variant="soft" onClick={() => goTo("#contact")}>
+      <Button href="/#about">About Me</Button>
+      <Button variant="soft" href="/#contact">
         Contact Me
       </Button>
     </div>
