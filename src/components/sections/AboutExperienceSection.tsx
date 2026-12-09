@@ -3,18 +3,18 @@ const steps = [
     label: "Where I started",
     title: "Visual merchandising",
     text: "Before design.",
-    line: "border-ink-muted",
-    dot: "bg-ink-muted",
-    labelColor: "text-ink-muted",
-    textColor: "text-ink-muted",
+    line: "border-line",
+    dot: "bg-line",
+    labelColor: "text-ink-subtle",
+    textColor: "text-ink-subtle",
     place: "lg:col-start-1 lg:row-start-3 lg:border-l-0",
   },
   {
     label: "Where I learned",
     title: "Design courses",
     text: "Study projects for web and mobile.",
-    line: "border-accent",
-    dot: "bg-accent",
+    line: "border-accent-medium",
+    dot: "bg-accent-medium",
     labelColor: "text-accent",
     textColor: "text-ink",
     place: "lg:col-start-2 lg:row-start-2",
@@ -35,12 +35,13 @@ const steps = [
 // - 375, 768: steps one under another along a vertical line;
 // - 1024+: straight stairs going up from left to right. Each step has its own column and row; its
 //   top border is the tread, and the left border of steps 2 and 3 is the riser down to the
-//   previous tread.
+//   previous tread. The heading takes no row of its own: it sits on the left, the middle of its
+//   letters level with the highest tread (step 3).
 export function AboutExperienceSection() {
   return (
     <section id="about-experience" aria-labelledby="about-experience-heading" className="mt-section-compact">
-      <div className="mx-auto flex w-full max-w-page flex-col gap-8 px-4 md:px-8">
-        <h2 id="about-experience-heading" className="text-title font-normal text-ink">
+      <div className="relative mx-auto flex w-full max-w-page flex-col gap-8 px-4 md:px-8">
+        <h2 id="about-experience-heading" className="text-title font-normal text-ink lg:absolute lg:top-0 lg:-translate-y-1/2">
           EXPERIENCE
         </h2>
 

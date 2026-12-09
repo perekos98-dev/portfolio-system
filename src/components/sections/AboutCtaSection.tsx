@@ -40,9 +40,9 @@ export function AboutCtaSection() {
       <div className="relative mx-auto w-full max-w-page px-4 pb-8 pt-8 md:px-8 lg:pt-6">
         <div className="flex flex-col items-start gap-8 pt-8 md:pl-section lg:flex-row lg:items-end lg:justify-between lg:pr-section lg:pt-6">
           <div className="flex flex-col gap-4 pl-4 lg:pl-8">
-            <h2 id="about-cta-heading">
-              <span className="block text-lead font-normal text-ink">LET&apos;S </span>
-              <span className="block text-display text-accent">TALK.</span>
+            <h2 id="about-cta-heading" className="flex flex-col">
+              <span className="-mb-2 block text-title font-normal text-ink">LET&apos;S </span>
+              <span className="-mt-3 block text-display text-accent">TALK.</span>
             </h2>
             <p className="text-body text-ink">Got a project or a role in mind?</p>
           </div>

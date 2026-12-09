@@ -58,19 +58,19 @@
 
 | Крок | Мітка | Назва | Опис | Кольори |
 |---|---|---|---|---|
-| 1 | Where I started | Visual merchandising | Before design. | увесь крок і крапка `ink-muted` |
-| 2 | Where I learned | Design courses | Study projects for web and mobile. | мітка й крапка `accent`, назва та опис `ink` |
-| 3 | UI/UX and Web Designer | Design agency | Websites, redesigns and interface improvements, plus banners and social media posts. | мітка, крапка й лінія `accent`, назва та опис `ink` |
+| 1 | Where I started | Visual merchandising | Before design. | лінія й крапка `line`, тексти `ink-subtle` (контраст на білому не менше 4,5:1) |
+| 2 | Where I learned | Design courses | Study projects for web and mobile. | лінія, вертикальний відрізок і крапка `accent-medium`, мітка `accent`, назва та опис `ink` |
+| 3 | UI/UX and Web Designer | Design agency | Websites, redesigns and interface improvements, plus banners and social media posts. | лінія, вертикальний відрізок і крапка `accent`, мітка `accent`, назва та опис `ink` |
 
-- **375, 768:** кроки один під одним з вертикальною лінією.
-- **1024, 1440:** сходинки зліва направо вгору.
+- **375, 768:** заголовок над кроками; кроки один під одним з вертикальною лінією.
+- **1024, 1440:** сходинки зліва направо вгору. Заголовок не має окремого рядка: він зліва, середина літер на одній горизонталі з найвищою лінією (крок 3).
 
 **Компоненти:** немає.
 
 ## 5. Заклик — `about-cta`
 
 **Зміст:** компактна секція, зверху тонка роздільна лінія (`border-t border-line`).
-- `h2` великими літерами у два рядки, з невеликим відступом зліва: «LET'S» маленьким звичайним накресленням, під ним «TALK.» дуже великим жирним `text-accent` (`text-display`). Міжлітерний інтервал — вбудований у токен, окремо не задається.
+- `h2` великими літерами у два рядки, з невеликим відступом зліва: «LET'S» того самого розміру й накреслення, що «HOW I THINK» і «EXPERIENCE» (`text-title`, `font-normal`, на всіх ширинах), одразу під ним, з маленьким видимим проміжком (приблизно 4–8px), «TALK.» дуже великим жирним `text-accent` (`text-display`). Міжлітерний інтервал — вбудований у токен, окремо не задається.
 - Під заголовком: «Got a project or a role in mind?»
 - Справа колонкою: кнопка «Contact me →» з акцентною обводкою, під нею «Open to full-time and freelance». Кнопка — справжнє посилання (`next/link`) на `/#contact`, без обробника кліку.
 
@@ -89,4 +89,4 @@
 
 - **Токени `text-title`** (36px), **`text-intro`** (20–22px), **`leading-display`** (0.9) і **`animate-blink`**. Додати в `@theme`, CLAUDE.md і `Foundations/Tokens`.
 
-Нових кольорів немає.
+- **Кольори `accent-medium`** (лінія й крапка кроку 2) і **`ink-subtle`** (тексти кроку 1): лише для `about-experience`. Додати в `@theme`, CLAUDE.md і `Foundations/Tokens`.

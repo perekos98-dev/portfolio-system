@@ -23,8 +23,10 @@
 - `line`: декоративні лінії, межі карток і полів, роздільники (`border-line`).
 - `accent`: головний акцент: основна кнопка, активний пункт, крапки, виділене слово (`bg-accent`, `text-accent`).
 - `accent-soft`: світла підкладка під акцентом, фон hover і кнопки `soft` (`bg-accent-soft`).
+- `accent-medium`: лише лінія й крапка кроку 2 секції `about-experience`, не для тексту (`border-accent-medium`, `bg-accent-medium`).
 - `ink`: основний текст і контур фокуса (`text-ink`, `outline-ink`).
 - `ink-muted`: другорядний текст і кнопки `secondary` (`text-ink-muted`, `border-ink-muted`).
+- `ink-subtle`: лише тексти кроку 1 секції `about-experience`, світліший за `ink-muted`, на `canvas` (`text-ink-subtle`).
 - `danger`: помилка, текст і межа поля (`text-danger`, `border-danger`).
 
 # Типографіка
@@ -32,7 +34,7 @@
 - Шрифт `font-sans`: Inter (`next/font`, latin і cyrillic), запасні Helvetica Neue, Arial, sans-serif.
 - Розміри `text-*` (висота рядка вбудована): `caption`, `body`, `button` (жирність 600), `lead`, `heading`, `display` (трекінг −0.03em, жирність 700). Приклад: `text-lead`.
 - `text-display-xl` (110px; висота рядка, трекінг і жирність як у `display`): лише для `h1` сторінки `/about` на `xl:`.
-- Лише для `/about`: `text-title` (36px, `h2` «HOW I THINK» і «EXPERIENCE»), `text-intro` (20–22px, абзац вступу від `lg:`), `leading-display` (0.9, рядки `h1` від `lg:`).
+- Лише для `/about`: `text-title` (36px, `h2` «HOW I THINK» і «EXPERIENCE», «LET'S» у `about-cta`), `text-intro` (20–22px, абзац вступу від `lg:`), `leading-display` (0.9, рядки `h1` від `lg:`).
 - `tracking-logo` (−0.1em): лише для «T.» у логотипі шапки.
 
 # Відступи, радіуси й пропорції

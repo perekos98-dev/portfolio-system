@@ -14,8 +14,10 @@
   --color-line: #e3e5eb;
   --color-accent: #484cff;
   --color-accent-soft: #e4e4ff;
+  --color-accent-medium: #9a9cff; /* step 2 line and dot of /about experience; not for text */
   --color-ink: #151a24;
   --color-ink-muted: #526078;
+  --color-ink-subtle: #667289; /* step 1 text of /about experience; 4.5:1 or more on canvas */
   --color-danger: #c62828;
 
   /* Fonts (Inter is loaded with next/font in fonts.ts) */
@@ -69,7 +71,7 @@
     50% { transform: translateY(12px) rotate(-8deg); }
   }
 
-  --text-title: 36px; /* h2 of "How I think" and "Experience" on /about */
+  --text-title: 36px; /* "How I think", "Experience" and "Let's" on /about */
   --text-title--line-height: 1.2;
   --text-intro: clamp(20px, 1.53vw, 22px); /* intro paragraph of /about from lg:, 22/36 at 1440 */
   --text-intro--line-height: 1.636;
