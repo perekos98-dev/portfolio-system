@@ -1,6 +1,12 @@
 import Image from "next/image";
 
+import { RiseLetters } from "@/components/sections/RiseLetters";
 import portrait from "@/assets/about-portrait.jpg";
+
+// The h1 rows; the letters rise one by one, the delay counts through all four rows (motion-safe).
+const rows = ["TAISIIA", "PEREKOS", "UI/UX", "DESIGNER"];
+const STEP_MS = 35;
+const offsets = rows.map((_, i) => rows.slice(0, i).join("").length);
 
 // Four accent corner brackets around the photo.
 const corners = [
@@ -27,12 +33,14 @@ export function AboutIntroSection() {
           </p>
           <h1
             id="about-intro-heading"
+            aria-label="TAISIIA PEREKOS UI/UX DESIGNER"
             className="text-heading font-bold text-ink md:text-display lg:leading-display xl:text-display-xl"
           >
-            <span className="block">TAISIIA </span>
-            <span className="block">PEREKOS </span>
-            <span className="block">UI/UX </span>
-            <span className="block">DESIGNER</span>
+            {rows.map((row, i) => (
+              <span key={row} aria-hidden="true" className="block overflow-hidden whitespace-nowrap">
+                <RiseLetters text={row} step={STEP_MS} offset={offsets[i]} />
+              </span>
+            ))}
           </h1>
         </div>
 

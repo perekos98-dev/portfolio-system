@@ -14,7 +14,7 @@
 **Зміст:**
 - Фото: те саме, що в блоці About на головній (`src/assets/about-portrait.jpg`), через `next/image`, `aspect-4/5`, alt «Neon-lit portrait of Taisiia Perekos». Невелике, у чотирьох кутових дужках `accent`.
 - Мітка «[ ABOUT ]», `text-accent`.
-- `h1` великими літерами, жирний, у чотири рядки: «TAISIIA / PEREKOS / UI/UX / DESIGNER».
+- `h1` великими літерами, жирний, у чотири рядки: «TAISIIA / PEREKOS / UI/UX / DESIGNER». Літери по черзі виїжджають знизу (`motion-safe:animate-rise`, затримка 35ms на літеру, наскрізно по всіх 27 літерах чотирьох рядків, `animation-delay` inline; остання літера стартує на 0.91s). Розбиття на літери робить `RiseLetters` (спільний із `/contact`). Кожен рядок — `block overflow-hidden whitespace-nowrap`, `aria-hidden`: літери виїжджають з-за його нижнього краю; `h1` має `aria-label="TAISIIA PEREKOS UI/UX DESIGNER"`. Розмір, інтервал, рядки й положення не змінюються; при `prefers-reduced-motion` заголовок одразу на місці.
 - Абзац, вирівняний по обох краях, з переносами (`text-justify`, `hyphens-auto`): «I came to digital design from visual merchandising. There I combined products in layers, with matching items close by, to cover what a shopper needed. Now I design websites and mobile apps with a logical structure, so people can find what they are looking for.»
 
 Кнопки немає.

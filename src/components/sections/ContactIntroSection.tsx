@@ -1,4 +1,6 @@
-const letters = ["C", "O", "N", "T", "A", "C", "T"];
+import { RiseLetters } from "@/components/sections/RiseLetters";
+
+const WORD = "CONTACT";
 const STEP_MS = 60;
 
 // The h1 fills the content width in one line: text-display-fit is sized from the width of the
@@ -17,18 +19,10 @@ export function ContactIntroSection() {
             className="whitespace-nowrap text-display-fit font-bold text-ink"
           >
             <span aria-hidden="true" className="block overflow-hidden">
-              {letters.map((letter, index) => (
-                <span
-                  key={index}
-                  className="inline-block motion-safe:animate-rise"
-                  style={{ animationDelay: `${index * STEP_MS}ms` }}
-                >
-                  {letter}
-                </span>
-              ))}
+              <RiseLetters text={WORD} step={STEP_MS} />
               <span
                 className="ml-dot-gap inline-block size-dot bg-accent motion-safe:animate-rise"
-                style={{ animationDelay: `${letters.length * STEP_MS}ms` }}
+                style={{ animationDelay: `${WORD.length * STEP_MS}ms` }}
               />
             </span>
           </h1>
