@@ -46,6 +46,13 @@
   --text-display-xl--letter-spacing: -0.03em;
   --text-display-xl--font-weight: 700;
 
+  /* Only the h1 of /contact: "CONTACT." on one line across the whole content width. cqw is the width
+     of the nearest container (the intro's @container box), so it is exactly the content width. */
+  --text-display-fit: clamp(24px, calc(100cqw / 5.03), 242px);
+  --text-display-fit--line-height: 1.05;
+  --text-display-fit--letter-spacing: -0.03em;
+  --text-display-fit--font-weight: 700;
+
   /* Slow float with a slight turn, for decorative figures; two directions so that copies
      do not move alike. Use only with motion-safe: */
   --animate-float: float 14s ease-in-out infinite;
@@ -55,6 +62,15 @@
   --animate-turn: turn 30s linear infinite;
 
   --animate-blink: blink 1s step-end infinite; /* decorative text cursor */
+
+  /* One letter of the /contact h1 rises from below (the row clips it). The delay per letter is set
+     inline (about 60ms apart). Use only with motion-safe: */
+  --animate-rise: rise 0.7s ease-out both;
+
+  @keyframes rise {
+    from { transform: translateY(110%); }
+    to { transform: translateY(0); }
+  }
 
   @keyframes turn {
     to { transform: rotate(360deg); }
@@ -81,6 +97,7 @@
   --radius-*: initial;
   --radius-control: 9999px; /* buttons and fields */
   --radius-card: 16px; /* cards */
+  --radius-tile: 10px; /* channel tiles of /contact */
 
   /* Image aspect ratios (Tailwind's defaults are kept) */
   --aspect-hero: 1 / 1;
@@ -92,6 +109,14 @@
   --spacing-section-compact: 80px; /* mt-section-compact: tighter section spacing, /about */
   --container-figure: 42%; /* w-figure: width of the hero figure box */
   --container-lead: 28rem; /* max-w-lead: width of the lead paragraph */
+  --spacing-dot: 0.11em; /* size-dot: the square dot of the /contact h1, about 0.15 of the cap height */
+  --spacing-dot-gap: 0.03em; /* ml-dot-gap: space between the last letter and that dot */
+  --container-compact: 960px; /* max-w-compact: compact centred block, form section of /contact */
   --container-content: 40rem; /* max-w-content: width of text and form blocks; pages only */
   --tracking-logo: -0.1em; /* tracking-logo: tightens "T." in the logo */
+}
+
+/* Last line of a justified paragraph in the centre. Only the intro paragraph of /contact. */
+@utility text-last-center {
+  text-align-last: center;
 }

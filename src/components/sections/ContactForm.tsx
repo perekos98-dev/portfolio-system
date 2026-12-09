@@ -29,7 +29,12 @@ async function submitSafely(previous: ContactState, formData: FormData): Promise
   }
 }
 
-export function ContactForm() {
+type ContactFormProps = {
+  /** Show the "Prefer email? … I reply within one working day." block next to the button. The failure text keeps the address. */
+  showFallbackContact?: boolean;
+};
+
+export function ContactForm({ showFallbackContact = true }: ContactFormProps) {
   const [state, formAction, pending] = useActionState(submitSafely, initialContactState);
   const summaryRef = useRef<HTMLDivElement>(null);
   const { values, errors } = state;
@@ -143,13 +148,15 @@ export function ContactForm() {
                   {pending ? contactTexts.sending : "Send Request"}
                 </Button>
               </div>
-              <div className="flex flex-col gap-2 text-caption text-ink">
-                <p>
-                  Prefer email?{" "}
-                  <TextLink href="mailto:perekos98@gmail.com">perekos98@gmail.com</TextLink>
-                </p>
-                <p>I reply within one working day.</p>
-              </div>
+              {showFallbackContact && (
+                <div className="flex flex-col gap-2 text-caption text-ink">
+                  <p>
+                    Prefer email?{" "}
+                    <TextLink href="mailto:perekos98@gmail.com">perekos98@gmail.com</TextLink>
+                  </p>
+                  <p>I reply within one working day.</p>
+                </div>
+              )}
             </div>
           </form>
         </>

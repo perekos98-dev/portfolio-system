@@ -6,7 +6,7 @@ import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks';
 
 <h1 className="mb-4 font-sans text-heading text-ink">Токени</h1>
 
-<p className="mb-8 font-sans text-body text-ink-muted">Усі значення беруться зі змінних @theme у globals.css. Тут вони не вписані вручну. Жирність (`font-normal`, `font-semibold`, `font-bold`) і товщини ліній (`border-2`, `outline-2`, `outline-offset-2`, `underline-offset-4`) беруться зі стандартних класів Tailwind і окремих токенів не мають.</p>
+<p className="mb-8 font-sans text-body text-ink-muted">Усі значення беруться зі змінних @theme у globals.css. Тут вони не вписані вручну. Жирність (`font-normal`, `font-semibold`, `font-bold`, `font-light` лише для «perekos98» на `/contact`) і товщини ліній (`border-2`, `outline-2`, `outline-offset-2`, `underline-offset-4`) беруться зі стандартних класів Tailwind і окремих токенів не мають.</p>
 
 <section className="mb-8">
 
@@ -69,6 +69,10 @@ import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks';
   <div><span className="font-sans text-caption text-ink-muted">text-heading</span><p className="font-sans text-heading">Швидка руда лисиця</p></div>
   <div><span className="font-sans text-caption text-ink-muted">text-display</span><p className="font-sans text-display">Дизайн</p></div>
   <div><span className="font-sans text-caption text-ink-muted">text-display-xl (лише для `h1` сторінки «Про мене» на широкому екрані)</span><p className="font-sans text-display-xl">Дизайн</p></div>
+  <div><span className="font-sans text-caption text-ink-muted">text-display-fit (лише `h1` «CONTACT.» на `/contact`: розмір від ширини контейнера, слово займає всю ширину)</span><div className="@container"><p className="whitespace-nowrap font-sans text-display-fit font-bold">CONTACT.</p></div></div>
+  <div><span className="font-sans text-caption text-ink-muted">text-last-center (остання лінія вирівняного абзацу по центру; лише вступ `/contact`)</span><p className="max-w-content text-justify font-sans text-caption text-last-center">Швидка руда лисиця стрибає через ліниву собаку і ще раз через ліниву собаку.</p></div>
+  <div><span className="font-sans text-caption text-ink-muted">size-dot, ml-dot-gap, max-w-compact, animate-rise (лише `/contact`): квадратна крапка `h1`, її відступ від літери, компактний блок форми та виїзд літер знизу</span><span className="inline-block size-dot bg-accent font-sans text-heading" /></div>
+  <div><span className="font-sans text-caption text-ink-muted">font-light (лише «perekos98» у плитці Email на `/contact`)</span><p className="font-sans text-lead font-light">perekos98</p></div>
   <div><span className="font-sans text-caption text-ink-muted">text-title (заголовки секцій сторінки «Про мене»)</span><p className="font-sans text-title">Швидка руда лисиця</p></div>
   <div><span className="font-sans text-caption text-ink-muted">text-intro (абзац вступу сторінки «Про мене» на широкому екрані)</span><p className="font-sans text-intro">Швидка руда лисиця стрибає через ліниву собаку</p></div>
   <div><span className="font-sans text-caption text-ink-muted">leading-display (щільні рядки великого заголовка)</span><p className="font-sans text-heading leading-display">Швидка<br />руда лисиця</p></div>
@@ -115,6 +119,10 @@ import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks';
   <div className="flex flex-col gap-2">
     <div className="flex w-full items-center justify-center px-8 py-8 border border-line bg-surface font-sans text-caption rounded-card">Картка</div>
     <span className="font-sans text-caption text-ink-muted">rounded-card</span>
+  </div>
+  <div className="flex flex-col gap-2">
+    <div className="flex w-full items-center justify-center px-8 py-8 border border-line bg-surface font-sans text-caption rounded-tile">Плитка</div>
+    <span className="font-sans text-caption text-ink-muted">rounded-tile (плитки каналів `/contact`)</span>
   </div>
 </div>
 

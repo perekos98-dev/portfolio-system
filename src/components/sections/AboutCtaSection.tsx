@@ -47,7 +47,7 @@ export function AboutCtaSection() {
             <p className="text-body text-ink">Got a project or a role in mind?</p>
           </div>
           <div className="flex flex-col items-start gap-3 pl-4 lg:pl-0">
-            <Button variant="outline" href="/#contact">
+            <Button variant="outline" href="/contact">
               Contact me →
             </Button>
             <p className="text-caption text-ink-muted">Open to full-time and freelance</p>

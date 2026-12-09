@@ -1,0 +1,16 @@
+import { ContactChannelsSection } from "@/components/sections/ContactChannelsSection";
+import { ContactFormSection } from "@/components/sections/ContactFormSection";
+import { ContactIntroSection } from "@/components/sections/ContactIntroSection";
+
+// Sections and their order: docs/contact.md. The header, the footer and the grid around the page
+// come from src/app/layout.tsx; <main> takes the row between them. The space above the footer is
+// the footer's own mt-section.
+export default function Contact() {
+  return (
+    <main className="col-start-1 row-start-1 min-w-0">
+      <ContactIntroSection />
+      <ContactChannelsSection />
+      <ContactFormSection />
+    </main>
+  );
+}
