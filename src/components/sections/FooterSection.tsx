@@ -4,8 +4,8 @@ import { TextLink } from "@/components/TextLink";
 
 const navigate = [
   { label: "Skills", href: "/#skills" },
-  { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const groupTitle = "text-caption font-normal uppercase text-canvas";

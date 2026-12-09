@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
-import { Button } from "./Button";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 type NavigationItem = {
   /** Текст пункту меню. */
@@ -13,43 +14,47 @@ type NavigationItem = {
 type NavigationProps = {
   /** Пункти меню в порядку показу. */
   items: NavigationItem[];
-  /** Адреса (`href`) активного пункту, тобто поточної сторінки. Не задано: активного пункту немає. */
-  active?: string;
   /** Підпис навігації для скрінрідерів. */
   label?: string;
-  /** Текст кнопки на вузькому екрані, коли меню закрите. */
+  /** Назва кнопки (aria-label), коли меню закрите. */
   menuLabel?: string;
-  /** Текст кнопки на вузькому екрані, коли меню відкрите. */
+  /** Назва кнопки (aria-label), коли меню відкрите. */
   closeLabel?: string;
+  /** Вміст внизу відкритого меню (на вузькому екрані): наприклад, перемикач мов і e-mail. */
+  footer?: ReactNode;
 };
 
-// On narrow screens a link is a full-width row (py-4, no rounding); from 768 px it is a pill.
+// Narrow screens (below 1024 px): a link is a full-width row with a number on the right.
+// From 1024 px: a pill in a row.
 const linkBase =
-  "block px-4 py-4 font-sans text-lead outline-offset-2 max-md:-outline-offset-2 " +
-  "md:rounded-control md:py-2 focus-visible:outline-2 focus-visible:outline-ink";
+  "flex items-center justify-between rounded-control px-4 py-4 font-sans text-menu outline-offset-2 " +
+  "focus-visible:outline-2 focus-visible:outline-ink " +
+  "lg:px-4 lg:py-2 lg:text-lead lg:font-normal lg:tracking-normal";
 
-const linkDefault = "text-ink hover:bg-accent-soft";
-const linkActive =
-  "text-accent underline underline-offset-4 hover:bg-accent-soft";
+const linkDefault = "text-ink hover:text-accent";
+const linkActive = "bg-accent-soft text-accent";
 
 export function Navigation({
   items,
-  active,
-  label = "Основна навігація",
-  menuLabel = "Меню",
-  closeLabel = "Закрити",
+  label = "Main",
+  menuLabel = "Menu",
+  closeLabel = "Close",
+  footer,
 }: NavigationProps) {
-  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  // The menu is open only for the route it was opened on: a route change closes it without an effect.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
   const menuId = useId();
-  const toggleRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
-  // Escape закриває відкрите меню й повертає фокус на кнопку.
+  // Escape closes the open menu and returns focus to the button.
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      setOpen(false);
-      toggleRef.current?.querySelector("button")?.focus();
+      setOpenOn(null);
+      buttonRef.current?.focus();
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
@@ -57,37 +62,68 @@ export function Navigation({
 
   return (
     <nav aria-label={label} className="font-sans">
-      <div ref={toggleRef} className="md:hidden">
-        <Button
-          variant="secondary"
-          aria-expanded={open}
-          aria-controls={menuId}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? closeLabel : menuLabel}
-        </Button>
-      </div>
-
-      <ul
-        id={menuId}
-        className={`${open ? "flex" : "hidden"} flex-col md:flex md:flex-row md:gap-2 max-md:absolute max-md:inset-x-0 max-md:top-full max-md:z-20 max-md:mt-2 max-md:divide-y max-md:divide-line max-md:overflow-hidden max-md:rounded-card max-md:border max-md:border-line max-md:bg-canvas`}
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-label={open ? closeLabel : menuLabel}
+        aria-expanded={open}
+        aria-controls={menuId}
+        onClick={() => setOpenOn(open ? null : pathname)}
+        className="flex rounded-control border-2 border-ink-muted p-2 text-ink outline-offset-2 hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-ink lg:hidden"
       >
-        {items.map((item) => {
-          const isActive = item.href === active;
-          return (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                aria-current={isActive ? "page" : undefined}
-                onClick={() => setOpen(false)}
-                className={`${linkBase} ${isActive ? linkActive : linkDefault}`}
-              >
-                {item.label}
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+        <svg
+          viewBox="0 0 24 24"
+          className="size-6"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          aria-hidden="true"
+        >
+          {open ? (
+            <path d="M6 6l12 12M18 6L6 18" />
+          ) : (
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          )}
+        </svg>
+      </button>
+
+      {/* Disclosure: closed menu is hidden (not in the tab order); from 1024 px it is always shown. */}
+      <div
+        id={menuId}
+        className={`${open ? "block" : "hidden"} max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:z-20 max-lg:border-b max-lg:border-line max-lg:bg-canvas lg:block`}
+      >
+        <div className="mx-auto w-full max-w-page px-4 max-lg:pb-6 md:px-8 lg:max-w-none lg:p-0">
+          <ul className="flex flex-col max-lg:divide-y max-lg:divide-line lg:flex-row lg:gap-2">
+            {items.map((item, index) => {
+              const isActive = item.href === pathname;
+              return (
+                <li key={item.href} className="max-lg:py-2">
+                  <Link
+                    href={item.href}
+                    aria-current={isActive ? "page" : undefined}
+                    onClick={() => setOpenOn(null)}
+                    className={`${linkBase} ${isActive ? linkActive : linkDefault}`}
+                  >
+                    {item.label}
+                    <span
+                      aria-hidden="true"
+                      className="text-caption font-normal tracking-normal text-ink-muted lg:hidden"
+                    >
+                      ( {String(index + 1).padStart(2, "0")} )
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          {footer && (
+            <div className="flex flex-col items-start gap-4 border-t border-line pt-6 lg:hidden">
+              {footer}
+            </div>
+          )}
+        </div>
+      </div>
     </nav>
   );
 }

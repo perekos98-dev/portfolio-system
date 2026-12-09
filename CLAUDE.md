@@ -36,6 +36,7 @@
 - `text-display-xl` (110px; висота рядка, трекінг і жирність як у `display`): лише для `h1` сторінки `/about` на `xl:`.
 - Лише для `/about`: `text-title` (36px, `h2` «HOW I THINK» і «EXPERIENCE», «LET'S» у `about-cta`), `text-intro` (20–22px, абзац вступу від `lg:`), `leading-display` (0.9, рядки `h1` від `lg:`).
 - Лише для `/contact`: `text-display-fit` (`clamp` від ширини контейнера (`cqw`), `h1` «CONTACT.» в один рядок; висота рядка, трекінг і жирність як у `display`), `text-last-center` (`text-align-last: center`, абзац вступу), `size-dot` (0.11em) і `ml-dot-gap` (0.03em): розмір і відступ квадратної крапки `h1`.
+- `text-menu` (30px, жирність 500, трекінг −0.02em): лише пункти відкритого мобільного меню `Navigation`.
 - `tracking-logo` (−0.1em): лише для «T.» у логотипі шапки.
 
 # Відступи, радіуси й пропорції
@@ -58,7 +59,7 @@
 
 - `Button`: кнопка. Варіанти `primary`, `secondary` (межа `ink-muted`), `soft` (на `accent-soft`), `outline` (межа `accent`); з `href` це посилання (`next/link`); розміри `md`, `lg`; стани default, hover, focus, disabled, loading. Вимкнена через `aria-disabled`, пояснення під нею: проп `disabledReason`. Відправка: проп `loading` (нативний `disabled`, `aria-busy`, вигляд як у вимкненої, текст у children).
 - `FormField`: поле з підписом над ним (`label`) на `surface` з тонкою межею `line`, hover `accent-soft`. Типи `text`, `email`, `tel`, багаторядкове `multiline` (з `rounded-card`, решта `rounded-control`); стани default, hover, focus, заповнене, помилка, disabled (`canvas`, межа `line`, без hover). Помилка: проп `error` (текст `danger`, іконка, межа `danger`, прихований префікс «Error:»). Підказка: проп `hint` (замість неї показується помилка). Також `id` і `autoComplete`.
-- `Navigation`: пункти меню (`items` з `label` і `href`, `active` з `href`, `menuLabel`, `closeLabel`). Активний пункт: `accent` з підкресленням, `aria-current="page"`. На вузькому екрані меню в кнопці, відкрите лежить поверх контенту й закривається Escape; батько має бути `relative`.
+- `Navigation`: пункти меню (`items` з `label` і `href`, `menuLabel`, `closeLabel`, `footer`). Активний пункт визначається сам через `usePathname`: пілюля `accent-soft` з текстом `accent`, `aria-current="page"`. Нижче 1024 px лише кругла кнопка (іконка, `aria-expanded`, `aria-controls`), відкрите меню (disclosure, без `role="menu"`) лежить під шапкою на всю ширину, закривається Escape, вибором пункту і зміною маршруту; батько (шапка) має бути `relative`.
 - `LanguageSwitcher`: перемикач мов (`languages` з `code` і `label`, `defaultValue`, `onChange`). Вибрана мова на `accent` (`aria-pressed`), решта `ink-muted`.
 - `LabelList`: рядок коротких міток із крапкою `accent` між ними (`items`, `inverse` для смуги `accent`: текст `canvas`, крапки `accent-soft`). Не інтерактивний.
 - `TextLink`: текстове посилання (`href`, `children`, `external`, `disabled`, `inverse`). `text-ink` з підкресленням, hover `accent`, focus `outline-ink`, disabled `ink-muted` з `aria-disabled`. `inverse` для смуги `accent`: `text-canvas` з підкресленням, hover `accent-soft`, focus `outline-canvas`, disabled `accent-soft`. `external`: нова вкладка, стрілка ↗ і прихований текст «(opens in a new tab)» для скрінрідера.
@@ -77,7 +78,7 @@
 - Картинки лежать у `src/assets` і імпортуються (`import img from "@/assets/..."`), не з `public/`.
 - Після змін у компоненті оновлювати його історію й документацію в Storybook. У docs без чисел (hex, px, контраст): назви токенів.
 - Після змін у `@theme` перезапускати `npm run dev`, інакше нові класи не зʼявляться.
-- Ширини в класах: 375 без префікса, 768 `md:`, 1024 `lg:`, 1440 `xl:` (діє від 1280). `sm:` і `2xl:` не використовувати.
+- Ширини в класах: 375 без префікса, 768 `md:`, 1024 `lg:`, 1440 `xl:` (діє від 1280). Меню в шапці розгортається в рядок від `lg:`. `sm:` і `2xl:` не використовувати.
 - Секції сторінок: кожна окремий компонент у `src/components/sections/`. Це не компоненти системи: історій і docs у Storybook не мають.
 - Тексти сторінок брати з макета, посилання на ще не існуючі сторінки робити якорями на секції (`#cases`), щоб не було 404.
 - Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють.

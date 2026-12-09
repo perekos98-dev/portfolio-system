@@ -28,7 +28,7 @@ export function TextLink({
       rel={external ? "noopener noreferrer" : undefined}
       aria-disabled={disabled || undefined}
       onClick={disabled ? (event) => event.preventDefault() : undefined}
-      className={`text-body underline underline-offset-4 outline-offset-2 focus-visible:outline-2 ${
+      className={`inline-block text-body underline underline-offset-4 outline-offset-2 focus-visible:outline-2 ${
         inverse ? "focus-visible:outline-canvas" : "focus-visible:outline-ink"
       } ${
         disabled
