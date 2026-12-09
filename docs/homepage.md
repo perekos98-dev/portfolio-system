@@ -42,19 +42,16 @@
 
 ## 4. Про мене — `about`
 
-**Зміст:** біла секція без смуги (щоб не було двох акцентних смуг поспіль), `mt-section scroll-mt-8`, контент у `max-w-page`, `px-4 md:px-8`. Тонкі лінії `border-line`, `font-normal`.
+**Зміст:** біла секція без смуги (щоб не було двох акцентних смуг поспіль), `mt-section scroll-mt-8`, контент у `max-w-page`, `px-4 md:px-8`, одна колонка (`flex-col gap-6`). Фото й факти (Directions, Experience, Status) тут більше немає: вони на сторінці `/about` (фото `src/assets/about-portrait.jpg` лежить у проєкті й використовується там).
 
-1. `h2` «02 — About»: `text-caption`, великими літерами, `text-ink-muted`, «02» у тонкій рамці `border border-ink-muted`.
-2. Абзац `text-body text-ink` (з lg `text-lead`, як маніфест Skills), вирівняний по ширині (`text-justify`, `hyphens-auto`): «I'm a Web & Mobile UI/UX designer. I design websites and mobile apps. I worked at a design agency on websites, redesigns and interface improvements. In my projects I cover the full path: research, user flows, wireframes, a UI kit and final screens.»
-3. Портрет `src/assets/about-portrait.jpg` (`next/image` з `fill`, `object-cover`, `rounded-card`, `aspect-4/5` на всіх ширинах), alt «Stylised portrait of Taisiia Perekos».
-4. Три факти (`border-t border-line py-3`, підпис `text-caption text-ink-muted` над значенням `text-body`): Directions — Web, Mobile; Experience — Design agency; Status — Open to full-time and freelance.
+1. `h2` «02 — About»: `text-caption`, великими літерами, `text-ink-muted`, «02» у тонкій рамці `border border-ink-muted`, тире як є, слово «About» `text-accent`.
+2. Абзац `text-body text-ink` (з lg `text-lead`) у блоці `max-w-content`, вирівнювання зліва: «I'm a Web & Mobile UI/UX designer. I design websites and mobile apps with a logical structure, so people can find what they are looking for. I came to design from visual merchandising and worked at a design agency.»
+3. Під абзацом `Button` `outline` «More about me» як посилання на `/about` (`href`, `next/link`), у ряду з абзацом (`flex`, з lg `lg:flex-row lg:items-end lg:gap-8`: кнопка праворуч від абзацу, низ кнопки на рівні низу останнього рядка; до lg кнопка під абзацом, `flex-col gap-6`). Після тексту декоративна стрілка → (`aria-hidden`), при наведенні зсувається на `translate-x-2` (`motion-safe:transition-transform`, `motion-safe:group-hover:`, кнопка має клас `group`).
 
-- **375:** одна колонка: підпис, портрет, абзац, факти один під одним.
-- **768:** три колонки: портрет ліворуч (третина), справа підпис і абзац; факти нижче на всю ширину в три колонки (`gap-6`).
-- **1024:** сітка на 12 колонок: портрет ліворуч на 5 колонок, на два рядки; справа 7 колонок: зверху підпис і абзац `text-lead`, знизу, біля нижнього краю портрета, три факти в ряд.
-- **1440:** як на 1024 (контент обмежений `max-w-page`).
+- **375, 768:** абзац (`max-w-content`) і кнопка під ним.
+- **1024, 1440:** абзац і кнопка в одному ряду, кнопка праворуч від тексту, по нижньому краю.
 
-**Компоненти:** немає, текст на токенах.
+**Компоненти:** `Button`.
 
 ## 5. Форма заявки — `contact`
 
@@ -65,6 +62,8 @@
 Скло: одна плашка по центру, `max-w-content`, `bg-canvas/60 backdrop-blur-md rounded-card p-6`, без обводки, шаром вище ілюстрації. Текст на ній `text-ink` (`ink-muted` на розмитій фігурі читається гірше).
 
 Зверху вниз у плашці: `h2` «03 — Contact» (`text-caption`, великими літерами, «03» у тонкій рамці `border border-ink`), заголовок «Looking for a designer?» (`text-heading font-normal`), підзаголовок «Tell me about your project, freelance task or vacancy.», форма (`ContactForm` без власної карточки). Усередині форми: контейнер `role="status"` (є завжди), зведення помилок, форма (`noValidate`): Name (`autocomplete="name"`), Email (`type="email"`, `autocomplete="email"`), Message (багаторядкове, підказка «Up to 1000 characters»), кнопка «Send Request» (`primary`). Поля — `FormField` на `surface` з межею `line`. Праворуч від кнопки на одному рівні (flex-wrap, `items-center`, `justify-between`: кнопка зліва, блок притиснутий до правого краю форми, тож його правий край збігається з правим краєм поля Message, а текст у блоці вирівняний по лівому краю; на 375 блок переноситься під кнопку і стоїть по лівому краю) два рядки `text-caption text-ink`: «Prefer email?» з `TextLink` (`mailto`, не зовнішнє) на perekos98@gmail.com і «I reply within one working day.», без лінії над ними.
+
+**Під формою:** у плашці після `ContactForm`, у самій секції (не в компоненті форми, тож на `/contact` цього немає), окремий рядок на всю ширину форми, відокремлений від неї тонкою лінією зверху (`border-t border-line pt-6`): текст `text-body text-ink` «Other ways to get in touch» ліворуч і `Button` `outline` «Contact page» на `/contact` (`next/link`) праворуч, з декоративною стрілкою → (`aria-hidden`, як у «More about me»: при наведенні зсувається на `translate-x-2`, `motion-safe:transition-transform`, `motion-safe:group-hover:`, кнопка має клас `group`; скрінрідер читає лише «Contact page») (з 768 `md:flex-row md:items-center md:justify-between`). На 375 текст і кнопка одне під одним (`flex-col gap-3`, по лівому краю). Висота кнопки не менша за 44px (розмір `md`).
 
 **Перевірка (Server Action `submitContact`, `src/app/actions/contact.ts`; тексти й правила в `src/lib/contact-form.ts`):** пробіли на початку й у кінці ігноруються; ім'я не порожнє; пошта не порожня й у форматі name@example.com; повідомлення не порожнє й не довше за 1000 символів. Помилки під час друку не показуються.
 - Після натискання: над формою зведення «Check the form» (`tabIndex={-1}`, фокус переходить на нього), кожна помилка в ньому — посилання на своє поле; біля поля той самий текст, `aria-invalid`, `aria-describedby` і прихований префікс «Error:» (усе це вже робить `FormField`). Введене не стирається: сервер повертає значення, вони підставляються через `defaultValue`.
@@ -79,7 +78,7 @@
 - **1024:** як на 768, ілюстрація більша разом із висотою панелі.
 - **1440:** як на 1024 (панель обмежена `max-w-page`).
 
-**Компоненти:** `FormField` (Name — `text`, Email — `email`, Message — `multiline`), `Button`, `TextLink` (запасна пошта).
+**Компоненти:** `FormField` (Name — `text`, Email — `email`, Message — `multiline`), `Button`, `TextLink` (запасна пошта), `Button` (посилання «Contact page →»).
 
 ## Що додати в систему
 
@@ -97,3 +96,10 @@
 - Секцію перероблено на смугу `accent` на всю ширину: підпис, маніфест, напрямки й інструменти. Групи Tools/Focus і `LabelList` із секції прибрано.
 - `page.tsx` не змінювався: `main` уже займає всю ширину, тож фон стоїть на `section`.
 - Перевірено на 375, 768, 1024, 1440: горизонтальної прокрутки немає, нічого не налазить.
+
+## Зроблено в секціях «Про мене» і «Заявка» (оновлення)
+
+- «Про мене» зведено до підпису (слово «About» `text-accent`), короткого абзацу й кнопки `outline` «More about me →» на `/about`, з lg у ряду з абзацом (праворуч, по нижньому краю).
+- Під формою в секції заявки, окремим рядком із лінією зверху: текст «Other ways to get in touch» і кнопка `outline` «Contact page →» на `/contact`.
+- `TextLink` не змінювався.
+- Перевірено на 375, 768, 1024, 1440: innerWidth = scrollWidth, горизонтальної прокрутки немає.

@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import orbits from "@/assets/hero-orbits.png";
+import { Button } from "@/components/Button";
 import { ContactForm } from "./ContactForm";
 
 // An outer panel: canvas, accent border, content centred. The picture from the first screen (the
@@ -38,6 +39,18 @@ export function ContactSection() {
               </p>
             </div>
             <ContactForm />
+            <div className="flex flex-col items-start gap-3 border-t border-line pt-6 md:flex-row md:items-center md:justify-between md:gap-4">
+              <p className="text-body text-ink">Other ways to get in touch</p>
+              <Button variant="outline" href="/contact" className="group">
+                Contact page
+                <span
+                  aria-hidden="true"
+                  className="ml-2 inline-block motion-safe:transition-transform motion-safe:group-hover:translate-x-2"
+                >
+                  →
+                </span>
+              </Button>
+            </div>
           </div>
         </div>
       </div>
