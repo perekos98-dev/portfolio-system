@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
+  code { font-size: 0.9em; background: var(--wash); border-radius: 6px; padding: 1px 6px; }
   /* Layout idea: clean white reading document. Number chips on the left rail, pale-blue panels and white cards on the right, one typeface, one soft blue accent. */
   :root {
     --paper: #FFFFFF;
@@ -135,16 +136,16 @@
     <div class="num" aria-hidden="true">2</div>
     <div>
       <h2>2. Сторінки сайту</h2>
-      <p class="intro">Сайт складається з шести сторінок: три кейси мають власні сторінки, а блок «Роботи» житиме на головній (зʼявиться там на тижнях 5–6), бо проєктів три і ще одна сторінка-індекс не потрібна. Кожна сторінка існуватиме в трьох мовних версіях: українській, англійській та іспанській.</p>
+      <p class="intro">Сайт складається з шести сторінок. Зараз готові три: <code>/</code>, <code>/about</code> і <code>/contact</code>. Три кейси (SpikUp, LuxTime, MindNest) з власними сторінками — пізніше, разом із блоком «Роботи» на головній: проєктів три, окрема сторінка-індекс не потрібна. Кожна сторінка існуватиме в трьох мовних версіях: українській, англійській та іспанській.</p>
       <ul class="cards">
-        <li class="card"><b>Головна.</b><p>Пояснює позиціонування і веде до форми заявки. Блок «Роботи» зʼявиться на головній на тижнях 5–6.</p></li>
-        <li class="card"><b>SpikUp.</b><p>Мобільний застосунок для вивчення іноземних мов. Mobile App · UX/UI Designer · Personal Project</p></li>
-        <li class="card"><b>LuxTime.</b><p>Кейс лендингу для бренду розкішних годинників: самостійний проєкт тривалістю менше тижня, роль Web/UI Designer, фокус на візуальній концепції, композиції, типографіці та UI-дизайні.</p></li>
-        <li class="card"><b>MindNest.</b><p>Кейс вебсервісу для ментального добробуту: самостійний проєкт тривалістю понад 2 місяці, роль UX/UI Designer, повний UX/UI-процес.</p></li>
-        <li class="card"><b>Про мене.</b><p>Окрема сторінка: ви як Web &amp; Mobile UI/UX Designer, ваш підхід до дизайну, інтерес до створення веб- і мобільних продуктів та комерційний досвід у дизайн-агентстві без назв клієнтів, проєктів і конфіденційних деталей. Фото додасте пізніше.</p></li>
-        <li class="card"><b>Контакти.</b><p>Дає зрозумілий спосіб написати вам про проєкт, фриланс або вакансію: email, Behance і LinkedIn, без кнопки завантаження CV.</p></li>
+        <li class="card"><b>Головна — <code>/</code>.</b><p>Пояснює позиціонування і веде до форми заявки. Блок «Роботи» зʼявиться пізніше. Опис: <a href="docs/homepage.md">docs/homepage.md</a>.</p></li>
+        <li class="card"><b>SpikUp — пізніше.</b><p>Мобільний застосунок для вивчення іноземних мов. Mobile App · UX/UI Designer · Personal Project</p></li>
+        <li class="card"><b>LuxTime — пізніше.</b><p>Кейс лендингу для бренду розкішних годинників: самостійний проєкт тривалістю менше тижня, роль Web/UI Designer, фокус на візуальній концепції, композиції, типографіці та UI-дизайні.</p></li>
+        <li class="card"><b>MindNest — пізніше.</b><p>Кейс вебсервісу для ментального добробуту: самостійний проєкт тривалістю понад 2 місяці, роль UX/UI Designer, повний UX/UI-процес.</p></li>
+        <li class="card"><b>Про мене — <code>/about</code>.</b><p>Окрема сторінка: вступ із фото, питання «What are you looking for?», підхід до дизайну («How I think»), шлях і досвід у дизайн-агентстві (без назв клієнтів і конфіденційних деталей), заклик написати. Опис: <a href="docs/about.md">docs/about.md</a>.</p></li>
+        <li class="card"><b>Контакти — <code>/contact</code>.</b><p>Способи написати про проєкт, фриланс або вакансію: плитки email (з кнопкою «Copy email»), Behance, LinkedIn, час відповіді і форма «Or write here»; без кнопки завантаження CV. Опис: <a href="docs/contact.md">docs/contact.md</a>.</p></li>
       </ul>
-      <p class="note">Зараз сайт англійською; українська й іспанська версії зʼявляться пізніше.</p>
+      <p class="note">Навігація і футер спільні для всіх сторінок і стоять у <code>src/app/layout.tsx</code>: <a href="docs/layout.md">docs/layout.md</a>. Зараз сайт англійською; українська й іспанська версії зʼявляться пізніше.</p>
     </div>
   </section>
 
@@ -153,16 +154,16 @@
     <div class="num" aria-hidden="true">3</div>
     <div>
       <h2>3. Блоки головної сторінки</h2>
-      <p class="intro">Головна складається з шести блоків, включно з навігацією і футером. Мова сайту англійська. Блоків «Обрані роботи» і «Як я працюю» на головній поки немає: вони повернуться на тижнях 5–6 разом зі сторінками кейсів. Повний опис секцій і їхньої поведінки на 375, 768, 1024 і 1440 px: docs/homepage.md.</p>
+      <p class="intro">Головна складається з шести блоків, включно з навігацією і футером (вони спільні для всіх сторінок). Мова сайту англійська. Блоків «Обрані роботи» і «Як я працюю» на головній поки немає: вони повернуться пізніше разом зі сторінками кейсів. Повний опис секцій і їхньої поведінки на 375, 768, 1024 і 1440 px: <a href="docs/homepage.md">docs/homepage.md</a>, навігація і футер: <a href="docs/layout.md">docs/layout.md</a>.</p>
       <ol class="rows">
-        <li class="row"><span class="idx">01</span><div><b>Навігація.</b><p>Логотип, пункти Skills, About, Contact (якорі на секції головної), перемикач мов.</p></div></li>
-        <li class="row"><span class="idx">02</span><div><b>Перший екран.</b><p>Як зараз у page.tsx; лишається одна кнопка «Contact Me», що веде до форми.</p></div></li>
-        <li class="row"><span class="idx">03</span><div><b>Навички.</b><p>Заголовок «Skills &amp; Tools». Tools: Figma, AI Tools. Focus: UI/UX Design, Web Design, Mobile Design.</p></div></li>
-        <li class="row"><span class="idx">04</span><div><b>Про мене.</b><p>Заголовок «About Me» і один абзац про вас як Web &amp; Mobile UI/UX Designer, підхід до дизайну й комерційний досвід у дизайн-агентстві як UI/UX Designer і Web Designer (без назв клієнтів, проєктів і конфіденційних деталей).</p></div></li>
-        <li class="row"><span class="idx">05</span><div><b>Форма заявки.</b><p>«Looking for a designer?», поля Name, Email, Message, кнопка «Send Request», обіцянка відповіді протягом робочого дня і email для тих, кому зручніше написати напряму; без кнопки завантаження CV.</p></div></li>
-        <li class="row"><span class="idx">06</span><div><b>Футер.</b><p>© 2026 Taisiia Perekos, Email, Behance, LinkedIn.</p></div></li>
+        <li class="row"><span class="idx">01</span><div><b>Навігація.</b><p>Логотип, пункти Skills (якір <code>/#skills</code>), About (<code>/about</code>), Contact (<code>/contact</code>), перемикач мов EN, UA, ES (поки не перемикає мову: UA і ES — пізніше). До 1024 px пункти ховаються за кнопкою меню.</p></div></li>
+        <li class="row"><span class="idx">02</span><div><b>Перший екран.</b><p>Абзац про підхід, мітки Websites · Web services · Mobile apps, заголовок «WEB &amp; MOBILE UI/UX DESIGNER.», фігура з орбітами. Дві кнопки-посилання: «About Me» (<code>/#about</code>) і «Contact Me» (<code>/#contact</code>).</p></div></li>
+        <li class="row"><span class="idx">03</span><div><b>Навички.</b><p>Смуга «01 — Skills»: маніфест, три напрямки (UI/UX Design, Web Design, Mobile Design) і інструменти (Figma, Claude, Claude Code, ChatGPT, Midjourney).</p></div></li>
+        <li class="row"><span class="idx">04</span><div><b>Про мене.</b><p>Заголовок «02 — About» і короткий абзац про вас як Web &amp; Mobile UI/UX Designer (шлях із візуального мерчандайзингу, робота в дизайн-агентстві). Кнопка «More about me →» веде на <code>/about</code>, де фото й повна розповідь.</p></div></li>
+        <li class="row"><span class="idx">05</span><div><b>Форма заявки.</b><p>Секція «03 — Contact»: «Looking for a designer?», поля Name, Email, Message, кнопка «Send Request» (лист іде через Resend), обіцянка відповіді протягом робочого дня й email для тих, кому зручніше написати напряму; під формою рядок «Other ways to get in touch» і кнопка «Contact page →» на <code>/contact</code>. Та сама форма є й на <code>/contact</code> (без блоку з email). Без кнопки завантаження CV.</p></div></li>
+        <li class="row"><span class="idx">06</span><div><b>Футер.</b><p>Мітки Websites · Web services · Mobile apps, логотип і © 2026 Taisiia Perekos, групи Navigate (Skills, About, Contact) і Contact (Email, Behance, LinkedIn), «Back to top».</p></div></li>
       </ol>
-      <p class="note">Коли повернуться «Обрані роботи» (тижні 5–6), порядок карток: SpikUp, LuxTime, MindNest.</p>
+      <p class="note">Коли повернуться «Обрані роботи» (пізніше), порядок карток: SpikUp, LuxTime, MindNest.</p>
     </div>
   </section>
 
