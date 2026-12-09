@@ -1,19 +1,16 @@
-// A low band in the accent colour from edge to edge: a label and a white pill that looks like a
-// search field. The pill is decoration, not an input or a button: no focus, no hover, no pointer;
-// its text is ordinary text, so a screen reader reads it. The cursor and the magnifier are hidden
-// from it. The cursor does not blink with reduced motion (motion-safe).
-// - 375, 768: the label above the pill;
-// - 1024+: the label on the left, the pill on the right.
+import { TypingQuestion } from "./TypingQuestion";
+
+// A low band in the accent colour from edge to edge: a label and, right under it, a white pill that
+// looks like a search field, both centred at every width. The pill is decoration, not an input or a
+// button: no focus, no hover, no pointer. The question is typed over and over (TypingQuestion); the
+// magnifier is hidden from screen readers.
 export function AboutQuestionSection() {
   return (
     <section id="about-question" className="mt-section-compact bg-accent text-canvas">
-      <div className="mx-auto flex w-full max-w-page flex-col gap-3 px-4 py-6 md:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
-        <p className="text-caption text-canvas">THE QUESTION I START WITH</p>
+      <div className="mx-auto flex w-full max-w-page flex-col items-center gap-2 px-4 py-6 md:px-8">
+        <p className="text-center text-caption text-canvas">THE QUESTION I START WITH</p>
         <div className="flex w-full max-w-lead cursor-default items-center justify-between gap-3 rounded-control bg-canvas px-6 py-3 text-ink">
-          <p className="flex items-center gap-2 text-body">
-            What are you looking for?
-            <span aria-hidden="true" className="h-6 w-0.5 bg-accent motion-safe:animate-blink" />
-          </p>
+          <TypingQuestion text="What are you looking for?" />
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
