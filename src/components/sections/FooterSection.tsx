@@ -14,6 +14,7 @@ const groupTitle = "text-caption font-normal uppercase text-canvas";
 // max-w-page). Only text-canvas / text-accent-soft on it. Labels from the first screen, a line, then the logo and year on the left and two
 // link groups on the right (docs/layout.md).
 // - 375: one column: labels, logo, groups, Back to top;
+// Link wrappers are flex so the inline TextLink becomes a flex item (block, line-height tall, over 24 px).
 // - 768+: logo on the left, groups side by side, pushed to the right edge of the content.
 export function FooterSection() {
   return (
@@ -41,7 +42,7 @@ export function FooterSection() {
               <nav aria-label="Footer">
                 <ul className="flex flex-col gap-3">
                   {navigate.map((item) => (
-                    <li key={item.href}>
+                    <li key={item.href} className="flex">
                       <TextLink inverse href={item.href}>
                         {item.label}
                       </TextLink>
@@ -54,12 +55,12 @@ export function FooterSection() {
             <div className="flex flex-col gap-3">
               <h2 className={groupTitle}>Contact</h2>
               <ul className="flex flex-col gap-3">
-                <li>
+                <li className="flex">
                   <TextLink inverse href="mailto:perekos98@gmail.com">
                     Email
                   </TextLink>
                 </li>
-                <li>
+                <li className="flex">
                   <TextLink
                     inverse
                     href="https://www.behance.net/81eaad19"
@@ -68,7 +69,7 @@ export function FooterSection() {
                     Behance
                   </TextLink>
                 </li>
-                <li>
+                <li className="flex">
                   <TextLink
                     inverse
                     href="https://www.linkedin.com/in/taya-perekos/"
@@ -80,7 +81,7 @@ export function FooterSection() {
               </ul>
             </div>
 
-            <div className="md:self-end">
+            <div className="flex md:self-end">
               <TextLink inverse href="#top">
                 Back to top ↑
               </TextLink>
