@@ -21,7 +21,7 @@ type LanguageSwitcherProps = {
 };
 
 const buttonBase =
-  "rounded-control px-4 py-2 font-sans text-button outline-offset-2 " +
+  "rounded-control px-4 py-3 font-sans text-button outline-offset-2 " +
   "focus-visible:outline-2 focus-visible:outline-ink";
 
 const buttonDefault =

@@ -20,7 +20,7 @@ const footer = (
     <LanguageSwitcher languages={languages} defaultValue="en" />
     <a
       href="mailto:perekos98@gmail.com"
-      className="text-caption text-ink-muted underline underline-offset-4"
+      className="py-3 text-caption text-ink-muted underline underline-offset-4"
     >
       perekos98@gmail.com
     </a>

@@ -45,7 +45,7 @@ export function NavSection() {
                 <LanguageSwitcher languages={languages} defaultValue="en" />
                 <a
                   href="mailto:perekos98@gmail.com"
-                  className="rounded-control text-caption text-ink-muted underline underline-offset-4 outline-offset-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-ink"
+                  className="rounded-control py-3 text-caption text-ink-muted underline underline-offset-4 outline-offset-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-ink"
                 >
                   perekos98@gmail.com
                 </a>
