@@ -24,13 +24,13 @@ const languages = [
 // menu, so the menu is centred whenever there is room, and gap-6 keeps them apart when there is not.
 export function NavSection() {
   return (
-    <header id="nav" className="relative z-10 col-start-1 row-end-1">
+    <header id="nav" className="relative z-30 col-start-1 row-end-1">
       <div className="mx-auto w-full max-w-page px-4 md:px-8">
         <div className="flex items-center justify-between gap-6 py-4 md:py-6">
           <div className="flex lg:flex-1">
             <Link
               href="/"
-              className="origin-left rounded-control text-lead font-semibold text-ink outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink motion-safe:transition-transform motion-safe:hover:scale-105"
+              className="relative z-30 origin-left rounded-control text-lead font-semibold text-ink outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink motion-safe:transition-transform motion-safe:hover:scale-105"
             >
               .perekos <span className="tracking-logo">T.</span>
             </Link>
