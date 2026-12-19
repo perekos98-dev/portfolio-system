@@ -1,9 +1,20 @@
-import { collection, config, fields } from "@keystatic/core";
+import { collection, config, fields, type Config } from "@keystatic/core";
 
-// Keystatic admin config (local mode: files are written to this project; GitHub comes later).
+// Keystatic admin config.
+// Live site (production): GitHub mode, the admin commits to the repository.
+// Local dev: local mode, files are written to this project. To switch dev to GitHub mode once
+// (to create the GitHub App): NEXT_PUBLIC_KEYSTATIC_GITHUB=1 npm run dev
 // Cases live in content/work/<slug>/index.mdoc, their images in public/images/work/<slug>/.
+// The admin UI runs in the browser, so only NODE_ENV and NEXT_PUBLIC_* are visible here.
+const useGitHub =
+  process.env.NODE_ENV === "production" || process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1";
+
+const storage: Config["storage"] = useGitHub
+  ? { kind: "github", repo: "perekos98-dev/portfolio-system" }
+  : { kind: "local" };
+
 export default config({
-  storage: { kind: "local" },
+  storage,
   collections: {
     work: collection({
       label: "Work",

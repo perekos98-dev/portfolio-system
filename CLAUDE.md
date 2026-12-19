@@ -11,7 +11,8 @@
 
 # CMS Keystatic
 
-- Локальний режим (`storage: { kind: "local" }`), до GitHub підключимо пізніше. Адмінка: `npm run dev`, адреса `http://localhost:3000/keystatic`.
+- На живому сайті GitHub-режим (репозиторій `perekos98-dev/portfolio-system`, збереження комітяться в `main`). Локально за замовчуванням локальний режим: `npm run dev`, адреса `http://localhost:3000/keystatic`.
+- GitHub-режим локально: `NEXT_PUBLIC_KEYSTATIC_GITHUB=1 npm run dev`, адреса `http://127.0.0.1:3000/keystatic`.
 - Конфіг: `keystatic.config.ts` у корені. Сторінка адмінки: `src/app/(keystatic)/keystatic/`, API: `src/app/api/keystatic/[...params]/route.ts`.
 - Колекція `work` (кейси): `content/work/<slug>/index.mdoc`; поля: title+slug, role, year, order, tags, summary, cover, coverAlt, draft, ogImage, content (markdoc). Slug лише `a-z`, цифри й дефіс (regex у конфігу).
 - Картинки кейсів: `public/images/work/<slug>/` (Keystatic сам додає теку зі slug, у шляху конфіга `{slug}` не пишемо). Виняток із правила про `src/assets`: ці картинки завантажує адмінка.
