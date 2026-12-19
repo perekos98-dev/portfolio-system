@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
+
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { HeroFigure, HeroSection } from "@/components/sections/HeroSection";
 import { SelectedWorksSection } from "@/components/sections/SelectedWorksSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
+import { pageMetadata, SITE_TITLE } from "@/lib/metadata";
+
+export const metadata: Metadata = pageMetadata({ title: SITE_TITLE });
 
 // Sections and their order: docs/homepage.md. The header, the footer and the grid around the page
 // come from src/app/(site)/layout.tsx.

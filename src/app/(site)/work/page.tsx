@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 
 import { WorkCards } from "@/components/sections/WorkCards";
+import { pageMetadata } from "@/lib/metadata";
 import { getPublishedWorks } from "@/lib/work";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Works — Taisiia Perekos",
   description: "Selected cases of Taisiia Perekos, Web & Mobile UI/UX Designer.",
-};
+});
 
 // The list of published cases (docs/work.md).
 export default async function WorkPage() {

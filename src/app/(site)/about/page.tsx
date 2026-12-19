@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
+
 import { AboutCtaSection } from "@/components/sections/AboutCtaSection";
 import { AboutExperienceSection } from "@/components/sections/AboutExperienceSection";
 import { AboutIntroSection } from "@/components/sections/AboutIntroSection";
 import { AboutQuestionSection } from "@/components/sections/AboutQuestionSection";
 import { AboutThinkingSection } from "@/components/sections/AboutThinkingSection";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata: Metadata = pageMetadata({ title: "About — Taisiia Perekos" });
 
 // Sections and their order: docs/about.md. The header, the footer and the grid around the page
 // come from src/app/(site)/layout.tsx; <main> takes the row between them.

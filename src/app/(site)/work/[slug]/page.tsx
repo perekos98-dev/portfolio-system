@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { CaseContent } from "@/components/sections/CaseContent";
 import { WorkCards } from "@/components/sections/WorkCards";
 import { TextLink } from "@/components/TextLink";
+import { pageMetadata } from "@/lib/metadata";
 import { contentVersion, getPublishedWorks } from "@/lib/work";
 
 // One case (docs/work.md). Drafts and unknown addresses show the "not found" page.
@@ -25,11 +26,11 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const work = (await getPublishedWorks()).find((item) => item.slug === slug);
   if (!work) return {};
 
-  return {
+  return pageMetadata({
     title: `${work.title} — Taisiia Perekos`,
     description: work.summary,
-    openGraph: work.ogImage ? { images: [work.ogImage] } : undefined,
-  };
+    image: work.ogImage,
+  });
 }
 
 export default async function CasePage({ params }: PageProps<"/work/[slug]">) {

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { FooterSection } from "@/components/sections/FooterSection";
 import { NavSection } from "@/components/sections/NavSection";
+import { pageMetadata, SITE_TITLE, SITE_URL } from "@/lib/metadata";
 import { inter } from "../fonts";
 import "../globals.css";
 
 export const metadata: Metadata = {
-  title: "Taisiia Perekos — Web & Mobile UI/UX Designer",
-  description: "Portfolio of Taisiia Perekos, Web & Mobile UI/UX Designer.",
+  metadataBase: new URL(SITE_URL),
+  ...pageMetadata({ title: SITE_TITLE }),
 };
 
 // The header and the footer are here only, pages do not repeat them (docs/layout.md).
