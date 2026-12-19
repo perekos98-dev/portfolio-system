@@ -1,6 +1,7 @@
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { HeroFigure, HeroSection } from "@/components/sections/HeroSection";
+import { SelectedWorksSection } from "@/components/sections/SelectedWorksSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
 
 // Sections and their order: docs/homepage.md. The header, the footer and the grid around the page
@@ -15,12 +16,13 @@ export default function Home() {
   return (
     <>
       <HeroFigure />
-      <main className="col-start-1 row-start-1 row-end-5 grid min-w-0 grid-rows-subgrid">
+      <main className="col-start-1 row-start-1 row-end-6 grid min-w-0 grid-rows-subgrid">
         {/* First screen: fills the rest of the viewport under the header. */}
         <div className="mx-auto flex w-full max-w-page flex-col px-4 md:px-8 lg:justify-center">
           <HeroSection />
         </div>
         <SkillsSection />
+        <SelectedWorksSection />
         <AboutSection />
         <ContactSection />
       </main>

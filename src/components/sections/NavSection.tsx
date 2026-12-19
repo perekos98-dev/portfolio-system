@@ -5,6 +5,7 @@ import { Navigation } from "@/components/Navigation";
 // Menu items. The active one is found by the current route inside Navigation; Skills is an anchor
 // of the home page, so it is never active (docs/layout.md).
 const menu = [
+  { label: "Works", href: "/work" },
   { label: "Skills", href: "/#skills" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },

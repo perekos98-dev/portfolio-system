@@ -2,7 +2,7 @@
 
 # Проєкт і стек
 
-Сайт-портфоліо Taisiia Perekos (Web & Mobile UI/UX Designer) на власній дизайн-системі. Головна зібрана в `src/app/(site)/page.tsx` із секцій у `src/components/sections` (опис: `docs/homepage.md`), сторінка `/about` — у `src/app/(site)/about/page.tsx` (опис: `docs/about.md`), сторінка `/contact` — у `src/app/(site)/contact/page.tsx` (опис: `docs/contact.md`).
+Сайт-портфоліо Taisiia Perekos (Web & Mobile UI/UX Designer) на власній дизайн-системі. Головна зібрана в `src/app/(site)/page.tsx` із секцій у `src/components/sections` (опис: `docs/homepage.md`), сторінка `/about` — у `src/app/(site)/about/page.tsx` (опис: `docs/about.md`), сторінка `/contact` — у `src/app/(site)/contact/page.tsx` (опис: `docs/contact.md`), сторінки `/work` і `/work/[slug]` — у `src/app/(site)/work` (опис: `docs/work.md`).
 
 - Next.js (App Router), TypeScript, Tailwind CSS.
 - Storybook (`@storybook/nextjs-vite`) показує токени й компоненти окремо від сайту.
@@ -51,7 +51,7 @@
 
 - Відступи окремих токенів не мають: лише кроки Tailwind 2, 3, 4, 6, 8 (8, 12, 16, 24, 32 px), напр. `p-4`, `gap-6`.
 - Радіуси: `rounded-control` (кнопки, поля, 9999px), `rounded-card` (картки, 16px), `rounded-tile` (плитки каналів `/contact`, 10px).
-- Пропорції картинок: `aspect-hero` (1/1), `aspect-cover` (4/3); стандартні `aspect-*` Tailwind збережені.
+- Пропорції картинок: `aspect-hero` (1/1), `aspect-cover` (4/3), `aspect-card` (16/10, обкладинка картки кейсу); стандартні `aspect-*` Tailwind збережені.
 - Токени розкладки, лише для розкладки сторінок і секцій, не для компонентів системи: `max-w-page` (1280px, ширина контенту), `*-section` (160px, відстань між секціями, напр. `mt-section`), `*-section-compact` (80px, компактна відстань, сторінка `/about`), `w-figure` (42%, блок фігури першого екрана), `max-w-lead` (28rem, абзац першого екрана), `max-w-compact` (960px, компактний блок по центру, лише секція `contact-form` на `/contact`), `max-w-content` (40rem, текстові блоки й форма в секціях).
 
 # Анімація
@@ -78,7 +78,7 @@
 - Класи, яких немає в `@theme` (`text-white`, `bg-black`, `text-sm`, `rounded-md`), не використовувати: вони мовчки не працюють.
 - Відступи в компонентах лише з кроків 8, 12, 16, 24, 32 px (числа 2, 3, 4, 6, 8 у класах). Токени розкладки (`max-w-page`, `*-section`, `*-section-compact`, `w-figure`, `max-w-lead`, `max-w-content`) лише на сторінках і в секціях. Ширина контенту й відстань між секціями тільки через них; бічні поля з кроків системи (`px-4 md:px-8`). Виняток: секція `contact-channels` на `/contact` (акцентний блок на всю ширину, плитки з полем `p-2` і проміжком `gap-2`).
 - Довільні значення в квадратних дужках (`p-[13px]`, `h-[150px]`, `text-[#...]`) заборонені.
-- Прийняті стандартні класи Tailwind, окремих токенів не створюємо й не змінюємо: жирність (`font-normal`, `font-semibold`, `font-bold`, `font-light` лише для «perekos98» у плитці Email на `/contact`), товщини (`border-2`, `border-4` (лише для зовнішньої панелі Contact), `outline-2`, `outline-offset-2`, `underline-offset-4`), hover-анімація (`motion-safe:hover:scale-105`, `motion-safe:transition-transform`, лише через `motion-safe`).
+- Прийняті стандартні класи Tailwind, окремих токенів не створюємо й не змінюємо: жирність (`font-normal`, `font-semibold`, `font-bold`, `font-light` лише для «perekos98» у плитці Email на `/contact` і великих заголовків сторінок `/work` та `/work/[slug]`), товщини (`border-2`, `border-4` (лише для зовнішньої панелі Contact), `outline-2`, `outline-offset-2`, `underline-offset-4`), hover-анімація (`motion-safe:hover:scale-105`, `motion-safe:transition-transform`, лише через `motion-safe`).
 - `backdrop-blur-md` і прозорість токена з `/60` (`bg-canvas/60`) прийняті лише для однієї скляної плашки секції Contact, матових карток 01 та 02 секції `about-thinking` на `/about` і плашки «Open to full-time and freelance» у плитці-фігурі `contact-channels` на `/contact`; в інших місцях не використовувати.
 - Готові компоненти використовувати замість нових. Бракує елемента: перелічити, чого бракує, і спитати мене.
 - Кожен інтерактивний елемент має стани default, hover, focus і disabled; поле форми ще й помилку.
@@ -103,6 +103,7 @@
 - План сайту: `plan.html` (у корені проєкту).
 - Опис головної сторінки (секції, id, поведінка на 375, 768, 1024, 1440): `docs/homepage.md`.
 - Опис сторінки «Контакти» `/contact` (секції, id, поведінка на 375, 768, 1024, 1440): `docs/contact.md`.
+- Опис сторінок робіт `/work` і `/work/[slug]`: `docs/work.md`.
 - Опис сторінки «Про мене» `/about` (секції, id, поведінка на 375, 768, 1024, 1440): `docs/about.md`.
 - Спільне для всіх сторінок (навігація, футер, обгортка): `docs/layout.md`.
 - Storybook: `npm run storybook`, адреса `http://localhost:6006` (токени на сторінці `Foundations/Tokens`).

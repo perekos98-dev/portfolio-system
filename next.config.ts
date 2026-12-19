@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // The case pages read these files from disk, so a server function needs them too.
+  outputFileTracingIncludes: {
+    "/*": ["./content/work/**/*", "./public/images/work/**/*"],
+  },
   async redirects() {
     return [
       {

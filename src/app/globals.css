@@ -107,6 +107,7 @@
   /* Image aspect ratios (Tailwind's defaults are kept) */
   --aspect-hero: 1 / 1;
   --aspect-cover: 4 / 3;
+  --aspect-card: 16 / 10; /* aspect-card: cover of a case card */
 
   /* Page layout: for pages only, not for components */
   --container-page: 1280px; /* max-w-page */

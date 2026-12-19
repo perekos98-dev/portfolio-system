@@ -1,0 +1,26 @@
+import type { Metadata } from "next";
+
+import { WorkCards } from "@/components/sections/WorkCards";
+import { getPublishedWorks } from "@/lib/work";
+
+export const metadata: Metadata = {
+  title: "Works — Taisiia Perekos",
+  description: "Selected cases of Taisiia Perekos, Web & Mobile UI/UX Designer.",
+};
+
+// The list of published cases (docs/work.md).
+export default async function WorkPage() {
+  const works = await getPublishedWorks();
+
+  return (
+    <main className="col-start-1 row-start-1 min-w-0 bg-canvas">
+      <div className="mx-auto flex w-full max-w-page flex-col gap-8 px-4 pt-8 md:px-8">
+        <div className="flex flex-col gap-2">
+          <p className="text-caption uppercase text-ink-muted">Selected cases</p>
+          <h1 className="text-display font-light text-ink">Works</h1>
+        </div>
+        <WorkCards works={works} />
+      </div>
+    </main>
+  );
+}
