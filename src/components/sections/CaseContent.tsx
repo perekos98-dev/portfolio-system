@@ -1,8 +1,10 @@
 import Markdoc, { type RenderableTreeNode } from "@markdoc/markdoc";
 import Image from "next/image";
 import { cacheLife } from "next/cache";
+import { draftMode } from "next/headers";
 import * as React from "react";
 
+import { diskSource, getPreviewSource, type ContentSource } from "@/lib/preview";
 import { getWorkContent } from "@/lib/work-content";
 
 // The case text: a narrow column (max-w-content), pictures wider than it (max-w-compact).
@@ -62,14 +64,25 @@ const elements = {
   Code: element("code", "rounded-tile bg-surface px-2"),
 };
 
-// Cached as rendered output: the Markdoc tree itself (class instances) cannot be cached.
-// Render it only for a published slug.
+// Render it only for a slug from the list of works.
 // `version` (contentVersion()) is only part of the cache key.
-export async function CaseContent({ slug }: { slug: string; version: string }) {
+export async function CaseContent({ slug, version }: { slug: string; version: string }) {
+  // The preview source reads cookies, so it cannot be used inside the cached component.
+  const preview = await getPreviewSource();
+  if ((await draftMode()).isEnabled) return renderCase(slug, preview ?? diskSource);
+  return <PublishedCaseContent slug={slug} version={version} />;
+}
+
+// Cached as rendered output: the Markdoc tree itself (class instances) cannot be cached.
+async function PublishedCaseContent({ slug }: { slug: string; version: string }) {
   "use cache";
   cacheLife("max");
 
-  const content = await getWorkContent(slug);
+  return renderCase(slug, diskSource);
+}
+
+async function renderCase(slug: string, source: ContentSource) {
+  const content = await getWorkContent(slug, source);
   if (!content) return null;
   const { tree, sizes } = content;
 
@@ -83,7 +96,8 @@ export async function CaseContent({ slug }: { slug: string; version: string }) {
     }
     return (
       <Image
-        src={src}
+        src={size.src}
+        unoptimized={size.unoptimized}
         alt={alt}
         title={title}
         width={size.width}

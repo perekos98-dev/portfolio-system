@@ -1,11 +1,11 @@
 import { Button } from "@/components/Button";
-import { getPublishedWorks } from "@/lib/work";
+import { getWorks } from "@/lib/work";
 import { WorkCards } from "./WorkCards";
 
 // Home page: cards of the first two published cases and a link to /work. No number in the heading,
 // so the numbered sections keep theirs.
 export async function SelectedWorksSection() {
-  const works = (await getPublishedWorks()).slice(0, 2);
+  const works = (await getWorks()).slice(0, 2);
   if (works.length === 0) return null;
 
   return (

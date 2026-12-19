@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { FooterSection } from "@/components/sections/FooterSection";
 import { NavSection } from "@/components/sections/NavSection";
+import { PreviewBanner } from "@/components/sections/PreviewBanner";
 import { pageMetadata, SITE_TITLE, SITE_URL } from "@/lib/metadata";
 import { inter } from "../fonts";
 import "../globals.css";
@@ -29,6 +30,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <FooterSection />
         </div>
+        {/* Outside the grid, so it does not take a row of the page. */}
+        <PreviewBanner />
       </body>
     </html>
   );

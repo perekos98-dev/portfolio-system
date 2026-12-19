@@ -1,17 +1,14 @@
 import Markdoc, { type Config, type Node, type RenderableTreeNode } from "@markdoc/markdoc";
-import { createReader } from "@keystatic/core/reader";
 
-import keystaticConfig from "../../keystatic.config";
+import type { ContentSource } from "./preview";
 import { readImage } from "./work";
-
-const reader = createReader(process.cwd(), keystaticConfig);
 
 /**
  * The case text as a Markdoc tree, plus the real sizes of its pictures.
- * Call it only for a published slug (see getPublishedWorks).
+ * Call it only for a slug from the list of works (see getWorks).
  */
-export async function getWorkContent(slug: string) {
-  const entry = await reader.collections.work.read(slug);
+export async function getWorkContent(slug: string, source: ContentSource) {
+  const entry = await source.reader.collections.work.read(slug);
   if (!entry) return null;
   const { node } = await entry.content();
 
@@ -20,11 +17,14 @@ export async function getWorkContent(slug: string) {
     const src = child.type === "image" ? child.attributes.src : null;
     if (typeof src === "string" && src.startsWith("/")) sources.add(src);
   }
-  const images = await Promise.all([...sources].map(readImage));
+  const images = await Promise.all(
+    [...sources].map(async (src) => [src, await readImage(src, source)] as const),
+  );
 
   return {
     tree: Markdoc.transform(node, config),
-    sizes: new Map(images.map((image) => [image.src, image])),
+    // Keyed by the address written in the case text; the image may have another one in preview.
+    sizes: new Map(images),
   };
 }
 

@@ -21,6 +21,8 @@ export default config({
       path: "content/work/*/",
       slugField: "title",
       entryLayout: "content",
+      // The "Preview" link in the admin: shows the case on the site, drafts included.
+      previewUrl: "/api/preview/start?slug={slug}",
       format: { contentField: "content" },
       columns: ["order", "draft"],
       schema: {

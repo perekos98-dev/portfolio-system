@@ -6,9 +6,10 @@ import { CaseContent } from "@/components/sections/CaseContent";
 import { WorkCards } from "@/components/sections/WorkCards";
 import { TextLink } from "@/components/TextLink";
 import { pageMetadata } from "@/lib/metadata";
-import { contentVersion, getPublishedWorks } from "@/lib/work";
+import { contentVersion, getPublishedWorks, getWorks } from "@/lib/work";
 
-// One case (docs/work.md). Drafts and unknown addresses show the "not found" page.
+// One case (docs/work.md). Unknown addresses and, outside preview mode, drafts show the "not found"
+// page.
 
 // The page reads params without a Suspense fallback: published cases are prerendered, and a draft
 // or unknown address must answer with "not found", not with a loading shell first.
@@ -23,7 +24,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const work = (await getPublishedWorks()).find((item) => item.slug === slug);
+  const work = (await getWorks()).find((item) => item.slug === slug);
   if (!work) return {};
 
   return pageMetadata({
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 
 export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
-  const works = await getPublishedWorks();
+  const works = await getWorks();
   const work = works.find((item) => item.slug === slug);
   if (!work) notFound();
   const others = works.filter((item) => item.slug !== slug);
@@ -65,6 +66,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
         </dl>
         <Image
           src={work.cover.src}
+          unoptimized={work.cover.unoptimized}
           alt={work.coverAlt}
           width={work.cover.width}
           height={work.cover.height}

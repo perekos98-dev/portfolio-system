@@ -23,6 +23,7 @@ export function WorkCards({
             <span className="relative block aspect-card overflow-hidden rounded-card border border-line bg-surface">
               <Image
                 src={work.cover.src}
+                unoptimized={work.cover.unoptimized}
                 alt={work.coverAlt}
                 fill
                 sizes="(min-width: 768px) 50vw, 100vw"
@@ -33,7 +34,10 @@ export function WorkCards({
               <Heading className="min-w-0 break-words text-lead font-semibold text-ink group-hover:text-accent">
                 {work.title}
               </Heading>
-              <span className="text-caption text-ink-muted">{work.year}</span>
+              <span className="text-caption text-ink-muted">
+                {work.draft && "Draft · "}
+                {work.year}
+              </span>
             </span>
             <span className="text-caption text-ink-muted">{work.role}</span>
             <span className="text-body text-ink">{work.summary}</span>
