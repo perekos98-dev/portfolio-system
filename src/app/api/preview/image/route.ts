@@ -1,4 +1,5 @@
 import { draftMode } from "next/headers";
+import { connection } from "next/server";
 
 import { fetchPublicFile, getEditorToken } from "@/lib/preview";
 
@@ -15,6 +16,9 @@ const types: Record<string, string> = {
 };
 
 export async function GET(request: Request) {
+  // Without this the route is prerendered at build time: outside Draft Mode it returns before it
+  // reads anything from the request, so that "Not found" is saved and served as a static page.
+  await connection();
   const notFound = new Response("Not found", { status: 404 });
   if (!(await draftMode()).isEnabled) return notFound;
 
