@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { FooterSection } from "@/components/sections/FooterSection";
 import { NavSection } from "@/components/sections/NavSection";
-import { inter } from "./fonts";
-import "./globals.css";
+import { inter } from "../fonts";
+import "../globals.css";
 
 export const metadata: Metadata = {
   title: "Taisiia Perekos — Web & Mobile UI/UX Designer",

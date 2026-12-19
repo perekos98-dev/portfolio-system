@@ -18,7 +18,7 @@ const languages = [
 ];
 
 // The site header, outside <main>. row-end-1 puts it in its own grid row above the first screen
-// (see src/app/layout.tsx). The header is relative: on narrow screens (below 1024 px) the open menu
+// (see src/app/(site)/layout.tsx). The header is relative: on narrow screens (below 1024 px) the open menu
 // is a panel across the whole width right under it, with the language switcher and e-mail at the bottom.
 // From 1024 px: one row. The logo and the switcher take equal flexible columns (flex-1) around the
 // menu, so the menu is centred whenever there is room, and gap-6 keeps them apart when there is not.

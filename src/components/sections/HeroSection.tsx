@@ -5,7 +5,7 @@ import orbits from "@/assets/hero-orbits.png";
 import orbitsCropped from "@/assets/hero-orbits-cropped.png";
 
 // The figure from 768 px. It lives outside <main> (decorative, aria-hidden), in a box that spans the
-// header row and the first-screen row of the page grid (see src/app/page.tsx) and makes them at least
+// header row and the first-screen row of the page grid (see src/app/(site)/page.tsx) and makes them at least
 // as tall as the viewport. It is relative and as wide as the page, so the
 // figure keeps its width and right edge against the whole screen.
 // - 768 px: the figure is placed in the first-screen row (row 2 of the box), top-6 under the header,

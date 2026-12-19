@@ -4,7 +4,7 @@ import { HeroFigure, HeroSection } from "@/components/sections/HeroSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
 
 // Sections and their order: docs/homepage.md. The header, the footer and the grid around the page
-// come from src/app/layout.tsx.
+// come from src/app/(site)/layout.tsx.
 //
 // How the first screen fills the viewport together with the header:
 // - the grid's one explicit row is the first-screen row inside <main>;

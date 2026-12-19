@@ -2,11 +2,19 @@
 
 # Проєкт і стек
 
-Сайт-портфоліо Taisiia Perekos (Web & Mobile UI/UX Designer) на власній дизайн-системі. Головна зібрана в `src/app/page.tsx` із секцій у `src/components/sections` (опис: `docs/homepage.md`), сторінка `/about` — у `src/app/about/page.tsx` (опис: `docs/about.md`), сторінка `/contact` — у `src/app/contact/page.tsx` (опис: `docs/contact.md`).
+Сайт-портфоліо Taisiia Perekos (Web & Mobile UI/UX Designer) на власній дизайн-системі. Головна зібрана в `src/app/(site)/page.tsx` із секцій у `src/components/sections` (опис: `docs/homepage.md`), сторінка `/about` — у `src/app/(site)/about/page.tsx` (опис: `docs/about.md`), сторінка `/contact` — у `src/app/(site)/contact/page.tsx` (опис: `docs/contact.md`).
 
 - Next.js (App Router), TypeScript, Tailwind CSS.
 - Storybook (`@storybook/nextjs-vite`) показує токени й компоненти окремо від сайту.
 - Компоненти лежать у `src/components`, картинки в `src/assets`, шрифт у `src/app/fonts.ts`.
+- Кореневих layout два (route groups, адреси не змінюються): `src/app/(site)/layout.tsx` — сайт (шапка, футер, фон, шрифт, `globals.css`), `src/app/(keystatic)/layout.tsx` — адмінка `/keystatic` на весь екран без нічого від сайту.
+
+# CMS Keystatic
+
+- Локальний режим (`storage: { kind: "local" }`), до GitHub підключимо пізніше. Адмінка: `npm run dev`, адреса `http://localhost:3000/keystatic`.
+- Конфіг: `keystatic.config.ts` у корені. Сторінка адмінки: `src/app/(keystatic)/keystatic/`, API: `src/app/api/keystatic/[...params]/route.ts`.
+- Колекція `work` (кейси): `content/work/<slug>/index.mdoc`; поля: title+slug, role, year, order, tags, summary, cover, coverAlt, draft, ogImage, content (markdoc). Slug лише `a-z`, цифри й дефіс (regex у конфігу).
+- Картинки кейсів: `public/images/work/<slug>/` (Keystatic сам додає теку зі slug, у шляху конфіга `{slug}` не пишемо). Виняток із правила про `src/assets`: ці картинки завантажує адмінка.
 
 # Робота з Git
 
@@ -81,7 +89,7 @@
 - Ширини в класах: 375 без префікса, 768 `md:`, 1024 `lg:`, 1440 `xl:` (діє від 1280). Меню в шапці розгортається в рядок від `lg:`. `sm:` і `2xl:` не використовувати.
 - Секції сторінок: кожна окремий компонент у `src/components/sections/`. Це не компоненти системи: історій і docs у Storybook не мають.
 - Тексти сторінок брати з макета, посилання на ще не існуючі сторінки робити якорями на секції (`#cases`), щоб не було 404.
-- Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють.
+- Шапка і футер — лише в `src/app/(site)/layout.tsx`, сторінки їх не повторюють.
 
 # Форма заявки
 
