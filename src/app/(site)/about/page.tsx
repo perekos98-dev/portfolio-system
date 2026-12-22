@@ -1,3 +1,4 @@
+import { PageTransition } from "@/components/motion/PageTransition";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import type { Metadata } from "next";
 
@@ -16,14 +17,16 @@ export const metadata: Metadata = pageMetadata({ title: "About — Taisiia Perek
 // bottom padding of the last section, about half of what it is elsewhere.
 export default function About() {
   return (
-    <main className="col-start-1 row-start-1 -mb-section min-w-0">
-      <ScrollReveal>
-        <AboutIntroSection />
-        <AboutQuestionSection />
-        <AboutThinkingSection />
-        <AboutExperienceSection />
-        <AboutCtaSection />
-      </ScrollReveal>
-    </main>
+    <PageTransition>
+      <main className="col-start-1 row-start-1 -mb-section min-w-0">
+        <ScrollReveal>
+          <AboutIntroSection />
+          <AboutQuestionSection />
+          <AboutThinkingSection />
+          <AboutExperienceSection />
+          <AboutCtaSection />
+        </ScrollReveal>
+      </main>
+    </PageTransition>
   );
 }

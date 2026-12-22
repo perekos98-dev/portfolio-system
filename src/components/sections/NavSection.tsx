@@ -25,7 +25,12 @@ const languages = [
 // menu, so the menu is centred whenever there is room, and gap-6 keeps them apart when there is not.
 export function NavSection() {
   return (
-    <header id="nav" className="relative z-30 col-start-1 row-end-1">
+    <header
+      id="nav"
+      className="relative z-30 col-start-1 row-end-1"
+      // Its own layer in the page transition, so it does not fade (globals.css).
+      style={{ viewTransitionName: "site-header" }}
+    >
       <div className="mx-auto w-full max-w-page px-4 md:px-8">
         <div className="flex items-center justify-between gap-6 py-4 md:py-6">
           <div className="flex lg:flex-1">

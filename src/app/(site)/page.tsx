@@ -1,3 +1,4 @@
+import { PageTransition } from "@/components/motion/PageTransition";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import type { Metadata } from "next";
 
@@ -20,7 +21,7 @@ export const metadata: Metadata = pageMetadata({ title: SITE_TITLE });
 //   first-screen row is flexible, so it alone grows: header + first screen = at least the viewport.
 export default function Home() {
   return (
-    <>
+    <PageTransition>
       <HeroFigure />
       <main className="col-start-1 row-start-1 row-end-6 grid min-w-0 grid-rows-subgrid">
         <ScrollReveal>
@@ -34,6 +35,6 @@ export default function Home() {
           <ContactSection />
         </ScrollReveal>
       </main>
-    </>
+    </PageTransition>
   );
 }

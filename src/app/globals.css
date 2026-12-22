@@ -165,3 +165,39 @@
 @utility text-last-center {
   text-align-last: center;
 }
+
+/* Crossfade between pages (PageTransition). The root is everything without its own name, so the
+   footer. */
+::view-transition-group(.page),
+::view-transition-old(.page),
+::view-transition-new(.page),
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+
+/* The header (NavSection) does not take part: it is above the pages and switches at once. */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 1;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+/* Clicks reach the page while it fades. */
+::view-transition {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

@@ -1,3 +1,4 @@
+import { PageTransition } from "@/components/motion/PageTransition";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import type { Metadata } from "next";
 
@@ -13,12 +14,14 @@ export const metadata: Metadata = pageMetadata({ title: "Contact — Taisiia Per
 // the footer's own mt-section.
 export default function Contact() {
   return (
-    <main className="col-start-1 row-start-1 min-w-0">
-      <ScrollReveal>
-        <ContactIntroSection />
-        <ContactChannelsSection />
-        <ContactFormSection />
-      </ScrollReveal>
-    </main>
+    <PageTransition>
+      <main className="col-start-1 row-start-1 min-w-0">
+        <ScrollReveal>
+          <ContactIntroSection />
+          <ContactChannelsSection />
+          <ContactFormSection />
+        </ScrollReveal>
+      </main>
+    </PageTransition>
   );
 }
