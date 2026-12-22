@@ -8,6 +8,8 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 // Reveals on scroll everything marked with data-reveal inside it, each element once:
 // - title: the letters ([data-letter], see RiseWords scroll) rise from below, as in the h1;
 // - block: fades in and moves up;   fade: fades in only;
+// - card: a case card, as block, but slower and in its own queue with a longer interval; unlike
+//   the rest it appears again on every opening of the page;
 // - line, line-y: a line is drawn (its transform-origin says from which end);
 // - photo: the picture is revealed from top to bottom (see RevealPhoto).
 // Only what is still below the screen is hidden, so nothing visible ever blinks, and without
@@ -15,6 +17,7 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 const STAGGER = 0.1; // seconds between elements that enter together
 const MAX_DELAY = 0.8;
+const CARD_STAGGER = 0.25; // seconds between case cards, also when they enter the screen apart
 const SHORT_TITLE = 8; // letters; short titles rise with the step of "CONTACT.", long ones of /about
 
 type Motion = { targets: Element[]; hide: () => void; play: (delay: number) => void };
@@ -67,6 +70,14 @@ function motionOf(element: HTMLElement): Motion {
         },
       };
     }
+    case "card": {
+      const t = tween(element, { opacity: 0, y: 16 });
+      return {
+        targets: [element],
+        hide: t.hide,
+        play: (delay) => t.play({ opacity: 1, y: 0, duration: 0.8, ease: "cardEase", delay }),
+      };
+    }
     case "fade": {
       const t = tween(element, { opacity: 0 });
       return {
@@ -101,6 +112,13 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
         // tells when it is on the screen.
         const waiting = new Map<Element, { element: HTMLElement; motion: Motion }[]>();
         const touched: Element[] = [];
+        // Cards: forgotten on leaving the page (which may stay mounted), so they appear again.
+        const cards: HTMLElement[] = [];
+        // Boxes whose CSS entrance is switched off, as the card is revealed on scroll instead.
+        const muted: HTMLElement[] = [];
+
+        // When the next card may start (gsap.ticker.time).
+        let nextCard = 0;
 
         context.add("play", (triggers: Element[]) => {
           let order = 0;
@@ -110,11 +128,21 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
               done(element);
               // Already above the screen (a jump down the page): no place in the queue.
               const passed = element.getBoundingClientRect().bottom < 0;
-              motion.play(passed ? 0 : Math.min(order++ * STAGGER, MAX_DELAY));
+              if (passed) return motion.play(0);
+              if (element.dataset.reveal !== "card")
+                return motion.play(Math.min(order++ * STAGGER, MAX_DELAY));
+
+              const now = gsap.ticker.time;
+              const delay = Math.max(nextCard - now, 0);
+              nextCard = now + delay + CARD_STAGGER;
+              motion.play(delay);
             });
         });
 
         context.add("setup", () => {
+          root.current?.querySelectorAll<HTMLElement>('[data-reveal="card"]').forEach((card) => {
+            cards.push(card);
+          });
           root.current
             ?.querySelectorAll<HTMLElement>("[data-reveal]:not([data-revealed])")
             .forEach((element) => {
@@ -125,6 +153,11 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
 
               const motion = motionOf(element);
               motion.hide();
+              if (element.dataset.reveal === "card") {
+                const box = element.firstElementChild as HTMLElement;
+                box.style.animationName = "none";
+                muted.push(box);
+              }
               touched.push(...motion.targets);
               waiting.set(trigger, [...(waiting.get(trigger) ?? []), { element, motion }]);
             });
@@ -159,6 +192,8 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
           // Reverting staggered tweens can leave letters in their hidden state, so the inline
           // styles are removed once more, after the context has reverted everything.
           gsap.set(touched, { clearProps: "transform,opacity" });
+          muted.forEach((box) => (box.style.animationName = ""));
+          cards.forEach((card) => delete card.dataset.revealed);
         };
       });
     },

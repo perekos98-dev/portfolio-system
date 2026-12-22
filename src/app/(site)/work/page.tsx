@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { RiseWords } from "@/components/sections/RiseWords";
 import { WorkCards } from "@/components/sections/WorkCards";
 import { pageMetadata } from "@/lib/metadata";
@@ -23,7 +24,10 @@ export default async function WorkPage() {
             <RiseWords text="Works" delay={100} step={60} />
           </h1>
         </div>
-        <WorkCards works={works} />
+        {/* On the first screen the cards follow the title; those below it appear on scroll. */}
+        <ScrollReveal>
+          <WorkCards works={works} reveal enterDelay={1040} />
+        </ScrollReveal>
       </div>
     </main>
   );

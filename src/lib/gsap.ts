@@ -11,4 +11,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, CustomEase);
 // The CSS "ease-out" of animate-rise, so letters revealed on scroll move as in the h1.
 CustomEase.create("cssEaseOut", "M0,0 C0,0 0.58,1 1,1");
 
+// The curve of animate-card, so case cards revealed on scroll move as those of the first screen.
+CustomEase.create("cardEase", "M0,0 C0.22,1 0.36,1 1,1");
+
 export { gsap, ScrollTrigger, useGSAP };
