@@ -5,6 +5,7 @@
 Сайт-портфоліо Taisiia Perekos (Web & Mobile UI/UX Designer) на власній дизайн-системі. Головна зібрана в `src/app/(site)/page.tsx` із секцій у `src/components/sections` (опис: `docs/homepage.md`), сторінка `/about` — у `src/app/(site)/about/page.tsx` (опис: `docs/about.md`), сторінка `/contact` — у `src/app/(site)/contact/page.tsx` (опис: `docs/contact.md`), сторінки `/work` і `/work/[slug]` — у `src/app/(site)/work` (опис: `docs/work.md`).
 
 - Next.js (App Router), TypeScript, Tailwind CSS.
+- Анімації на JavaScript (скрол, послідовна поява) роблять на GSAP (`gsap`, `@gsap/react`), див. розділ «Анімація».
 - Storybook (`@storybook/nextjs-vite`) показує токени й компоненти окремо від сайту.
 - Компоненти лежать у `src/components`, картинки в `src/assets`, шрифт у `src/app/fonts.ts`.
 - Кореневих layout два (route groups, адреси не змінюються): `src/app/(site)/layout.tsx` — сайт (шапка, футер, фон, шрифт, `globals.css`), `src/app/(keystatic)/layout.tsx` — адмінка `/keystatic` на весь екран без нічого від сайту.
@@ -56,6 +57,19 @@
 - Токени розкладки, лише для розкладки сторінок і секцій, не для компонентів системи: `max-w-page` (1280px, ширина контенту), `*-section` (160px, відстань між секціями, напр. `mt-section`), `*-section-compact` (80px, компактна відстань, сторінка `/about`), `w-figure` (42%, блок фігури першого екрана), `max-w-lead` (28rem, абзац першого екрана), `max-w-compact` (960px, компактний блок по центру, лише секція `contact-form` на `/contact`), `max-w-content` (40rem, текстові блоки й форма в секціях).
 
 # Анімація
+
+## GSAP
+
+- Для появи блоків при скролі, послідовної появи (карток) та іншого руху, яким керує JavaScript, використовуємо лише GSAP. Інших бібліотек анімацій не додавати.
+- `gsap`, `ScrollTrigger` і `useGSAP` імпортувати тільки з `@/lib/gsap` (там реєструються плагіни; новий плагін додавати туди).
+- Код анімацій: клієнтські компоненти (`"use client"`) у `src/components/motion/`, які обгортають вміст; секції лишаються серверними. Це не компоненти системи: історій і docs не мають.
+- Анімувати через `useGSAP` зі `scope` (ref). Рухати лише `transform` і `opacity`.
+- Рух тільки для `prefers-reduced-motion: no-preference` (`gsap.matchMedia()`). Без руху або без JavaScript вміст має бути видимим: не ховати його класами чи CSS.
+- Скіли GSAP лежать у `.claude/skills/gsap-*`.
+
+## CSS-анімації
+
+Прості декоративні анімації лишаються на токенах:
 
 - `animate-float`, `animate-float-reverse`: повільне плавання з легким обертанням декоративних фігур (два напрямки). Лише через `motion-safe:`.
 - `animate-turn`: повний оберт фігури першого екрана головної. Лише через `motion-safe:`.
