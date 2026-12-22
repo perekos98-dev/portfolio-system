@@ -18,7 +18,9 @@ type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "disabled"> & {
 
 const base =
   "inline-flex items-center justify-center rounded-control border-2 font-sans " +
-  "outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink";
+  // outline-ink is always set, so the colour transition never touches the focus outline.
+  "outline-ink outline-offset-2 focus-visible:outline-2 " +
+  "motion-safe:transition motion-safe:duration-200 motion-safe:ease-out";
 
 const sizes = {
   md: "px-6 py-3 text-button",
@@ -26,12 +28,17 @@ const sizes = {
 };
 
 const variants = {
-  primary: "border-accent bg-accent text-canvas hover:border-ink hover:bg-ink",
-  secondary:
-    "border-ink-muted text-ink hover:bg-accent-soft",
-  soft: "border-accent-soft bg-accent-soft text-ink hover:border-ink",
-  outline: "border-accent text-ink hover:bg-accent-soft",
+  primary:
+    "border-accent bg-accent text-canvas hover:border-ink hover:bg-ink " +
+    "active:border-ink-muted active:bg-ink-muted",
+  secondary: "border-ink-muted text-ink hover:bg-accent-soft active:border-ink",
+  soft: "border-accent-soft bg-accent-soft text-ink hover:border-ink active:border-accent",
+  outline:
+    "border-accent text-ink hover:bg-accent-soft active:bg-accent active:text-canvas",
 };
+
+// Only for an enabled button: a disabled or loading one does not react to a press.
+const pressStyle = "motion-safe:active:scale-98";
 
 const disabledStyle =
   "cursor-not-allowed border-surface bg-surface text-ink-muted";
@@ -53,7 +60,7 @@ export function Button({
   const hasReason = disabled && Boolean(disabledReason);
   const describedBy = hasReason ? reasonId : rest["aria-describedby"];
   const classes = `${base} ${sizes[size]} ${
-    disabled || loading ? disabledStyle : variants[variant]
+    disabled || loading ? disabledStyle : `${variants[variant]} ${pressStyle}`
   } ${className}`;
 
   return (

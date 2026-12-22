@@ -25,11 +25,13 @@ type FormFieldProps = Omit<
 
 const fieldBase =
   "w-full border px-6 py-3 font-sans text-body text-ink " +
-  "placeholder:text-ink-muted outline-offset-2 focus:outline-2 focus:outline-ink";
+  // outline-ink is always set, so the colour transition never touches the focus outline.
+  "placeholder:text-ink-muted outline-ink outline-offset-2 focus:outline-2 " +
+  "motion-safe:transition-colors motion-safe:duration-200 motion-safe:ease-out";
 
-const fieldDefault = "border-line bg-surface hover:bg-accent-soft";
+const fieldDefault = "border-line bg-surface hover:bg-accent-soft active:border-ink-muted";
 
-const fieldError = "border-danger bg-surface hover:bg-accent-soft";
+const fieldError = "border-danger bg-surface hover:bg-accent-soft active:bg-surface";
 
 const fieldDisabled =
   "cursor-not-allowed border-line bg-canvas text-ink-muted";

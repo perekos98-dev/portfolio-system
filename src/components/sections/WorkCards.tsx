@@ -35,20 +35,20 @@ export function WorkCards({
           >
             <Link
               href={`/work/${work.slug}`}
-              className="group flex w-full min-w-0 flex-col gap-4 rounded-card outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink"
+              className="group flex w-full min-w-0 flex-col gap-4 rounded-card outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:active:scale-98"
             >
-                <span className="relative block aspect-card overflow-hidden rounded-card border border-line bg-surface">
+                <span className="relative block aspect-card overflow-hidden rounded-card border border-line bg-surface group-hover:shadow-lg motion-safe:transition-shadow motion-safe:duration-300 motion-safe:ease-out">
                 <Image
                   src={work.cover.src}
                   unoptimized={work.cover.unoptimized}
                   alt={work.coverAlt}
                   fill
                   sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105"
+                  className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105"
                 />
               </span>
                 <span className="flex items-start justify-between gap-4">
-                <Heading className="min-w-0 break-words text-lead font-semibold text-ink group-hover:text-accent">
+                <Heading className="min-w-0 break-words text-lead font-semibold text-ink group-hover:text-accent group-focus-visible:text-accent motion-safe:transition-colors motion-safe:duration-200 motion-safe:ease-out">
                   {work.title}
                 </Heading>
                 <span className="text-caption text-ink-muted">
