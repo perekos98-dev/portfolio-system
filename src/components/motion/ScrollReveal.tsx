@@ -12,8 +12,9 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 //   the rest it appears again on every opening of the page;
 // - line, line-y: a line is drawn (its transform-origin says from which end);
 // - photo: the picture is revealed from top to bottom (see RevealPhoto).
+// With reduced motion nothing moves: the same elements only fade in, in the same order.
 // Only what is still below the screen is hidden, so nothing visible ever blinks, and without
-// JavaScript or with reduced motion everything is simply there.
+// JavaScript everything is simply there.
 
 const STAGGER = 0.1; // seconds between elements that enter together
 const MAX_DELAY = 0.8;
@@ -27,6 +28,19 @@ function tween(targets: gsap.TweenTarget, from: gsap.TweenVars) {
     hide: () => void gsap.set(targets, from),
     play: (to: gsap.TweenVars) =>
       void gsap.to(targets, { clearProps: "transform,opacity", ...to }),
+  };
+}
+
+// Reduced motion: opacity only. A title keeps its letter by letter order.
+function fadeOf(element: HTMLElement): Motion {
+  const letters = element.dataset.reveal === "title" ? [...element.querySelectorAll("[data-letter]")] : [];
+  const targets = letters.length > 0 ? letters : [element];
+  const stagger = letters.length <= SHORT_TITLE ? 0.06 : 0.035;
+  const t = tween(targets, { opacity: 0 });
+  return {
+    targets,
+    hide: t.hide,
+    play: (delay) => t.play({ opacity: 1, duration: 0.7, ease: "cssEaseOut", stagger, delay }),
   };
 }
 
@@ -106,7 +120,14 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
     () => {
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", (context) => {
+      // Both conditions, so the setup runs for everyone and again when the setting changes.
+      const conditions = {
+        move: "(prefers-reduced-motion: no-preference)",
+        reduce: "(prefers-reduced-motion: reduce)",
+      };
+
+      mm.add(conditions, (context) => {
+        const reduce = context.conditions!.reduce;
         const done = (element: HTMLElement) => (element.dataset.revealed = "");
         // Elements by trigger: a vertical line has no height before it is drawn, so its parent
         // tells when it is on the screen.
@@ -151,7 +172,7 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
               // Visible already (the first screen, or a restored scroll position): leave it.
               if (trigger.getBoundingClientRect().top < window.innerHeight) return done(element);
 
-              const motion = motionOf(element);
+              const motion = reduce ? fadeOf(element) : motionOf(element);
               motion.hide();
               if (element.dataset.reveal === "card") {
                 const box = element.firstElementChild as HTMLElement;
@@ -191,7 +212,7 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
           observer.disconnect();
           // Reverting staggered tweens can leave letters in their hidden state, so the inline
           // styles are removed once more, after the context has reverted everything.
-          gsap.set(touched, { clearProps: "transform,opacity" });
+          if (touched.length > 0) gsap.set(touched, { clearProps: "transform,opacity" });
           muted.forEach((box) => (box.style.animationName = ""));
           cards.forEach((card) => delete card.dataset.revealed);
         };

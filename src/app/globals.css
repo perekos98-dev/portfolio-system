@@ -68,12 +68,12 @@
   --animate-blink: blink 1s step-end infinite; /* decorative text cursor */
 
   /* One letter of the /contact h1 rises from below (the row clips it). The delay per letter is set
-     inline (about 60ms apart). Use only with motion-safe: */
+     inline (about 60ms apart). With reduced motion it only fades in (see below). */
   --animate-rise: rise 0.7s ease-out both;
 
   /* Entrance of the first screen of every page, played on each opening. The delay of an element is
      set inline. "backwards" holds the start state during the delay and leaves no styles afterwards.
-     Use only with motion-safe: */
+     With reduced motion these fade only (see below), so no motion-safe: prefix. */
   --animate-enter: enter 0.5s ease-out backwards; /* text and blocks: fade in and move up */
   --animate-appear: appear 0.6s ease-out backwards; /* the hero figure: fade in and grow */
   /* A case card (WorkCards): as enter, but longer and with a soft stop. Cards follow each other
@@ -166,20 +166,31 @@
   text-align-last: center;
 }
 
-/* Crossfade between pages (PageTransition). The root is everything without its own name, so the
-   footer. */
-::view-transition-group(.page),
-::view-transition-old(.page),
-::view-transition-new(.page),
-::view-transition-group(root),
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.3s;
+/* Page transition (PageTransition): the old page fades out quickly, and only then the new one fades
+   in, so the two are never seen through each other. Only opacity changes: the groups, which would
+   otherwise move and stretch from the old place to the new one, are still. The root is everything
+   without its own name; the footer
+   has one (FooterTransition). The same with and without reduced motion. */
+::view-transition-group(*) {
+  animation: none !important;
+}
+::view-transition-old(*) {
+  animation: page-out 0.1s linear both;
+  mix-blend-mode: normal;
+}
+::view-transition-new(*) {
+  animation: page-in 0.2s ease-out 0.1s both;
+  mix-blend-mode: normal;
+}
+@keyframes page-out {
+  to { opacity: 0; }
+}
+@keyframes page-in {
+  from { opacity: 0; }
 }
 
 /* The header (NavSection) does not take part: it is above the pages and switches at once. */
 ::view-transition-group(site-header) {
-  animation: none;
   z-index: 1;
 }
 ::view-transition-old(site-header) {
@@ -194,10 +205,22 @@
   pointer-events: none;
 }
 
+/* Reduced motion: nothing moves or changes size, but things still fade in. The entrance tokens
+   below keep their names and timing and only change to a fade; the delays set inline still apply.
+   The page transition only fades for everyone (above). */
+@keyframes fade {
+  from { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
+  :root {
+    --animate-enter: fade 0.5s ease-out backwards;
+    --animate-appear: fade 0.6s ease-out backwards;
+    --animate-card: fade 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    --animate-rise: fade 0.7s ease-out both;
+    --animate-reveal: fade 0.6s ease-out backwards;
+    --animate-reveal-content: none; /* its box already fades */
+    --animate-reveal-slow: fade 0.78s cubic-bezier(0.35, 0, 0.25, 1) backwards;
+    --animate-reveal-content-slow: none;
   }
 }

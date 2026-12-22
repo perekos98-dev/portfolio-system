@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-// Reveals its content from top to bottom (animate-reveal, motion-safe only). delay is in ms; slow
+// Reveals its content from top to bottom (animate-reveal; with reduced motion it fades in). delay is in ms; slow
 // takes the longer reveal with a soft stop.
 export function RevealDown({
   delay,
@@ -15,12 +15,12 @@ export function RevealDown({
 
   return (
     <div
-      className={`overflow-hidden ${slow ? "motion-safe:animate-reveal-slow" : "motion-safe:animate-reveal"}`}
+      className={`overflow-hidden ${slow ? "animate-reveal-slow" : "animate-reveal"}`}
       style={style}
     >
       <div
         className={
-          slow ? "motion-safe:animate-reveal-content-slow" : "motion-safe:animate-reveal-content"
+          slow ? "animate-reveal-content-slow" : "animate-reveal-content"
         }
         style={style}
       >

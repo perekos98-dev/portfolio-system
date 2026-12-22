@@ -13,7 +13,7 @@
 ## 1. Вступ — `contact-intro`
 
 **Зміст:** білий фон (`canvas`), контент у `max-w-page`, `px-4 md:px-8`.
-- `h1` «CONTACT.» великими літерами, жирний, `text-ink`, одним рядком на всю ширину контенту; крапка не текст, а квадрат `bg-accent` (`size-dot`, ≈0.15 висоти літер, `ml-dot-gap`, між «T» і крапкою ≈0.037 розміру шрифту, виміряно). Літери по черзі виїжджають знизу (`motion-safe:animate-rise`, 0.7s, затримка 60ms на літеру, `animation-delay` inline), крапка остання; рядок обрізає літери під собою (`overflow-hidden`). Літери `aria-hidden`, `h1` має `aria-label="CONTACT."`; при `prefers-reduced-motion` слово одразу на місці. Токен Токен `text-display-fit` (нижче). Горизонтальної прокрутки немає на жодній ширині.
+- `h1` «CONTACT.» великими літерами, жирний, `text-ink`, одним рядком на всю ширину контенту; крапка не текст, а квадрат `bg-accent` (`size-dot`, ≈0.15 висоти літер, `ml-dot-gap`, між «T» і крапкою ≈0.037 розміру шрифту, виміряно). Літери по черзі виїжджають знизу (`animate-rise`, 0.7s, затримка 60ms на літеру, `animation-delay` inline), крапка остання; рядок обрізає літери під собою (`overflow-hidden`). Літери `aria-hidden`, `h1` має `aria-label="CONTACT."`; при `prefers-reduced-motion` літери не виїжджають, а по черзі проявляються на місці. Токен Токен `text-display-fit` (нижче). Горизонтальної прокрутки немає на жодній ширині.
 - Під ним по центру абзац: «Tell me about a project or just say hello. Write in whatever way is easiest for you.» (слова «project», «hello», «easiest» у `<span class="text-accent">`, без жирності) `text-lead`, `uppercase`, `text-justify`, остання лінія по центру (`text-last-center`), `max-w-content`, `mx-auto`.
 
 - **375, 768, 1024, 1440:** та сама будова. Розмір `h1` плавно росте з шириною (`clamp`), на 1280 і далі обмежений шириною контенту.
@@ -64,7 +64,7 @@
 - Оновити `Foundations/Tokens` (нові токени, `font-light`) `ContactForm` лежить у `sections`, історії в Storybook не має, тож її не чіпаємо.
 - Після змін у `@theme` перезапустити `npm run dev`.
 
-- **`animate-rise`** (0.7s, літера виїжджає знизу; затримку задає розмітка) — лише через `motion-safe:`, лише `h1` `/contact`.
+- **`animate-rise`** (0.7s, літера виїжджає знизу; затримку задає розмітка; при `prefers-reduced-motion` лише проявлення), лише `h1` `/contact`.
 - **`size-dot`** (`--spacing-dot`, 0.11em) і **`ml-dot-gap`** (`--spacing-dot-gap`, 0.03em) — розмір квадратної крапки `h1` і її відступ від літери; лише `/contact`.
 - **`max-w-compact`** (`--container-compact`, 960px) — компактний блок по центру; лише секція `contact-form`, для сторінок.
 

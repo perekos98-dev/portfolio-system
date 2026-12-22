@@ -65,7 +65,16 @@
 - `gsap`, `ScrollTrigger` і `useGSAP` імпортувати тільки з `@/lib/gsap` (там реєструються плагіни; новий плагін додавати туди).
 - Код анімацій: клієнтські компоненти (`"use client"`) у `src/components/motion/`, які обгортають вміст; секції лишаються серверними. Це не компоненти системи: історій і docs не мають.
 - Анімувати через `useGSAP` зі `scope` (ref). Рухати лише `transform` і `opacity`.
-- Рух тільки для `prefers-reduced-motion: no-preference` (`gsap.matchMedia()`). Без руху або без JavaScript вміст має бути видимим: не ховати його класами чи CSS.
+- Без JavaScript вміст має бути видимим: не ховати його класами чи CSS.
+
+## Зменшений рух
+
+При `prefers-reduced-motion: reduce` на сайті ніщо не рухається й не змінює розмір, але плавне проявлення та перехід між сторінками лишаються.
+
+- Поява (перший екран і при скролі): лише прозорість. Літери заголовків проявляються по черзі без виїзду, фото проявляються без розкриття, лінії проявляються без малювання.
+- Декоративні фігури не крутяться й не плавають, курсор не блимає, текст не друкується.
+- Наведення й натискання: кнопки, картки, обкладинки, стрілки, логотип не змінюють розмір і положення. Зміна кольору й тінь картки лишаються.
+- У коді: токени появи (`animate-enter`, `-appear`, `-card`, `-rise`, `-reveal*`) у `globals.css` самі стають проявленням, пишуться без префікса. Усе, що рухає чи масштабує (`animate-float*`, `animate-turn`, `hover:scale-*`, `translate-*`), лише через `motion-safe:`. У GSAP через `gsap.matchMedia()` для `reduce` лише `opacity`. Новий токен появи додавати і в блок `reduce`.
 - Скіли GSAP лежать у `.claude/skills/gsap-*`.
 
 ## Поява при скролі
@@ -82,13 +91,13 @@
 
 ## Перехід між сторінками
 
-Легке перетікання 0,3 с під час переходу за посиланням: `<ViewTransition>` з React у `PageTransition` (`src/components/motion`), стилі в `globals.css` (поза `@theme`). Кожна сторінка (і `not-found`) обгортає ним увесь свій вміст зовні, не в `layout`. Шапка має власний `view-transition-name: site-header` і не анімується. Кнопки «назад» і «вперед» браузера перемикають сторінку без перетікання. При `prefers-reduced-motion` переходу немає.
+Під час переходу за посиланням стара сторінка згасає за 0,1 с, потім нова проявляється за 0,2 с (змінюється лише прозорість, нічого не рухається й не розтягується): `<ViewTransition>` з React у `PageTransition` (`src/components/motion`), стилі в `globals.css` (поза `@theme`). Кожна сторінка (і `not-found`) обгортає ним увесь свій вміст зовні, не в `layout`. Шапка має власний `view-transition-name: site-header` і не анімується. Футер згасає й проявляється разом зі сторінкою (`FooterTransition`). Кнопки «назад» і «вперед» браузера перемикають сторінку без перетікання. При `prefers-reduced-motion` перехід такий самий.
 
 ## CSS-анімації
 
 Прості декоративні анімації та вихід першого екрана лишаються на токенах.
 
-Вихід першого екрана (кожна сторінка, при кожному відкритті) зроблений на CSS, а не на GSAP: без блимання до запуску JavaScript і без зайвої затримки LCP. Затримки задаються в розмітці (`animationDelay`), увесь вихід до 1,5 с (виняток: картки `/work`). Лише через `motion-safe:`.
+Вихід першого екрана (кожна сторінка, при кожному відкритті) зроблений на CSS, а не на GSAP: без блимання до запуску JavaScript і без зайвої затримки LCP. Затримки задаються в розмітці (`animationDelay`), увесь вихід до 1,5 с (виняток: картки `/work`). Без `motion-safe:` (див. «Зменшений рух»).
 
 - `animate-enter`: текст і блоки зʼявляються зі зсувом угору.
 - `animate-card`: лише картки кейсів на першому екрані `/work`.
@@ -100,7 +109,7 @@
 
 - `animate-float`, `animate-float-reverse`: повільне плавання з легким обертанням декоративних фігур (два напрямки). Лише через `motion-safe:`.
 - `animate-turn`: повний оберт фігури першого екрана головної. Лише через `motion-safe:`.
-- `animate-rise`: літери `h1` виїжджають знизу на всіх сторінках (`RiseLetters`; для заголовків, що переносяться, `RiseWords` з утилітою `clip-rise`). Затримка на літеру задається в розмітці: 35ms для довгих заголовків, 60ms для коротких («CONTACT.», «Works»). `h1` має `aria-label`. Лише через `motion-safe:`.
+- `animate-rise`: літери `h1` виїжджають знизу на всіх сторінках (`RiseLetters`; для заголовків, що переносяться, `RiseWords` з утилітою `clip-rise`). Затримка на літеру задається в розмітці: 35ms для довгих заголовків, 60ms для коротких («CONTACT.», «Works»). `h1` має `aria-label`. Без `motion-safe:`.
 - `animate-blink`: миготливий декоративний курсор у смузі `about-question`. Лише через `motion-safe:`.
 
 # Компоненти
@@ -112,7 +121,7 @@
 - `Navigation`: пункти меню (`items` з `label` і `href`, `menuLabel`, `closeLabel`, `footer`). Активний пункт визначається сам через `usePathname`: пілюля `accent-soft` з текстом `accent`, `aria-current="page"`. Нижче 1024 px лише кругла кнопка (іконка, `aria-expanded`, `aria-controls`), відкрите меню (disclosure, без `role="menu"`) лежить під шапкою на всю ширину, закривається Escape, вибором пункту і зміною маршруту; батько (шапка) має бути `relative`.
 - `LanguageSwitcher`: перемикач мов (`languages` з `code` і `label`, `defaultValue`, `onChange`). Вибрана мова на `accent` (`aria-pressed`), решта `ink-muted`.
 - `LabelList`: рядок коротких міток із крапкою `accent` між ними (`items`, `inverse` для смуги `accent`: текст `canvas`, крапки `accent-soft`). Не інтерактивний.
-- `TextLink`: текстове посилання (`href`, `children`, `external`, `disabled`, `inverse`). `text-ink` з підкресленням, hover `accent`, focus `outline-ink`, disabled `ink-muted` з `aria-disabled`. `inverse` для смуги `accent`: `text-canvas` з підкресленням, hover `accent-soft`, focus `outline-canvas`, disabled `accent-soft`. `external`: нова вкладка, стрілка ↗ і прихований текст «(opens in a new tab)» для скрінрідера.
+- `TextLink`: текстове посилання (`href`, `children`, `external`, `disabled`, `inverse`); адреса сторінки сайту (з `/`) відкривається через `next/link`. `text-ink` з підкресленням, hover `accent`, focus `outline-ink`, disabled `ink-muted` з `aria-disabled`. `inverse` для смуги `accent`: `text-canvas` з підкресленням, hover `accent-soft`, focus `outline-canvas`, disabled `accent-soft`. `external`: нова вкладка, стрілка ↗ і прихований текст «(opens in a new tab)» для скрінрідера.
 
 # Правила
 

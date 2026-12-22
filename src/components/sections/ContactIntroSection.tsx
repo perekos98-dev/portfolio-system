@@ -23,14 +23,14 @@ export function ContactIntroSection() {
             <span aria-hidden="true" className="block overflow-hidden">
               <RiseLetters text={WORD} step={STEP_MS} />
               <span
-                className="ml-dot-gap inline-block size-dot bg-accent motion-safe:animate-rise"
+                className="ml-dot-gap inline-block size-dot bg-accent animate-rise"
                 style={{ animationDelay: `${WORD.length * STEP_MS}ms` }}
               />
             </span>
           </h1>
         </div>
         <p
-          className="mx-auto max-w-content text-justify text-lead uppercase text-last-center text-ink motion-safe:animate-enter"
+          className="mx-auto max-w-content text-justify text-lead uppercase text-last-center text-ink animate-enter"
           style={{ animationDelay: `${TEXT_DELAY_MS}ms` }}
         >
           Tell me about a <span className="text-accent">project</span> or just say{" "}

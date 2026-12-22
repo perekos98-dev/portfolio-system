@@ -32,7 +32,7 @@ export function AboutIntroSection() {
     <section id="about-intro" aria-labelledby="about-intro-heading">
       <div className="mx-auto flex w-full max-w-page flex-col gap-8 px-4 pt-4 md:px-8 md:pt-8 lg:flex-row-reverse lg:items-start lg:gap-4">
         <div className="relative flex flex-col gap-4 lg:shrink-0 xl:w-1/2">
-          <p className="text-caption text-accent motion-safe:animate-enter lg:absolute lg:right-full lg:top-2 lg:mr-4 lg:whitespace-nowrap lg:leading-none">
+          <p className="text-caption text-accent animate-enter lg:absolute lg:right-full lg:top-2 lg:mr-4 lg:whitespace-nowrap lg:leading-none">
             [ ABOUT ]
           </p>
           <h1
@@ -73,7 +73,7 @@ export function AboutIntroSection() {
             </RevealDown>
           </div>
           <p
-            className="text-justify text-body text-ink hyphens-auto motion-safe:animate-enter lg:text-intro"
+            className="text-justify text-body text-ink hyphens-auto animate-enter lg:text-intro"
             style={{ animationDelay: `${TEXT_DELAY_MS}ms` }}
           >
             I came to digital design from visual merchandising. There I combined products in layers,

@@ -1,3 +1,4 @@
+import { FooterTransition } from "@/components/motion/FooterTransition";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import type { Metadata } from "next";
 import { FooterSection } from "@/components/sections/FooterSection";
@@ -30,7 +31,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <NavSection />
           {children}
           <ScrollReveal>
-            <FooterSection />
+            <FooterTransition>
+              <FooterSection />
+            </FooterTransition>
           </ScrollReveal>
         </div>
         {/* Outside the grid, so it does not take a row of the page. */}

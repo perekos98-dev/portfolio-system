@@ -69,7 +69,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
       <main className="col-start-1 row-start-1 min-w-0 bg-canvas">
         <ScrollReveal>
           <article className="mx-auto flex w-full max-w-page flex-col gap-8 px-4 pt-6 md:px-8">
-            <div className="motion-safe:animate-enter">
+            <div className="animate-enter">
               <TextLink href="/work">← All works</TextLink>
             </div>
             <div className="@container">
@@ -81,7 +81,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
               </h1>
             </div>
             <dl
-              className="flex flex-col gap-4 border-y border-line py-6 motion-safe:animate-enter md:flex-row md:gap-8"
+              className="flex flex-col gap-4 border-y border-line py-6 animate-enter md:flex-row md:gap-8"
               style={{ animationDelay: `${metaDelay}ms` }}
             >
               {meta.map((item) => (

@@ -21,7 +21,7 @@ export default async function WorkPage() {
       <main className="col-start-1 row-start-1 min-w-0 bg-canvas">
         <div className="mx-auto flex w-full max-w-page flex-col gap-8 px-4 pt-8 md:px-8">
           <div className="flex flex-col gap-2">
-            <p className="text-caption uppercase text-ink-muted motion-safe:animate-enter">Selected cases</p>
+            <p className="text-caption uppercase text-ink-muted animate-enter">Selected cases</p>
             <h1 aria-label="Works" className="text-display font-light text-ink">
               <RiseWords text="Works" delay={100} step={60} />
             </h1>

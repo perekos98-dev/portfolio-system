@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 type TextLinkProps = {
-  /** Адреса: якір (`#about`), `mailto:` або зовнішня адреса. */
+  /** Адреса: сторінка сайту (`/about`), якір (`#about`), `mailto:` або зовнішня адреса. */
   href: string;
   children: ReactNode;
   /** Зовнішнє посилання: нова вкладка, стрілка ↗ і підказка для скрінрідера. */
@@ -21,8 +22,11 @@ export function TextLink({
   disabled = false,
   inverse = false,
 }: TextLinkProps) {
+  // A page of the site opens without reloading, so the page transition plays.
+  const Anchor = href.startsWith("/") && !external && !disabled ? Link : "a";
+
   return (
-    <a
+    <Anchor
       href={href}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
@@ -45,6 +49,6 @@ export function TextLink({
           <span className="sr-only"> (opens in a new tab)</span>
         </>
       )}
-    </a>
+    </Anchor>
   );
 }

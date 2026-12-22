@@ -26,7 +26,7 @@ export function WorkCards({
         <li key={work.slug} data-reveal={reveal ? "card" : undefined} className="flex">
           {/* The CSS entrance is on its own box: ScrollReveal moves and measures the <li>. */}
           <div
-            className={`flex w-full min-w-0 ${enterDelay === undefined ? "" : "motion-safe:animate-card"}`}
+            className={`flex w-full min-w-0 ${enterDelay === undefined ? "" : "animate-card"}`}
             style={
               enterDelay === undefined
                 ? undefined
