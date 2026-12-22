@@ -37,6 +37,10 @@
   --text-lead--line-height: 1.375;
   --text-heading: 48px;
   --text-heading--line-height: 1.15;
+  /* Only the h1 of a case page below lg: the size of heading, a little smaller where the content is
+     so narrow that a long word would not fit on one line. cqw: the h1's @container box. */
+  --text-heading-fit: min(48px, calc(100cqw / 6.8));
+  --text-heading-fit--line-height: 1.15;
   --text-display: 100px;
   --text-display--line-height: 1.05;
   --text-display--letter-spacing: -0.03em;
@@ -66,6 +70,32 @@
   /* One letter of the /contact h1 rises from below (the row clips it). The delay per letter is set
      inline (about 60ms apart). Use only with motion-safe: */
   --animate-rise: rise 0.7s ease-out both;
+
+  /* Entrance of the first screen of every page, played on each opening. The delay of an element is
+     set inline. "backwards" holds the start state during the delay and leaves no styles afterwards.
+     Use only with motion-safe: */
+  --animate-enter: enter 0.5s ease-out backwards; /* text and blocks: fade in and move up */
+  --animate-appear: appear 0.6s ease-out backwards; /* the hero figure: fade in and grow */
+  /* Reveal from top to bottom: the clipping box and its content move by the same distance in
+     opposite directions, so the picture stands still. */
+  --animate-reveal: reveal 0.6s ease-out backwards;
+  --animate-reveal-content: reveal-content 0.6s ease-out backwards;
+  /* The same reveal, 30% longer and with a soft stop: the photo of /about. */
+  --animate-reveal-slow: reveal 0.78s cubic-bezier(0.35, 0, 0.25, 1) backwards;
+  --animate-reveal-content-slow: reveal-content 0.78s cubic-bezier(0.35, 0, 0.25, 1) backwards;
+
+  @keyframes enter {
+    from { opacity: 0; transform: translateY(16px); }
+  }
+  @keyframes appear {
+    from { opacity: 0; transform: scale(0.94); }
+  }
+  @keyframes reveal {
+    from { transform: translateY(-100%); }
+  }
+  @keyframes reveal-content {
+    from { transform: translateY(100%); }
+  }
 
   @keyframes rise {
     from { transform: translateY(110%); }
@@ -120,6 +150,12 @@
   --container-compact: 960px; /* max-w-compact: compact centred block, form section of /contact */
   --container-content: 40rem; /* max-w-content: width of text and form blocks; pages only */
   --tracking-logo: -0.1em; /* tracking-logo: tightens "T." in the logo */
+}
+
+/* Clips the rising letters of a word (RiseWords), with a little room around the box so that
+   descenders and accents are not cut. Unlike overflow hidden it keeps the baseline of the word. */
+@utility clip-rise {
+  clip-path: inset(-0.1em -0.1em -0.15em);
 }
 
 /* Last line of a justified paragraph in the centre. Only the intro paragraph of /contact. */

@@ -4,8 +4,11 @@
 // компоненти імпортують gsap, ScrollTrigger і useGSAP лише звідси.
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
+import { CustomEase } from "gsap/CustomEase";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+gsap.registerPlugin(useGSAP, ScrollTrigger, CustomEase);
+// The CSS "ease-out" of animate-rise, so letters revealed on scroll move as in the h1.
+CustomEase.create("cssEaseOut", "M0,0 C0,0 0.58,1 1,1");
 
 export { gsap, ScrollTrigger, useGSAP };

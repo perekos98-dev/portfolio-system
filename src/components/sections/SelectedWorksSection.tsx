@@ -1,3 +1,4 @@
+import { RiseWords } from "@/components/sections/RiseWords";
 import { Button } from "@/components/Button";
 import { getWorks } from "@/lib/work";
 import { WorkCards } from "./WorkCards";
@@ -11,15 +12,22 @@ export async function SelectedWorksSection() {
   return (
     <section id="works" aria-labelledby="works-heading" className="mt-section scroll-mt-8">
       <div className="mx-auto flex w-full max-w-page flex-col items-start gap-6 px-4 md:px-8">
-        <h2 id="works-heading" className="text-caption font-normal uppercase text-ink-muted">
-          Selected works
+        <h2
+          id="works-heading"
+          aria-label="Selected works"
+          data-reveal="title"
+          className="text-caption font-normal uppercase text-ink-muted"
+        >
+          <RiseWords scroll text="Selected works" />
         </h2>
         <div className="w-full">
-          <WorkCards works={works} headingLevel="h3" />
+          <WorkCards works={works} headingLevel="h3" reveal />
         </div>
-        <Button variant="outline" href="/work">
-          All works
-        </Button>
+        <div data-reveal="block">
+          <Button variant="outline" href="/work">
+            All works
+          </Button>
+        </div>
       </div>
     </section>
   );

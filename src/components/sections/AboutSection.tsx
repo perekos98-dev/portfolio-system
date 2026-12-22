@@ -1,3 +1,5 @@
+import { RevealMark } from "@/components/sections/RevealMark";
+import { RiseWords } from "@/components/sections/RiseWords";
 import { Button } from "@/components/Button";
 
 // White section (no band), so there are no two accent bands in a row. A caption, a short paragraph
@@ -10,27 +12,33 @@ export function AboutSection() {
       <div className="mx-auto flex w-full max-w-page flex-col gap-6 px-4 md:px-8">
         <h2
           id="about-heading"
+          aria-label="02 About"
+          data-reveal="title"
           className="flex items-center gap-2 text-caption font-normal uppercase text-ink-muted"
         >
-          <span className="border border-ink-muted px-2">02</span>
-          <span aria-hidden="true">—</span>
-          <span className="text-accent">About</span>
+          <RevealMark className="border border-ink-muted px-2">02</RevealMark>
+          <RevealMark>—</RevealMark>
+          <span className="text-accent">
+            <RiseWords scroll text="About" />
+          </span>
         </h2>
         <div className="flex flex-col items-start gap-6 lg:flex-row lg:items-end lg:gap-8">
-          <p className="max-w-content text-body font-normal text-ink lg:text-lead">
+          <p data-reveal="block" className="max-w-content text-body font-normal text-ink lg:text-lead">
             I&apos;m a Web &amp; Mobile UI/UX designer. I design websites and mobile apps with a
             logical structure, so people can find what they are looking for. I came to design from
             visual merchandising and worked at a design agency.
           </p>
-          <Button variant="outline" href="/about" className="group">
-            More about me
-            <span
-              aria-hidden="true"
-              className="ml-2 inline-block motion-safe:transition-transform motion-safe:group-hover:translate-x-2"
-            >
-              →
-            </span>
-          </Button>
+          <div data-reveal="block">
+            <Button variant="outline" href="/about" className="group">
+              More about me
+              <span
+                aria-hidden="true"
+                className="ml-2 inline-block motion-safe:transition-transform motion-safe:group-hover:translate-x-2"
+              >
+                →
+              </span>
+            </Button>
+          </div>
         </div>
       </div>
     </section>

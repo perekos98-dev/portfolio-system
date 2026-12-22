@@ -1,3 +1,7 @@
+import { RevealLine } from "@/components/sections/RevealLine";
+import { RevealMark } from "@/components/sections/RevealMark";
+import { RevealPhoto } from "@/components/sections/RevealPhoto";
+import { RiseWords } from "@/components/sections/RiseWords";
 import Image from "next/image";
 
 import orbits from "@/assets/hero-orbits.png";
@@ -20,36 +24,51 @@ export function ContactSection() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-6 hidden md:inset-8 md:block"
           >
-            <Image src={orbits} alt="" fill sizes="50vw" className="object-contain" />
+            <RevealPhoto className="h-full">
+              <Image src={orbits} alt="" fill sizes="50vw" className="object-contain" />
+            </RevealPhoto>
           </div>
 
           <div className="relative flex w-full max-w-content flex-col gap-6 rounded-card bg-canvas/60 p-6 backdrop-blur-md">
             <div className="flex flex-col gap-3">
               <h2
                 id="contact-heading"
+                aria-label="03 Contact"
+                data-reveal="title"
                 className="flex items-center gap-2 text-caption font-normal uppercase text-ink"
               >
-                <span className="border border-ink px-2">03</span>
-                <span aria-hidden="true">—</span>
-                Contact
+                <RevealMark className="border border-ink px-2">03</RevealMark>
+                <RevealMark>—</RevealMark>
+                <RiseWords scroll text="Contact" />
               </h2>
-              <h3 className="text-heading font-normal text-ink">Looking for a designer?</h3>
-              <p className="text-body text-ink">
+              <h3
+                aria-label="Looking for a designer?"
+                data-reveal="title"
+                className="text-heading font-normal text-ink"
+              >
+                <RiseWords scroll text="Looking for a designer?" />
+              </h3>
+              <p data-reveal="block" className="text-body text-ink">
                 Tell me about your project, freelance task or vacancy.
               </p>
             </div>
-            <ContactForm />
-            <div className="flex flex-col items-start gap-3 border-t border-line pt-6 md:flex-row md:items-center md:justify-between md:gap-4">
-              <p className="text-body text-ink">Other ways to get in touch</p>
-              <Button variant="outline" href="/contact" className="group">
-                Contact page
-                <span
-                  aria-hidden="true"
-                  className="ml-2 inline-block motion-safe:transition-transform motion-safe:group-hover:translate-x-2"
-                >
-                  →
-                </span>
-              </Button>
+            <div data-reveal="block">
+              <ContactForm />
+            </div>
+            <div className="relative flex flex-col items-start gap-3 pt-6 md:flex-row md:items-center md:justify-between md:gap-4">
+              <RevealLine className="top-0 border-t border-line" />
+              <p data-reveal="block" className="text-body text-ink">Other ways to get in touch</p>
+              <div data-reveal="block">
+                <Button variant="outline" href="/contact" className="group">
+                  Contact page
+                  <span
+                    aria-hidden="true"
+                    className="ml-2 inline-block motion-safe:transition-transform motion-safe:group-hover:translate-x-2"
+                  >
+                    →
+                  </span>
+                </Button>
+              </div>
             </div>
           </div>
         </div>

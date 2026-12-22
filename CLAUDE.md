@@ -46,6 +46,7 @@
 - `text-display-xl` (110px; висота рядка, трекінг і жирність як у `display`): лише для `h1` сторінки `/about` на `xl:`.
 - Лише для `/about`: `text-title` (36px, `h2` «HOW I THINK» і «EXPERIENCE», «LET'S» у `about-cta`), `text-intro` (20–22px, абзац вступу від `lg:`), `leading-display` (0.9, рядки `h1` від `lg:`).
 - Лише для `/contact`: `text-display-fit` (`clamp` від ширини контейнера (`cqw`), `h1` «CONTACT.» в один рядок; висота рядка, трекінг і жирність як у `display`), `text-last-center` (`text-align-last: center`, абзац вступу), `size-dot` (0.11em) і `ml-dot-gap` (0.03em): розмір і відступ квадратної крапки `h1`.
+- `text-heading-fit` (`heading`, але менший на дуже вузькому екрані, щоб довге слово не розривалося; `cqw` від `@container`): лише `h1` сторінки кейсу до `lg:`.
 - `text-menu` (30px, жирність 500, трекінг −0.02em): лише пункти відкритого мобільного меню `Navigation`.
 - `tracking-logo` (−0.1em): лише для «T.» у логотипі шапки.
 
@@ -67,13 +68,33 @@
 - Рух тільки для `prefers-reduced-motion: no-preference` (`gsap.matchMedia()`). Без руху або без JavaScript вміст має бути видимим: не ховати його класами чи CSS.
 - Скіли GSAP лежать у `.claude/skills/gsap-*`.
 
+## Поява при скролі
+
+Усе нижче першого екрана зʼявляється при скролі, кожен елемент один раз. Робить це `ScrollReveal` (`src/components/motion`): він обгортає вміст сторінок `/`, `/about`, `/contact`, `/work/[slug]` і футер. Секції лишаються серверними й лише позначають елементи `data-reveal`. Нові секції позначати так само.
+
+- `title`: заголовок літерами знизу (`RiseWords scroll`, для номера й тире `RevealMark`; `h*` має `aria-label`).
+- `block`: текст, рядки, картки, кнопки (зʼявляються зі зсувом угору, по черзі). `fade`: лише прозорість.
+- `line`, `line-y`: лінія малюється (`RevealLine` замість `border-*`).
+- `photo`: розкриття згори вниз (`RevealPhoto`). Картки кейсів: `WorkCards reveal` (на `/work` ще не ввімкнено).
+
+Не ставити `data-reveal="block"` на елемент із класами `translate-*`, `scale-*` чи `transition-transform`: обгорнути його.
+
 ## CSS-анімації
 
-Прості декоративні анімації лишаються на токенах:
+Прості декоративні анімації та вихід першого екрана лишаються на токенах.
+
+Вихід першого екрана (кожна сторінка, при кожному відкритті) зроблений на CSS, а не на GSAP: без блимання до запуску JavaScript і без зайвої затримки LCP. Затримки задаються в розмітці (`animationDelay`), увесь вихід до 1,5 с. Лише через `motion-safe:`.
+
+- `animate-enter`: текст і блоки зʼявляються зі зсувом угору.
+- `animate-appear`: поява фігури першого екрана головної (на обгортці; `animate-turn` лишається на картинці).
+- `animate-reveal` і `animate-reveal-content`: розкриття згори вниз, разом через `RevealDown`.
+- `animate-reveal-slow` і `animate-reveal-content-slow`: довше розкриття з мʼякою зупинкою, лише фото на `/about` (`RevealDown slow`).
+
+Декоративні:
 
 - `animate-float`, `animate-float-reverse`: повільне плавання з легким обертанням декоративних фігур (два напрямки). Лише через `motion-safe:`.
 - `animate-turn`: повний оберт фігури першого екрана головної. Лише через `motion-safe:`.
-- `animate-rise`: літера `h1` «CONTACT.» на `/contact` виїжджає знизу (затримка 60ms на літеру задається в розмітці). Лише через `motion-safe:`.
+- `animate-rise`: літери `h1` виїжджають знизу на всіх сторінках (`RiseLetters`; для заголовків, що переносяться, `RiseWords` з утилітою `clip-rise`). Затримка на літеру задається в розмітці: 35ms для довгих заголовків, 60ms для коротких («CONTACT.», «Works»). `h1` має `aria-label`. Лише через `motion-safe:`.
 - `animate-blink`: миготливий декоративний курсор у смузі `about-question`. Лише через `motion-safe:`.
 
 # Компоненти

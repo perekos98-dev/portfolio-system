@@ -1,3 +1,5 @@
+import { RevealPhoto } from "@/components/sections/RevealPhoto";
+import { RiseWords } from "@/components/sections/RiseWords";
 import Markdoc, { type RenderableTreeNode } from "@markdoc/markdoc";
 import Image from "next/image";
 import { cacheLife } from "next/cache";
@@ -12,9 +14,25 @@ import { getWorkContent } from "@/lib/work-content";
 
 const column = "w-full max-w-content";
 
-function element(tag: string, className: string) {
+function element(tag: string, className: string, reveal?: "block" | "line") {
   return function CaseElement({ children, ...props }: { children?: React.ReactNode }) {
-    return React.createElement(tag, { ...props, className }, children);
+    return React.createElement(tag, { ...props, className, "data-reveal": reveal }, children);
+  };
+}
+
+// A heading of plain text rises letter by letter; with a link or code inside it appears as a block.
+function heading(tag: "h2" | "h3", className: string) {
+  return function CaseHeading({ children, ...props }: { children?: React.ReactNode }) {
+    const parts = React.Children.toArray(children);
+    if (!parts.every((part) => typeof part === "string")) {
+      return React.createElement(tag, { ...props, className, "data-reveal": "block" }, children);
+    }
+    const text = parts.join("");
+    return React.createElement(
+      tag,
+      { ...props, className, "aria-label": text, "data-reveal": "title" },
+      <RiseWords scroll text={text} />,
+    );
   };
 }
 
@@ -29,6 +47,7 @@ const styled: Record<string, string> = {
   p: "P",
   ul: "Ul",
   ol: "Ol",
+  li: "Li",
   blockquote: "Quote",
   pre: "Pre",
   hr: "Hr",
@@ -46,15 +65,16 @@ function rename(node: RenderableTreeNode): RenderableTreeNode {
 }
 
 const elements = {
-  H2: element("h2", `${column} pt-6 text-lead font-semibold text-ink`),
-  H3: element("h3", `${column} pt-4 text-body font-semibold text-ink`),
-  P: element("p", `${column} text-body text-ink`),
+  H2: heading("h2", `${column} pt-6 text-lead font-semibold text-ink`),
+  H3: heading("h3", `${column} pt-4 text-body font-semibold text-ink`),
+  P: element("p", `${column} text-body text-ink`, "block"),
   Ul: element("ul", `${column} flex list-disc flex-col gap-2 pl-6 text-body text-ink`),
   Ol: element("ol", `${column} flex list-decimal flex-col gap-2 pl-6 text-body text-ink`),
-  Quote: element("blockquote", `${column} border-l-2 border-accent pl-4 text-ink-muted`),
-  Pre: element("pre", `${column} overflow-x-auto rounded-card bg-surface p-4 text-caption text-ink`),
-  Hr: element("hr", `${column} border-line`),
-  Table: element("table", `${column} border-collapse text-left text-caption text-ink`),
+  Li: element("li", "", "block"),
+  Quote: element("blockquote", `${column} border-l-2 border-accent pl-4 text-ink-muted`, "block"),
+  Pre: element("pre", `${column} overflow-x-auto rounded-card bg-surface p-4 text-caption text-ink`, "block"),
+  Hr: element("hr", `${column} origin-left border-line`, "line"),
+  Table: element("table", `${column} border-collapse text-left text-caption text-ink`, "block"),
   Th: element("th", "border border-line p-2 font-semibold"),
   Td: element("td", "border border-line p-2"),
   A: element(
@@ -95,16 +115,18 @@ async function renderCase(slug: string, source: ContentSource) {
       return <img src={src} alt={alt} title={title} className={className} />;
     }
     return (
-      <Image
-        src={size.src}
-        unoptimized={size.unoptimized}
-        alt={alt}
-        title={title}
-        width={size.width}
-        height={size.height}
-        sizes="(min-width: 1024px) 960px, 100vw"
-        className={className}
-      />
+      <RevealPhoto className="w-full max-w-compact">
+        <Image
+          src={size.src}
+          unoptimized={size.unoptimized}
+          alt={alt}
+          title={title}
+          width={size.width}
+          height={size.height}
+          sizes="(min-width: 1024px) 960px, 100vw"
+          className={className}
+        />
+      </RevealPhoto>
     );
   }
 

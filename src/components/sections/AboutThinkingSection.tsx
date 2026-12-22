@@ -1,3 +1,5 @@
+import { RevealPhoto } from "@/components/sections/RevealPhoto";
+import { RiseWords } from "@/components/sections/RiseWords";
 import Image from "next/image";
 
 import orbits from "@/assets/hero-orbits.png";
@@ -24,9 +26,14 @@ export function AboutThinkingSection() {
           <div className="lg:col-start-3 lg:flex lg:justify-end">
             <h2
               id="about-thinking-heading"
+              aria-label="HOW I THINK"
+              data-reveal="title"
               className="whitespace-nowrap text-title font-normal text-ink"
             >
-              HOW I <span className="text-accent">THINK</span>
+              <RiseWords scroll text="HOW I" />{" "}
+              <span className="text-accent">
+                <RiseWords scroll text="THINK" />
+              </span>
             </h2>
           </div>
         </div>
@@ -36,19 +43,25 @@ export function AboutThinkingSection() {
             aria-hidden="true"
             className="pointer-events-none absolute -inset-x-1/3 -top-1/5 h-5/4 md:-inset-x-1/6 md:h-4/3 lg:-inset-y-3/2 lg:-left-1/6 lg:right-1/6 lg:h-auto xl:-inset-y-7/4"
           >
-            <Image
-              src={orbits}
-              alt=""
-              fill
-              sizes="(min-width: 1280px) 700px, (min-width: 1024px) 80vw, (min-width: 768px) 400px, 120vw"
-              className="object-contain"
-            />
+            {/* The float is outside the reveal box, so the turning figure is never cut by it. */}
+            <div className="h-full motion-safe:animate-float">
+              <RevealPhoto className="h-full">
+                <Image
+                  src={orbits}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1280px) 700px, (min-width: 1024px) 80vw, (min-width: 768px) 400px, 120vw"
+                  className="object-contain"
+                />
+              </RevealPhoto>
+            </div>
           </div>
 
           <ol className="relative grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-6">
             {cards.map((card) => (
               <li
                 key={card.number}
+                data-reveal="block"
                 className={`flex flex-col gap-8 rounded-card border p-6 lg:p-8 ${card.style}`}
               >
                 <span className="text-caption">{card.number}</span>

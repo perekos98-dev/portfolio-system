@@ -28,6 +28,7 @@ function ChannelLink({
   return (
     <a
       href={href}
+      data-reveal="block"
       target="_blank"
       rel="noopener noreferrer"
       className={`${linkTile} ${className}`}
@@ -62,6 +63,7 @@ export function ContactChannelsSection() {
       </h2>
       <div className="grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-4">
         <div
+          data-reveal="block"
           className={`${tile} order-1 flex flex-col items-start gap-6 md:order-none md:col-span-2 lg:col-span-3`}
         >
           <p className="text-caption text-ink-muted">/ EMAIL</p>
@@ -91,7 +93,7 @@ export function ContactChannelsSection() {
           className="order-4 md:order-none"
         />
 
-        <div className={`${tile} order-5 flex flex-col justify-between gap-6 md:order-none`}>
+        <div data-reveal="block" className={`${tile} order-5 flex flex-col justify-between gap-6 md:order-none`}>
           <p className="text-caption text-ink-muted">( REPLY TIME )</p>
           <div className="flex flex-col">
             <p className="text-heading font-bold">1 DAY</p>
@@ -100,6 +102,7 @@ export function ContactChannelsSection() {
         </div>
 
         <div
+          data-reveal="block"
           className="relative order-2 aspect-cover overflow-hidden rounded-tile bg-canvas md:order-none lg:col-start-4 lg:row-span-2 lg:row-start-1 lg:aspect-auto"
         >
           <div aria-hidden="true" className="absolute inset-0 motion-safe:animate-float">

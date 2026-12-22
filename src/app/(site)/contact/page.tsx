@@ -1,3 +1,4 @@
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import type { Metadata } from "next";
 
 import { ContactChannelsSection } from "@/components/sections/ContactChannelsSection";
@@ -13,9 +14,11 @@ export const metadata: Metadata = pageMetadata({ title: "Contact — Taisiia Per
 export default function Contact() {
   return (
     <main className="col-start-1 row-start-1 min-w-0">
-      <ContactIntroSection />
-      <ContactChannelsSection />
-      <ContactFormSection />
+      <ScrollReveal>
+        <ContactIntroSection />
+        <ContactChannelsSection />
+        <ContactFormSection />
+      </ScrollReveal>
     </main>
   );
 }

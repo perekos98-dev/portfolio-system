@@ -1,3 +1,4 @@
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import type { Metadata } from "next";
 
 import { AboutCtaSection } from "@/components/sections/AboutCtaSection";
@@ -16,11 +17,13 @@ export const metadata: Metadata = pageMetadata({ title: "About — Taisiia Perek
 export default function About() {
   return (
     <main className="col-start-1 row-start-1 -mb-section min-w-0">
-      <AboutIntroSection />
-      <AboutQuestionSection />
-      <AboutThinkingSection />
-      <AboutExperienceSection />
-      <AboutCtaSection />
+      <ScrollReveal>
+        <AboutIntroSection />
+        <AboutQuestionSection />
+        <AboutThinkingSection />
+        <AboutExperienceSection />
+        <AboutCtaSection />
+      </ScrollReveal>
     </main>
   );
 }

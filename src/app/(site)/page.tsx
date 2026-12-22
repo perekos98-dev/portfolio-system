@@ -1,3 +1,4 @@
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import type { Metadata } from "next";
 
 import { AboutSection } from "@/components/sections/AboutSection";
@@ -22,14 +23,16 @@ export default function Home() {
     <>
       <HeroFigure />
       <main className="col-start-1 row-start-1 row-end-6 grid min-w-0 grid-rows-subgrid">
-        {/* First screen: fills the rest of the viewport under the header. */}
-        <div className="mx-auto flex w-full max-w-page flex-col px-4 md:px-8 lg:justify-center">
-          <HeroSection />
-        </div>
-        <SkillsSection />
-        <SelectedWorksSection />
-        <AboutSection />
-        <ContactSection />
+        <ScrollReveal>
+          {/* First screen: fills the rest of the viewport under the header. */}
+          <div className="mx-auto flex w-full max-w-page flex-col px-4 md:px-8 lg:justify-center">
+            <HeroSection />
+          </div>
+          <SkillsSection />
+          <SelectedWorksSection />
+          <AboutSection />
+          <ContactSection />
+        </ScrollReveal>
       </main>
     </>
   );

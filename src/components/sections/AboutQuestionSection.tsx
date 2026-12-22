@@ -8,8 +8,8 @@ export function AboutQuestionSection() {
   return (
     <section id="about-question" className="mt-section-compact bg-accent text-canvas">
       <div className="mx-auto flex w-full max-w-page flex-col items-center gap-2 px-4 py-6 md:px-8">
-        <p className="text-center text-caption text-canvas">THE QUESTION I START WITH</p>
-        <div className="flex w-full max-w-lead cursor-default items-center justify-between gap-3 rounded-control bg-canvas px-6 py-3 text-ink">
+        <p data-reveal="block" className="text-center text-caption text-canvas">THE QUESTION I START WITH</p>
+        <div data-reveal="block" className="flex w-full max-w-lead cursor-default items-center justify-between gap-3 rounded-control bg-canvas px-6 py-3 text-ink">
           <TypingQuestion text="What are you looking for?" />
           <svg
             aria-hidden="true"
