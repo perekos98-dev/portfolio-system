@@ -43,7 +43,9 @@ export function Navigation({
 }: NavigationProps) {
   const pathname = usePathname();
   // The menu is open only for the route it was opened on: a route change closes it without an effect.
+  // The stored route is forgotten too, otherwise going back to it would open the menu again.
   const [openOn, setOpenOn] = useState<string | null>(null);
+  if (openOn !== null && openOn !== pathname) setOpenOn(null);
   const open = openOn === pathname;
   const menuId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
