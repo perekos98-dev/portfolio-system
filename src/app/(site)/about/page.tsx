@@ -7,6 +7,7 @@ import { AboutExperienceSection } from "@/components/sections/AboutExperienceSec
 import { AboutIntroSection } from "@/components/sections/AboutIntroSection";
 import { AboutQuestionSection } from "@/components/sections/AboutQuestionSection";
 import { AboutThinkingSection } from "@/components/sections/AboutThinkingSection";
+import { AboutToolsSection } from "@/components/sections/AboutToolsSection";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({ title: "About — Taisiia Perekos" });
@@ -24,6 +25,7 @@ export default function About() {
           <AboutQuestionSection />
           <AboutThinkingSection />
           <AboutExperienceSection />
+          <AboutToolsSection />
           <AboutCtaSection />
         </ScrollReveal>
       </main>

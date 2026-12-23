@@ -44,7 +44,7 @@
 - Шрифт `font-sans`: Inter (`next/font`, latin і cyrillic), запасні Helvetica Neue, Arial, sans-serif.
 - Розміри `text-*` (висота рядка вбудована): `caption`, `body`, `button` (жирність 600), `lead`, `heading`, `display` (трекінг −0.03em, жирність 700). Приклад: `text-lead`.
 - `text-display-xl` (110px; висота рядка, трекінг і жирність як у `display`): лише для `h1` сторінки `/about` на `xl:`.
-- Лише для `/about`: `text-title` (36px, `h2` «HOW I THINK» і «EXPERIENCE», «LET'S» у `about-cta`), `text-intro` (20–22px, абзац вступу від `lg:`), `leading-display` (0.9, рядки `h1` від `lg:`).
+- Лише для `/about`: `text-title` (36px, `h2` «HOW I THINK», «EXPERIENCE» і «TOOLS», «LET'S» у `about-cta`), `text-intro` (20–22px, абзац вступу від `lg:`), `leading-display` (0.9, рядки `h1` від `lg:`).
 - Лише для `/contact`: `text-display-fit` (`clamp` від ширини контейнера (`cqw`), `h1` «CONTACT.» в один рядок; висота рядка, трекінг і жирність як у `display`), `text-last-center` (`text-align-last: center`, абзац вступу), `size-dot` (0.11em) і `ml-dot-gap` (0.03em): розмір і відступ квадратної крапки `h1`.
 - `text-heading-fit` (`heading`, але менший на дуже вузькому екрані, щоб довге слово не розривалося; `cqw` від `@container`): лише `h1` сторінки кейсу до `lg:`.
 - `text-menu` (30px, жирність 500, трекінг −0.02em): лише пункти відкритого мобільного меню `Navigation`.

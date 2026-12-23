@@ -1,6 +1,7 @@
 import { RevealLine } from "@/components/sections/RevealLine";
 import { RevealMark } from "@/components/sections/RevealMark";
 import { RiseWords } from "@/components/sections/RiseWords";
+import { ToolPills } from "@/components/sections/ToolPills";
 
 const directions = [
   { number: "01", title: "UI/UX Design", text: "Clear flows, wireframes and a UI kit." },
@@ -64,17 +65,7 @@ export function SkillsSection() {
               Figma for interfaces. Claude, ChatGPT and Midjourney for ideas, texts and visuals.
               Claude Code turns designs into live sites.
             </p>
-            <ul aria-label="Tools" className="flex flex-wrap gap-2">
-              {tools.map((tool) => (
-                <li
-                  key={tool}
-                  data-reveal="block"
-                  className="rounded-control border border-canvas px-3 py-2 text-caption"
-                >
-                  {tool}
-                </li>
-              ))}
-            </ul>
+            <ToolPills items={tools} label="Tools" />
           </div>
         </div>
       </div>
