@@ -1,0 +1,107 @@
+---
+title: My portfolio site, designed and built with AI
+role: >-
+  UX/UI Designer: positioning, design decisions, content and testing; code by
+  Claude Code
+year: 2026
+order: 3
+tags:
+  - "❯\_Web"
+  - Portfolio
+  - AI
+  - Claude Code
+summary: How I took my portfolio from a one-page plan to a live site with AI.
+cover: /images/work/portfolio-site/cover.webp
+coverAlt: Grainy blue gradient cover with the word Portfolio in large white letters
+draft: false
+ogImage: /images/work/portfolio-site/ogImage.jpg
+---
+## Overview
+
+This is my portfolio site. I took it from a one-page plan to a live website with a content admin, animations and a contact form, working with AI. I set the tasks, checked the results and decided what to keep.
+
+## Challenge and constraints
+
+I needed a site that shows who I am as a Web & Mobile UI/UX Designer and leads to my work and contacts. It was a course project built week by week. My commercial projects are under NDA, so the cases show study projects.
+
+## My role
+
+The design decisions, content and testing were mine. Claude Code wrote the code. Longer prompts I prepared with Claude in chat, short ones I wrote myself.
+
+## Tools
+
+Claude (chat): site plan, preparing prompts, reviewing results
+Claude Code: writing and checking the code
+Figma: first screen concept
+Keystatic: admin for the cases
+GitHub and Vercel: code and publishing
+Resend: emails from the contact form
+
+## Key decisions
+
+### The calmest of six first screens
+
+I made six versions of the first screen with different text layouts, colours and illustrations. I chose the sixth: it is laconic, the 3D figure does not pull too much attention and its animation is calm. The other versions were less calm and clear.
+
+### Skills before works
+
+The plan put the works right after the first screen. I moved the skills above them, so a visitor first sees what I can do and then the examples.
+
+## My prompts
+
+The prompts are quoted as written, in Ukrainian.
+
+### First screen entrance
+
+I asked for elements on each first screen to appear one by one.
+
+Оживи перший екран кожної сторінки. Коли сторінка відкривається, елементи з'являються по черзі. Увесь вихід займає до 1,5 секунди. Екран не має блимати до початку анімації. Поява має відбуватися при кожному відкритті, зокрема після переходу через меню.
+
+This is the opening part of the prompt. Result: all page types got an entrance, but About took 1.61 s instead of 1.5 and loading got slower on some pages.
+
+Next prompt: На /about фото розкривається трохи зашвидко. Зроби розкриття трохи повільнішим — приблизно на 30% довшим, з м'якою зупинкою. Решту анімацій не чіпай. Коміт поки не роби.
+
+### Appearing on scroll
+
+I asked for animation on scroll across all pages.
+
+Зроби так, щоб при скролі рухався кожен екран кожної сторінки, а не лише секція цілим блоком.
+
+This is the opening line of the prompt. Result: everything below the first screen appears on scroll. A bug where headings hid again after going back was found and fixed.
+
+Next prompt: На /about у блоці «How I think» фігура за картками зараз нерухома. Зроби так, щоб вона повільно рухалась так само, як фігури в блоці «Let's talk» (animate-float, плавання з легким поворотом).
+
+### Tools block
+
+I asked for a Tools section on the About page.
+
+Додай на сторінку «Про мене» новий блок «Tools»: заголовок і список з інструментів, з якими я працюю: Figma, Claude, Claude Code, ChatGPT, Midjourney. Тексти англійською. Оформлення в стилі решти сторінки, стриманe. Зроби так, щоб він з'являвся при скролі, як решта сайту.
+
+Result: a simple list. I wanted it to be more expressive.
+
+Next prompt: Блок «Tools» на /about зроби в такому варіанті, як на моєму скріншоті: фіолетовий фон (accent), кожен інструмент — окрема «пігулка» з тонкою білою обводкою та білим текстом, пігулки переносяться на наступний рядок.
+
+## Where AI did not help
+
+Aligning the buttons and the figure on the first screen took five rounds. Fixed spacing looked right on one screen height and broke on another. It worked only after the buttons were tied to the layout itself.
+
+## Plan and result
+
+What I planned: six pages in three languages, works right after the first screen, a "How I work" block, the positioning sentence as the headline and a "View works" button.
+
+What I got: home, About, Contact, Works and case pages in English, skills above works, a contact form, AI tools listed by name.
+
+What changed and why:
+The headline became my job title, so visitors understand at once who I am. I studied this field and have commercial experience.
+The site is in English first. I still plan to add translations.
+AI tools are named, as my mentor advised.
+The button became "About Me", because there were no work pages yet.
+"How I work" was removed: the skills show what I can do, and the cases show the process.
+
+## Results
+
+The site is live. After adding animations, the mobile PageSpeed score of the home page went from 99 to 94, and the largest element loads in 3.0 s instead of 2.1 s. I kept the animations because they are calm and do not distract from the content. To measure success, I would ask 5 people to find a project and send me a message, and watch where they stop.
+
+## What I learned
+
+Looking at the real result often changes the idea. When something does not work, it helps to ask AI to find the cause first. Next I want to improve the mobile version, the hierarchy and the language switcher.
