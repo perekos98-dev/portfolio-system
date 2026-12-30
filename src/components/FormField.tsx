@@ -21,6 +21,8 @@ type FormFieldProps = Omit<
   error?: string;
   /** Тип поля: текст, пошта, телефон. */
   type?: "text" | "email" | "tel";
+  /** Заливка поля: `surface` (звичайна) або `canvas` (біле поле, коли підкладка під ним на `surface`). */
+  tone?: "surface" | "canvas";
 };
 
 const fieldBase =
@@ -29,9 +31,15 @@ const fieldBase =
   "placeholder:text-ink-muted outline-ink outline-offset-2 focus:outline-2 " +
   "motion-safe:transition-colors motion-safe:duration-200 motion-safe:ease-out";
 
-const fieldDefault = "border-line bg-surface hover:bg-accent-soft active:border-ink-muted";
+const fieldDefault = "border-line hover:bg-accent-soft active:border-ink-muted";
 
-const fieldError = "border-danger bg-surface hover:bg-accent-soft active:bg-surface";
+const fieldError = "border-danger hover:bg-accent-soft";
+
+// The fill of an enabled field; on a press an invalid field goes back to it.
+const fills = {
+  surface: { base: "bg-surface", errorActive: "active:bg-surface" },
+  canvas: { base: "bg-canvas", errorActive: "active:bg-canvas" },
+};
 
 const fieldDisabled =
   "cursor-not-allowed border-line bg-canvas text-ink-muted";
@@ -43,6 +51,7 @@ export function FormField({
   multiline = false,
   id: idProp,
   type = "text",
+  tone = "surface",
   disabled = false,
   className = "",
   ...rest
@@ -59,7 +68,11 @@ export function FormField({
   const controlClass = `${fieldBase} ${
     multiline ? "rounded-card" : "rounded-control"
   } ${
-    disabled ? fieldDisabled : hasError ? fieldError : fieldDefault
+    disabled
+      ? fieldDisabled
+      : hasError
+        ? `${fieldError} ${fills[tone].base} ${fills[tone].errorActive}`
+        : `${fieldDefault} ${fills[tone].base}`
   }`;
 
   return (

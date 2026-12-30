@@ -32,9 +32,11 @@ async function submitSafely(previous: ContactState, formData: FormData): Promise
 type ContactFormProps = {
   /** Show the "Prefer email? … I reply within one working day." block next to the button. The failure text keeps the address. */
   showFallbackContact?: boolean;
+  /** Fill of the fields: "canvas" (white) on the home page's plate, "surface" on /contact. */
+  fieldTone?: "surface" | "canvas";
 };
 
-export function ContactForm({ showFallbackContact = true }: ContactFormProps) {
+export function ContactForm({ showFallbackContact = true, fieldTone = "surface" }: ContactFormProps) {
   const [state, formAction, pending] = useActionState(submitSafely, initialContactState);
   const summaryRef = useRef<HTMLDivElement>(null);
   const { values, errors } = state;
@@ -102,6 +104,7 @@ export function ContactForm({ showFallbackContact = true }: ContactFormProps) {
             className="flex flex-col gap-6"
           >
             <FormField
+              tone={fieldTone}
               id={fieldIds.name}
               name="name"
               label="Name"
@@ -111,6 +114,7 @@ export function ContactForm({ showFallbackContact = true }: ContactFormProps) {
               error={errors.name}
             />
             <FormField
+              tone={fieldTone}
               id={fieldIds.email}
               name="email"
               label="Email"
@@ -120,6 +124,7 @@ export function ContactForm({ showFallbackContact = true }: ContactFormProps) {
               error={errors.email}
             />
             <FormField
+              tone={fieldTone}
               id={fieldIds.message}
               name="message"
               label="Message"

@@ -35,6 +35,8 @@
   --text-button--font-weight: 600;
   --text-lead: 24px;
   --text-lead--line-height: 1.375;
+  --text-about: 28px; /* only the paragraph of the home page's "About" from lg: */
+  --text-about--line-height: 1.5;
   --text-heading: 48px;
   --text-heading--line-height: 1.15;
   /* Only the h1 of a case page below lg: the size of heading, a little smaller where the content is

@@ -22,6 +22,11 @@ const meta = {
       description: "Вимкнене поле. Помилка в такому полі не показується.",
     },
     type: { control: "select", options: ["text", "email", "tel"] },
+    tone: {
+      control: "inline-radio",
+      options: ["surface", "canvas"],
+      description: "Заливка поля: `canvas` на підкладці `surface`.",
+    },
   },
   args: {
     label: "Ім'я",
@@ -32,6 +37,7 @@ const meta = {
     multiline: false,
     disabled: false,
     type: "text",
+    tone: "surface",
   },
   render: (args) => <FormField key={String(args.defaultValue)} {...args} />,
 } satisfies Meta<typeof FormField>;
