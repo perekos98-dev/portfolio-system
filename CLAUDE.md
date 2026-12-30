@@ -45,7 +45,7 @@
 - Розміри `text-*` (висота рядка вбудована): `caption`, `body`, `button` (жирність 600), `lead`, `heading`, `display` (трекінг −0.03em, жирність 700). Приклад: `text-lead`.
 - `text-display-xl` (110px; висота рядка, трекінг і жирність як у `display`): лише для `h1` сторінки `/about` на `xl:`.
 - `text-about` (28px, висота рядка 1.5): лише абзац секції `about` головної і текст розділу «Overview» на `/work/[slug]`, від `lg:`.
-- Лише для `/about`: `text-title` (36px, `h2` «HOW I THINK», «EXPERIENCE» і «TOOLS», «LET'S» у `about-cta`; виняток поза `/about`: перша частина назви кейсу в списку `/work`), `text-intro` (20–22px, абзац вступу від `lg:`; виняток поза `/about`: текст розділу «Overview» на `/work/[slug]` нижче `md:`), `leading-display` (0.9, рядки `h1` від `lg:`).
+- Лише для `/about`: `text-title` (36px, `h2` «HOW I THINK», «EXPERIENCE» і «TOOLS», «LET'S» у `about-cta`; виняток поза `/about`: перша частина назви кейсу в списку `/work`), `text-intro` (20–22px, абзац вступу від `lg:`), `leading-display` (0.9, рядки `h1` від `lg:`).
 - Лише для `/contact`: `text-display-fit` (`clamp` від ширини контейнера (`cqw`), `h1` «CONTACT.» в один рядок; висота рядка, трекінг і жирність як у `display`), `text-last-center` (`text-align-last: center`, абзац вступу), `size-dot` (0.11em) і `ml-dot-gap` (0.03em): розмір і відступ квадратної крапки `h1`.
 - `text-heading-fit` (`heading`, але менший на дуже вузькому екрані, щоб довге слово не розривалося; `cqw` від `@container`): лише жирна частина `h1` сторінки кейсу до `lg:`.
 - `text-menu` (30px, жирність 500, трекінг −0.02em): лише пункти відкритого мобільного меню `Navigation`.

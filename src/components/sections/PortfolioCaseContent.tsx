@@ -162,7 +162,7 @@ export function PortfolioCase({ tree, sizes }: Content) {
 
   const text = { ...elements, P: plainElement("p", "text-body"), Li: plainElement("li", ""), H3: heading("h3", "text-lead font-semibold") };
   // "big" is the "Overview" plate, smaller below md:. "inverse" is the big text of the filled plate.
-  const big = { ...text, P: plainElement("p", "text-intro md:text-lead lg:text-about") };
+  const big = { ...text, P: plainElement("p", "text-body md:text-lead lg:text-about") };
   const inverse = { ...text, P: plainElement("p", "text-lead lg:text-about"), A: filledElements.A };
 
   function body(section: CaseSection, look: Look) {

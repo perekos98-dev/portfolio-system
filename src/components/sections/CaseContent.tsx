@@ -98,7 +98,7 @@ async function renderCase(slug: string, source: ContentSource) {
     const components = {
       ...elements,
       H3,
-      ...(overview && { P: element("p", "text-intro md:text-lead lg:text-about", "block") }),
+      ...(overview && { P: element("p", "text-body md:text-lead lg:text-about", "block") }),
     };
     const plain = title?.nodes.every((node) => typeof node === "string");
     const column = "min-w-0 lg:col-span-3 lg:col-start-2";
