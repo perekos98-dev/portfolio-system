@@ -3,13 +3,13 @@ import Link from "next/link";
 
 import type { Work } from "@/lib/work";
 
-const STEP_MS = 250; // the same interval between cards as on scroll (ScrollReveal)
+export const STEP_MS = 250; // the same interval between cards as on scroll (ScrollReveal)
 
 // Covers with a dark picture under the arrow get a light arrow, the rest of them are listed here.
 const DARK_ARROW = new Set(["spikup"]);
 
 // Case cards. The whole card is one link to the case.
-// - "full" (/work, "More works" on a case page): 1 column on narrow screens, 2 from md:;
+// - "full" ("More works" on a case page): 1 column on narrow screens, 2 from md:;
 // - "covers" ("Selected works" on the home page): covers only with an arrow, 1 column, 3 from lg:.
 export function WorkCards({
   works,

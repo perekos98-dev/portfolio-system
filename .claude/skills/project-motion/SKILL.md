@@ -68,9 +68,9 @@ description: Правила руху саме цього сайту-портфо
 
 ## 7. Сітка й картки кейсів
 
-- Одна сітка `WorkCards` для `/`, `/work` і «More works»; не робити копій.
-- Картки зʼявляються **по черзі з інтервалом 0,25 с**. Значення є у двох місцях, міняти разом: `STEP_MS` у `WorkCards.tsx` і `CARD_STAGGER` у `ScrollReveal.tsx`.
-- Нижче першого екрана: `<WorkCards reveal>`. На першому екрані `/work` ще `enterDelay` (CSS `animate-card`).
+- Сітка `WorkCards` для `/` і «More works», список-рядки `WorkRows` для `/work`; інших копій не робити. Правила появи й наведення в них спільні.
+- Картки зʼявляються **по черзі з інтервалом 0,25 с**. Значення є у двох місцях, міняти разом: `STEP_MS` у `WorkCards.tsx` (його бере й `WorkRows`) і `CARD_STAGGER` у `ScrollReveal.tsx`.
+- Нижче першого екрана: `<WorkCards reveal>`. На першому екрані `/work` рядки `WorkRows` з `enterDelay` (CSS `animate-card`).
 - `<li>` рухає й міряє GSAP, CSS-вихід стоїть на внутрішньому `div`. Не обʼєднувати їх.
 - Крива `animate-card` і `cardEase` у `gsap.ts` однакова; міняти разом.
 - При наведенні: **мʼяка тінь, а не обводка**. `group-hover:shadow-lg` і `motion-safe:transition-shadow motion-safe:duration-300` на блоці фото. Не додавати `ring`, `outline` чи зміну кольору межі на hover. Наявна тонка `border-line` не змінюється. Контур `focus-visible:outline-*` для клавіатури лишається обовʼязково.

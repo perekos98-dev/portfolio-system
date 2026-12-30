@@ -45,7 +45,7 @@
 - Розміри `text-*` (висота рядка вбудована): `caption`, `body`, `button` (жирність 600), `lead`, `heading`, `display` (трекінг −0.03em, жирність 700). Приклад: `text-lead`.
 - `text-display-xl` (110px; висота рядка, трекінг і жирність як у `display`): лише для `h1` сторінки `/about` на `xl:`.
 - `text-about` (28px, висота рядка 1.5): лише абзац секції `about` головної від `lg:`.
-- Лише для `/about`: `text-title` (36px, `h2` «HOW I THINK», «EXPERIENCE» і «TOOLS», «LET'S» у `about-cta`), `text-intro` (20–22px, абзац вступу від `lg:`), `leading-display` (0.9, рядки `h1` від `lg:`).
+- Лише для `/about`: `text-title` (36px, `h2` «HOW I THINK», «EXPERIENCE» і «TOOLS», «LET'S» у `about-cta`; виняток поза `/about`: перша частина назви кейсу в списку `/work`), `text-intro` (20–22px, абзац вступу від `lg:`), `leading-display` (0.9, рядки `h1` від `lg:`).
 - Лише для `/contact`: `text-display-fit` (`clamp` від ширини контейнера (`cqw`), `h1` «CONTACT.» в один рядок; висота рядка, трекінг і жирність як у `display`), `text-last-center` (`text-align-last: center`, абзац вступу), `size-dot` (0.11em) і `ml-dot-gap` (0.03em): розмір і відступ квадратної крапки `h1`.
 - `text-heading-fit` (`heading`, але менший на дуже вузькому екрані, щоб довге слово не розривалося; `cqw` від `@container`): лише `h1` сторінки кейсу до `lg:`.
 - `text-menu` (30px, жирність 500, трекінг −0.02em): лише пункти відкритого мобільного меню `Navigation`.
@@ -85,7 +85,7 @@
 
 - `title`: заголовок літерами знизу (`RiseWords scroll`, для номера й тире `RevealMark`; `h*` має `aria-label`).
 - `block`: текст, рядки, картки, кнопки (зʼявляються зі зсувом угору, по черзі). `fade`: лише прозорість.
-- `card`: картка кейсу (`WorkCards reveal`): проявляється й трохи піднімається, 800 мс, інтервал між картками 0,25 с; на відміну від решти, зʼявляється знову при кожному відкритті сторінки. На `/work` ще й `enterDelay`: картки першого екрана виходять так само після заголовка (CSS `animate-card`), решта при скролі.
+- `card`: картка кейсу (`WorkCards reveal`, рядки `WorkRows`): проявляється й трохи піднімається, 800 мс, інтервал між картками 0,25 с; на відміну від решти, зʼявляється знову при кожному відкритті сторінки. На `/work` ще й `enterDelay`: картки першого екрана виходять так само по черзі (CSS `animate-card`), решта при скролі.
 - `line`, `line-y`: лінія малюється (`RevealLine` замість `border-*`).
 - `photo`: розкриття згори вниз (`RevealPhoto`).
 
@@ -111,7 +111,7 @@
 
 - `animate-float`, `animate-float-reverse`: повільне плавання з легким обертанням декоративних фігур (два напрямки). Лише через `motion-safe:`.
 - `animate-turn`: повний оберт фігури першого екрана головної. Лише через `motion-safe:`.
-- `animate-rise`: літери `h1` виїжджають знизу на всіх сторінках (`RiseLetters`; для заголовків, що переносяться, `RiseWords` з утилітою `clip-rise`). Затримка на літеру задається в розмітці: 35ms для довгих заголовків, 60ms для коротких («CONTACT.», «Works»). `h1` має `aria-label`. Без `motion-safe:`.
+- `animate-rise`: літери `h1` виїжджають знизу на всіх сторінках (`RiseLetters`; для заголовків, що переносяться, `RiseWords` з утилітою `clip-rise`). Затримка на літеру задається в розмітці: 35ms для довгих заголовків, 60ms для коротких («CONTACT.»). Такий `h1` має `aria-label`. Виняток: на `/work` `h1` візуально прихований (`sr-only`), без літер. Без `motion-safe:`.
 - `animate-blink`: миготливий декоративний курсор у смузі `about-question`. Лише через `motion-safe:`.
 
 # Компоненти
@@ -129,9 +129,9 @@
 
 - Кольори, розміри тексту, радіуси й пропорції картинок тільки з токенів. Нові кольори не додавати.
 - Класи, яких немає в `@theme` (`text-white`, `bg-black`, `text-sm`, `rounded-md`), не використовувати: вони мовчки не працюють.
-- Відступи в компонентах лише з кроків 8, 12, 16, 24, 32 px (числа 2, 3, 4, 6, 8 у класах). Токени розкладки (`max-w-page`, `*-section`, `*-section-compact`, `*-rhythm`, `*-rhythm-wide`, `w-figure`, `max-w-lead`, `max-w-content`) лише на сторінках і в секціях. Ширина контенту й відстань між секціями тільки через них; бічні поля з кроків системи (`px-4 md:px-8`). Виняток: секція `contact-channels` на `/contact` (акцентний блок на всю ширину, плитки з полем `p-2` і проміжком `gap-2`).
+- Відступи в компонентах лише з кроків 8, 12, 16, 24, 32 px (числа 2, 3, 4, 6, 8 у класах). Виняток: список кейсів `/work` (`WorkRows`): 48px між рядками (`gap-12`) і стрілка `size-12` від `lg:`. Токени розкладки (`max-w-page`, `*-section`, `*-section-compact`, `*-rhythm`, `*-rhythm-wide`, `w-figure`, `max-w-lead`, `max-w-content`) лише на сторінках і в секціях. Ширина контенту й відстань між секціями тільки через них; бічні поля з кроків системи (`px-4 md:px-8`). Виняток: секція `contact-channels` на `/contact` (акцентний блок на всю ширину, плитки з полем `p-2` і проміжком `gap-2`).
 - Довільні значення в квадратних дужках (`p-[13px]`, `h-[150px]`, `text-[#...]`) заборонені.
-- Прийняті стандартні класи Tailwind, окремих токенів не створюємо й не змінюємо: жирність (`font-normal`, `font-semibold`, `font-bold`, `font-light` лише для «perekos98» у плитці Email на `/contact`, великого абзацу секції `about` головної від `lg:` і великих заголовків сторінок `/work` та `/work/[slug]`), товщини (`border-2`, `outline-2`, `outline-offset-2`, `underline-offset-4`), hover-анімація (`motion-safe:hover:scale-105`, `motion-safe:transition-transform`, лише через `motion-safe`), переходи станів кнопок, карток кейсів і полів (`motion-safe:transition`, `motion-safe:transition-colors`, `motion-safe:duration-200`, `motion-safe:duration-300`, `motion-safe:ease-out`, `motion-safe:active:scale-98`; `outline-ink` стоїть постійно, щоб контур фокуса не анімувався), тінь під фото картки кейсу при наведенні (`group-hover:shadow-lg`, `motion-safe:transition-shadow`).
+- Прийняті стандартні класи Tailwind, окремих токенів не створюємо й не змінюємо: жирність (`font-normal`, `font-semibold`, `font-bold`, `font-light` лише для «perekos98» у плитці Email на `/contact`, великого абзацу секції `about` головної від `lg:` і великого заголовка сторінки `/work/[slug]`), товщини (`border-2`, `outline-2`, `outline-offset-2`, `underline-offset-4`), hover-анімація (`motion-safe:hover:scale-105`, `motion-safe:transition-transform`, лише через `motion-safe`), переходи станів кнопок, карток кейсів і полів (`motion-safe:transition`, `motion-safe:transition-colors`, `motion-safe:duration-200`, `motion-safe:duration-300`, `motion-safe:ease-out`, `motion-safe:active:scale-98`; `outline-ink` стоїть постійно, щоб контур фокуса не анімувався), тінь під фото картки кейсу при наведенні (`group-hover:shadow-lg`, `motion-safe:transition-shadow`).
 - `backdrop-blur-md` і прозорість токена з `/60` (`bg-canvas/60`) прийняті лише для однієї матової плашки секції Contact головної (там `bg-surface/60`), матових карток 01 та 02 секції `about-thinking` на `/about` і плашки «Open to full-time and freelance» у плитці-фігурі `contact-channels` на `/contact`; в інших місцях не використовувати.
 - Готові компоненти використовувати замість нових. Бракує елемента: перелічити, чого бракує, і спитати мене.
 - Кожен інтерактивний елемент має стани default, hover, focus і disabled; поле форми ще й помилку.
