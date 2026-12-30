@@ -64,6 +64,10 @@
   --animate-float: float 14s ease-in-out infinite;
   --animate-float-reverse: float-reverse 18s ease-in-out infinite;
 
+  /* The same float, slower: the figures behind the plates of /work/portfolio-site. */
+  --animate-float-slow: float 22s ease-in-out infinite;
+  --animate-float-slow-reverse: float-reverse 26s ease-in-out infinite;
+
   /* One full turn, for the figure of the home page hero. Use only with motion-safe: */
   --animate-turn: turn 30s linear infinite;
 
@@ -138,6 +142,7 @@
   --radius-control: 9999px; /* buttons and fields */
   --radius-card: 16px; /* cards */
   --radius-tile: 10px; /* channel tiles of /contact */
+  --radius-panel: 24px; /* glass plates of the case /work/portfolio-site */
 
   /* Image aspect ratios (Tailwind's defaults are kept) */
   --aspect-hero: 1 / 1;

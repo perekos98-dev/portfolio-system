@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
-import { CaseContent, CaseLabel } from "@/components/sections/CaseContent";
+import { CaseContent, CaseLabel, PORTFOLIO_SLUG } from "@/components/sections/CaseContent";
 import { RevealDown } from "@/components/sections/RevealDown";
 import { RiseWords } from "@/components/sections/RiseWords";
 import { WorkCards } from "@/components/sections/WorkCards";
@@ -71,7 +71,10 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
 
   return (
     <PageTransition>
-      <main className="col-start-1 row-start-1 min-w-0 bg-canvas">
+      {/* The figures of the portfolio case stick out past the page width: cut at the screen edge. */}
+      <main
+        className={`col-start-1 row-start-1 min-w-0 bg-canvas${slug === PORTFOLIO_SLUG ? " overflow-x-clip" : ""}`}
+      >
         <ScrollReveal>
           <article className="mx-auto flex w-full max-w-page flex-col gap-8 px-4 pt-6 md:px-8">
             <div className="animate-enter">
@@ -135,7 +138,9 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
             <CaseContent slug={slug} version={contentVersion()} />
           </article>
 
-          <div className="mx-auto mt-section-compact flex w-full max-w-page flex-col items-start gap-6 px-4 md:px-8">
+          <div
+            className={`mx-auto flex w-full max-w-page flex-col items-start gap-6 px-4 md:px-8 ${slug === PORTFOLIO_SLUG ? "mt-rhythm md:mt-rhythm-wide" : "mt-section-compact"}`}
+          >
             {others.length > 0 && (
               <section aria-labelledby="more-works-heading" className="flex w-full flex-col gap-6">
                 <h2

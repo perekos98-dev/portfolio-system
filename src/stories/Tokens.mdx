@@ -103,6 +103,14 @@ import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks';
     <span className="font-sans text-caption text-ink-muted">animate-turn (повний оберт фігури першого екрана)</span>
   </div>
   <div className="flex flex-col items-center gap-4">
+    <div className="rounded-card bg-accent-soft p-8 motion-safe:animate-float-slow" />
+    <span className="font-sans text-caption text-ink-muted">animate-float-slow (фігури кейсу `/work/portfolio-site`)</span>
+  </div>
+  <div className="flex flex-col items-center gap-4">
+    <div className="rounded-card bg-accent-soft p-8 motion-safe:animate-float-slow-reverse" />
+    <span className="font-sans text-caption text-ink-muted">animate-float-slow-reverse</span>
+  </div>
+  <div className="flex flex-col items-center gap-4">
     <div className="h-6 w-0.5 bg-accent motion-safe:animate-blink" />
     <span className="font-sans text-caption text-ink-muted">animate-blink (миготливий курсор)</span>
   </div>
@@ -126,6 +134,10 @@ import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks';
   <div className="flex flex-col gap-2">
     <div className="flex w-full items-center justify-center px-8 py-8 border border-line bg-surface font-sans text-caption rounded-tile">Плитка</div>
     <span className="font-sans text-caption text-ink-muted">rounded-tile (плитки каналів `/contact`)</span>
+  </div>
+  <div className="flex flex-col gap-2">
+    <div className="flex w-full items-center justify-center px-8 py-8 border border-line bg-surface font-sans text-caption rounded-panel">Плашка</div>
+    <span className="font-sans text-caption text-ink-muted">rounded-panel (плашки кейсу `/work/portfolio-site`)</span>
   </div>
 </div>
 

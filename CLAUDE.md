@@ -54,7 +54,7 @@
 # Відступи, радіуси й пропорції
 
 - Відступи окремих токенів не мають: лише кроки Tailwind 2, 3, 4, 6, 8 (8, 12, 16, 24, 32 px), напр. `p-4`, `gap-6`.
-- Радіуси: `rounded-control` (кнопки, поля, 9999px), `rounded-card` (картки, 16px), `rounded-tile` (плитки каналів `/contact` і рамка даних проєкту на `/work/[slug]`, 10px).
+- Радіуси: `rounded-control` (кнопки, поля, 9999px), `rounded-card` (картки, 16px), `rounded-tile` (плитки каналів `/contact` і рамка даних проєкту на `/work/[slug]`, 10px), `rounded-panel` (лише плашки кейсу `/work/portfolio-site`, 24px).
 - Пропорції картинок: `aspect-hero` (1/1), `aspect-cover` (4/3), `aspect-card` (16/10, обкладинка картки кейсу); стандартні `aspect-*` Tailwind збережені.
 - Токени розкладки, лише для розкладки сторінок і секцій, не для компонентів системи: `max-w-page` (1280px, ширина контенту), `*-section` (160px, відстань між секціями, напр. `mt-section`), `*-section-compact` (80px, компактна відстань, сторінка `/about`), `*-rhythm` і `*-rhythm-wide` (64px і 112px, відстань між секціями головної: `mt-rhythm lg:mt-rhythm-wide`), `w-figure` (42%, блок фігури першого екрана), `max-w-lead` (28rem, абзац першого екрана), `max-w-compact` (960px, компактний блок по центру, лише секція `contact-form` на `/contact`), `max-w-content` (40rem, текстові блоки й форма в секціях).
 
@@ -110,7 +110,8 @@
 Декоративні:
 
 - `animate-float`, `animate-float-reverse`: повільне плавання з легким обертанням декоративних фігур (два напрямки). Лише через `motion-safe:`.
-- `animate-turn`: повний оберт фігури першого екрана головної. Лише через `motion-safe:`.
+- `animate-float-slow`, `animate-float-slow-reverse`: те саме плавання, повільніше; лише фігури кейсу `/work/portfolio-site`. Лише через `motion-safe:`.
+- `animate-turn`: повний оберт фігури першого екрана головної (і фігур кейсу `/work/portfolio-site`). Лише через `motion-safe:`.
 - `animate-rise`: літери `h1` виїжджають знизу на всіх сторінках (`RiseLetters`; для заголовків, що переносяться, `RiseWords` з утилітою `clip-rise`). Затримка на літеру задається в розмітці: 35ms для довгих заголовків, 60ms для коротких («CONTACT.»). Такий `h1` має `aria-label`. Виняток: на `/work` `h1` візуально прихований (`sr-only`), без літер. Без `motion-safe:`.
 - `animate-blink`: миготливий декоративний курсор у смузі `about-question`. Лише через `motion-safe:`.
 
@@ -132,7 +133,7 @@
 - Відступи в компонентах лише з кроків 8, 12, 16, 24, 32 px (числа 2, 3, 4, 6, 8 у класах). Виняток: список кейсів `/work` (`WorkRows`): 48px між рядками (`gap-12`) і стрілка `size-12` від `lg:`. Токени розкладки (`max-w-page`, `*-section`, `*-section-compact`, `*-rhythm`, `*-rhythm-wide`, `w-figure`, `max-w-lead`, `max-w-content`) лише на сторінках і в секціях. Ширина контенту й відстань між секціями тільки через них; бічні поля з кроків системи (`px-4 md:px-8`). Виняток: секція `contact-channels` на `/contact` (акцентний блок на всю ширину, плитки з полем `p-2` і проміжком `gap-2`).
 - Довільні значення в квадратних дужках (`p-[13px]`, `h-[150px]`, `text-[#...]`) заборонені.
 - Прийняті стандартні класи Tailwind, окремих токенів не створюємо й не змінюємо: жирність (`font-normal`, `font-semibold`, `font-bold`, `font-light` лише для «perekos98» у плитці Email на `/contact`, великого абзацу секції `about` головної від `lg:` і тонкої частини великого заголовка сторінки `/work/[slug]`), товщини (`border-2`, `outline-2`, `outline-offset-2`, `underline-offset-4`), hover-анімація (`motion-safe:hover:scale-105`, `motion-safe:transition-transform`, лише через `motion-safe`), переходи станів кнопок, карток кейсів і полів (`motion-safe:transition`, `motion-safe:transition-colors`, `motion-safe:duration-200`, `motion-safe:duration-300`, `motion-safe:ease-out`, `motion-safe:active:scale-98`; `outline-ink` стоїть постійно, щоб контур фокуса не анімувався), тінь під фото картки кейсу при наведенні (`group-hover:shadow-lg`, `motion-safe:transition-shadow`).
-- `backdrop-blur-md` і прозорість токена з `/60` (`bg-canvas/60`) прийняті лише для однієї матової плашки секції Contact головної (там `bg-surface/60`), матових карток 01 та 02 секції `about-thinking` на `/about` і плашки «Open to full-time and freelance» у плитці-фігурі `contact-channels` на `/contact`; в інших місцях не використовувати.
+- `backdrop-blur-md` і прозорість токена з `/60` (`bg-canvas/60`) прийняті лише для однієї матової плашки секції Contact головної (там `bg-surface/60`), матових карток 01 та 02 секції `about-thinking` на `/about` і плашки «Open to full-time and freelance» у плитці-фігурі `contact-channels` на `/contact`; в інших місцях не використовувати. Ще один виняток: матові плашки кейсу `/work/portfolio-site` (`bg-surface/60 backdrop-blur-md`), там же рамка `border-6 border-accent` і `lg:text-justify lg:hyphens-auto`.
 - Готові компоненти використовувати замість нових. Бракує елемента: перелічити, чого бракує, і спитати мене.
 - Кожен інтерактивний елемент має стани default, hover, focus і disabled; поле форми ще й помилку.
 - Вимкнена кнопка через `aria-disabled` з поясненням (`disabledReason`).
