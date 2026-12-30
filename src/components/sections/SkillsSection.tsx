@@ -23,7 +23,7 @@ export function SkillsSection() {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="mt-section scroll-mt-8 bg-accent text-canvas"
+      className="mt-rhythm scroll-mt-8 bg-accent text-canvas"
     >
       <div className="mx-auto flex w-full max-w-page flex-col gap-8 px-4 py-6 md:px-8 md:py-8">
         <h2

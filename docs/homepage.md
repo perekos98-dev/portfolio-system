@@ -1,7 +1,7 @@
 # Опис головної сторінки
 
 Мова сайту англійська; українська й іспанська версії з'являться пізніше. Ширини: 375, 768, 1024, 1440 px.
-Між «Навичками» й «Про мене» стоїть блок «Selected works» (`section#works`, без номера): картки двох перших опублікованих кейсів і кнопка «All works» на `/work` (див. [work.md](work.md)). Блока «Як я працюю» поки немає.
+Між «Навичками» й «Про мене» стоїть блок «Selected works» (`section#works`): мітка «02 — Selected works» у стилі мітки «About» і лише обкладинки трьох перших (за полем order) опублікованих кейсів, рамки 16:10 з `rounded-card`, без текстів і кнопки. Уся обкладинка — посилання на кейс (доступна назва — назва кейсу), зліва внизу тонка стрілка ↗ (`text-canvas`, на spikup `text-ink`; список у `WorkCards`), при наведенні й фокусі картинка збільшується, стрілка зсувається вгору-вправо. До 1024 обкладинки одна під одною, від 1024 три в ряд. Блока «Як я працюю» поки немає.
 
 Посилання на сторінці: якорі на секції головної, `/about` і `/contact` (обидві сторінки існують), `mailto` або зовнішні адреси. Посилань на неіснуючі сторінки немає.
 
@@ -36,15 +36,17 @@
 - **1024:** маніфест `text-justify`. Під ним сітка на 3 колонки: інструменти ліворуч (третина), напрямки праворуч (дві третини). Ліва колонка розтягнута на висоту списку напрямків: абзац нагорі на рівні верхньої лінії, капсули внизу (`justify-between`). Під останнім рядком (Mobile Design) з lg є нижня лінія `border-b border-canvas`, нижній край капсул лежить на ній. На 375 і 768 нижньої лінії немає.
 - **1440:** як на 1024.
 
-**Відступ від першого екрана:** `mt-section` на всіх ширинах. Візуально до кнопки «Contact Me» ще додається нижній відступ першого екрана (`pb-4`, з 768 `pb-8`) у `HeroSection`; він лишається, щоб кнопка не стояла впритул до краю першого екрана. Окремого компактного відступу для 375 у системі немає.
+**Відступ від першого екрана:** `mt-rhythm` (64px) на всіх ширинах. Візуально до кнопки «Contact Me» ще додається нижній відступ першого екрана (`pb-4`, з 768 `pb-8`) у `HeroSection`; він лишається, щоб кнопка не стояла впритул до краю першого екрана.
+
+**Ритм секцій:** між «Skills», «Selected works», «About» і «Contact» `mt-rhythm` (64px), від 1024 `lg:mt-rhythm-wide` (112px).
 
 **Компоненти:** немає, розмітка на токенах.
 
 ## 4. Про мене — `about`
 
-**Зміст:** біла секція без смуги (щоб не було двох акцентних смуг поспіль), `mt-section scroll-mt-8`, контент у `max-w-page`, `px-4 md:px-8`, одна колонка (`flex-col gap-6`). Фото й факти (Directions, Experience, Status) тут більше немає: вони на сторінці `/about` (фото `src/assets/about-portrait.jpg` лежить у проєкті й використовується там).
+**Зміст:** біла секція без смуги (щоб не було двох акцентних смуг поспіль), `mt-rhythm scroll-mt-8 lg:mt-rhythm-wide`, контент у `max-w-page`, `px-4 md:px-8`, одна колонка (`flex-col gap-6`). Фото й факти (Directions, Experience, Status) тут більше немає: вони на сторінці `/about` (фото `src/assets/about-portrait.jpg` лежить у проєкті й використовується там).
 
-1. `h2` «02 — About»: `text-caption`, великими літерами, `text-ink-muted`, «02» у тонкій рамці `border border-ink-muted`, тире як є, слово «About» `text-accent`.
+1. `h2` «03 — About»: `text-caption`, великими літерами, `text-ink-muted`, «03» у тонкій рамці `border border-ink-muted`, тире як є, слово «About» `text-accent`.
 2. Абзац `text-body text-ink` (з lg `text-lead`) у блоці `max-w-content`, вирівнювання зліва: «I'm a Web & Mobile UI/UX designer. I design websites and mobile apps with a logical structure, so people can find what they are looking for. I came to design from visual merchandising and worked at a design agency.»
 3. Під абзацом `Button` `outline` «More about me» як посилання на `/about` (`href`, `next/link`), у ряду з абзацом (`flex`, з lg `lg:flex-row lg:items-end lg:gap-8`: кнопка праворуч від абзацу, низ кнопки на рівні низу останнього рядка; до lg кнопка під абзацом, `flex-col gap-6`). Після тексту декоративна стрілка → (`aria-hidden`), при наведенні зсувається на `translate-x-2` (`motion-safe:transition-transform`, `motion-safe:group-hover:`, кнопка має клас `group`).
 
@@ -55,13 +57,13 @@
 
 ## 5. Форма заявки — `contact`
 
-**Зміст:** `section#contact` (`mt-section scroll-mt-8`), усередині `max-w-page`, `px-4 md:px-8`. Зовнішня панель: `bg-canvas border-4 border-accent rounded-card relative overflow-hidden p-6 md:p-8`, вміст по центру по горизонталі й вертикалі (`flex items-center justify-center`). На ній ілюстрація й одна скляна плашка.
+**Зміст:** `section#contact` (`mt-rhythm scroll-mt-8 lg:mt-rhythm-wide`), усередині `max-w-page`, `px-4 md:px-8`. Зовнішня панель: `bg-canvas border-4 border-accent rounded-card relative overflow-hidden p-6 md:p-8`, вміст по центру по горизонталі й вертикалі (`flex items-center justify-center`). На ній ілюстрація й одна скляна плашка.
 
 Ілюстрація: повна фігура з першого екрана без обрізання (`hero-orbits.png`, власне прозоре поле навколо, тому краї м'які й градієнта не потрібно), декоративна (`alt=""`, `aria-hidden`), по центру панелі, вписана за висотою панелі з вільним полем (`object-contain`, `inset-6 md:inset-8`), лежить під плашкою. З 768; на 375 прихована.
 
 Скло: одна плашка по центру, `max-w-content`, `bg-canvas/60 backdrop-blur-md rounded-card p-6`, без обводки, шаром вище ілюстрації. Текст на ній `text-ink` (`ink-muted` на розмитій фігурі читається гірше).
 
-Зверху вниз у плашці: `h2` «03 — Contact» (`text-caption`, великими літерами, «03» у тонкій рамці `border border-ink`), заголовок «Looking for a designer?» (`text-heading font-normal`), підзаголовок «Tell me about your project, freelance task or vacancy.», форма (`ContactForm` без власної карточки). Усередині форми: контейнер `role="status"` (є завжди), зведення помилок, форма (`noValidate`): Name (`autocomplete="name"`), Email (`type="email"`, `autocomplete="email"`), Message (багаторядкове, підказка «Up to 1000 characters»), кнопка «Send Request» (`primary`). Поля — `FormField` на `surface` з межею `line`. Праворуч від кнопки на одному рівні (flex-wrap, `items-center`, `justify-between`: кнопка зліва, блок притиснутий до правого краю форми, тож його правий край збігається з правим краєм поля Message, а текст у блоці вирівняний по лівому краю; на 375 блок переноситься під кнопку і стоїть по лівому краю) два рядки `text-caption text-ink`: «Prefer email?» з `TextLink` (`mailto`, не зовнішнє) на perekos98@gmail.com і «I reply within one working day.», без лінії над ними.
+Зверху вниз у плашці: `h2` «04 — Contact» (`text-caption`, великими літерами, «04» у тонкій рамці `border border-ink`), заголовок «Looking for a designer?» (`text-heading font-normal`), підзаголовок «Tell me about your project, freelance task or vacancy.», форма (`ContactForm` без власної карточки). Усередині форми: контейнер `role="status"` (є завжди), зведення помилок, форма (`noValidate`): Name (`autocomplete="name"`), Email (`type="email"`, `autocomplete="email"`), Message (багаторядкове, підказка «Up to 1000 characters»), кнопка «Send Request» (`primary`). Поля — `FormField` на `surface` з межею `line`. Праворуч від кнопки на одному рівні (flex-wrap, `items-center`, `justify-between`: кнопка зліва, блок притиснутий до правого краю форми, тож його правий край збігається з правим краєм поля Message, а текст у блоці вирівняний по лівому краю; на 375 блок переноситься під кнопку і стоїть по лівому краю) два рядки `text-caption text-ink`: «Prefer email?» з `TextLink` (`mailto`, не зовнішнє) на perekos98@gmail.com і «I reply within one working day.», без лінії над ними.
 
 **Під формою:** у плашці після `ContactForm`, у самій секції (не в компоненті форми, тож на `/contact` цього немає), окремий рядок на всю ширину форми, відокремлений від неї тонкою лінією зверху (`border-t border-line pt-6`): текст `text-body text-ink` «Other ways to get in touch» ліворуч і `Button` `outline` «Contact page» на `/contact` (`next/link`) праворуч, з декоративною стрілкою → (`aria-hidden`, як у «More about me»: при наведенні зсувається на `translate-x-2`, `motion-safe:transition-transform`, `motion-safe:group-hover:`, кнопка має клас `group`; скрінрідер читає лише «Contact page») (з 768 `md:flex-row md:items-center md:justify-between`). На 375 текст і кнопка одне під одним (`flex-col gap-3`, по лівому краю). Висота кнопки не менша за 44px (розмір `md`).
 

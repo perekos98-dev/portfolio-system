@@ -145,6 +145,8 @@
   /* Page layout: for pages only, not for components */
   --container-page: 1280px; /* max-w-page */
   --spacing-section: 160px; /* py-section, gap-section, ... */
+  --spacing-rhythm: 64px; /* mt-rhythm: between the home page sections below lg: */
+  --spacing-rhythm-wide: 112px; /* lg:mt-rhythm-wide: the same from lg: */
   --spacing-section-compact: 80px; /* mt-section-compact: tighter section spacing, /about */
   --container-figure: 42%; /* w-figure: width of the hero figure box */
   --container-lead: 28rem; /* max-w-lead: width of the lead paragraph */

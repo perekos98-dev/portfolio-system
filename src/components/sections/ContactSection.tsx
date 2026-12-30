@@ -17,7 +17,7 @@ import { ContactForm } from "./ContactForm";
 // The picture is decorative (alt="", aria-hidden, hidden on 375) and fits the panel by height.
 export function ContactSection() {
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="mt-section scroll-mt-8">
+    <section id="contact" aria-labelledby="contact-heading" className="mt-rhythm scroll-mt-8 lg:mt-rhythm-wide">
       <div className="mx-auto w-full max-w-page px-4 md:px-8">
         <div className="relative flex items-center justify-center overflow-hidden rounded-card border-4 border-accent bg-canvas p-6 md:p-8">
           <div
@@ -33,11 +33,11 @@ export function ContactSection() {
             <div className="flex flex-col gap-3">
               <h2
                 id="contact-heading"
-                aria-label="03 Contact"
+                aria-label="04 Contact"
                 data-reveal="title"
                 className="flex items-center gap-2 text-caption font-normal uppercase text-ink"
               >
-                <RevealMark className="border border-ink px-2">03</RevealMark>
+                <RevealMark className="border border-ink px-2">04</RevealMark>
                 <RevealMark>—</RevealMark>
                 <RiseWords scroll text="Contact" />
               </h2>

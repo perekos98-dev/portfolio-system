@@ -8,15 +8,15 @@ import { Button } from "@/components/Button";
 // - 1024+: the button stands to the right of the paragraph, level with the bottom of its last line.
 export function AboutSection() {
   return (
-    <section id="about" aria-labelledby="about-heading" className="mt-section scroll-mt-8">
+    <section id="about" aria-labelledby="about-heading" className="mt-rhythm scroll-mt-8 lg:mt-rhythm-wide">
       <div className="mx-auto flex w-full max-w-page flex-col gap-6 px-4 md:px-8">
         <h2
           id="about-heading"
-          aria-label="02 About"
+          aria-label="03 About"
           data-reveal="title"
           className="flex items-center gap-2 text-caption font-normal uppercase text-ink-muted"
         >
-          <RevealMark className="border border-ink-muted px-2">02</RevealMark>
+          <RevealMark className="border border-ink-muted px-2">03</RevealMark>
           <RevealMark>—</RevealMark>
           <span className="text-accent">
             <RiseWords scroll text="About" />
