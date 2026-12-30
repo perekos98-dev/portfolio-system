@@ -23,7 +23,7 @@
 
 Нижня частина:
 - Ліворуч: логотип «.perekos T.» (веде на `/#top`, без `tracking-logo`) і під ним «© 2026 Taisiia Perekos» (`text-caption text-canvas`); логотип `text-canvas`, hover `accent-soft`, фокус `outline-canvas`.
-- Праворуч дві групи з малим заголовком (`text-caption`, великі літери, `text-canvas`; ієрархія лише розміром і регістром): Navigate (`nav aria-label="Footer"`): Skills → `/#skills`, About → `/about`, Contact → `/contact`; Contact: Email (`mailto:perekos98@gmail.com`, звичайне), Behance https://www.behance.net/81eaad19 і LinkedIn https://www.linkedin.com/in/taya-perekos/ (зовнішні: стрілка ↗, нова вкладка). Усі посилання `TextLink inverse` заввишки понад 24 px.
+- Праворуч дві групи з малим заголовком (`text-caption`, великі літери, `text-canvas`; ієрархія лише розміром і регістром): Navigate (`nav aria-label="Footer"`): Skills → `/#skills`, About → `/about`, Contact → `/contact`; Contact: Email (`mailto:perekos98@gmail.com`, звичайне), Behance https://www.behance.net/81eaad19 і LinkedIn https://www.linkedin.com/in/taya-perekos/ (зовнішні: тонка SVG-стрілка, нова вкладка). Усі посилання `TextLink inverse` заввишки понад 24 px.
 - У кінці правої частини «Back to top ↑» → `#top`: піднімає поточну сторінку, а не веде на головну.
 
 - **375:** одна колонка: мітки, логотип із роком, групи одна під одною, «Back to top».

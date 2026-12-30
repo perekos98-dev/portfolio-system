@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import orbits from "@/assets/hero-orbits.png";
+import { ArrowUpRight } from "./ArrowUpRight";
 import { CopyEmailButton } from "./CopyEmailButton";
 
 const EMAIL = "perekos98@gmail.com";
@@ -34,12 +35,7 @@ function ChannelLink({
       className={`${linkTile} ${className}`}
     >
       <span className="text-caption text-ink-muted group-hover:text-canvas">{label}</span>
-      <span
-        aria-hidden="true"
-        className="absolute right-4 top-4 flex size-8 items-center justify-center rounded-control border border-current md:right-6 md:top-6"
-      >
-        ↗
-      </span>
+      <ArrowUpRight className="absolute right-4 top-4 size-7 md:right-6 md:top-6" />
       <span className="flex flex-col">
         <span className="text-lead font-semibold">{name}</span>
         <span className="text-caption text-ink-muted group-hover:text-canvas">{caption}</span>

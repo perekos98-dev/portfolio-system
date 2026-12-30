@@ -3,11 +3,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { ArrowUpRight } from "@/components/sections/ArrowUpRight";
+
 type TextLinkProps = {
   /** Адреса: сторінка сайту (`/about`), якір (`#about`), `mailto:` або зовнішня адреса. */
   href: string;
   children: ReactNode;
-  /** Зовнішнє посилання: нова вкладка, стрілка ↗ і підказка для скрінрідера. */
+  /** Зовнішнє посилання: нова вкладка, тонка стрілка (`ArrowUpRight`) і підказка для скрінрідера. */
   external?: boolean;
   /** Вимкнене: `aria-disabled`, без hover, клік нічого не робить. */
   disabled?: boolean;
@@ -45,7 +47,7 @@ export function TextLink({
       {children}
       {external && (
         <>
-          <span aria-hidden="true"> ↗</span>
+          <ArrowUpRight className="ml-2 size-6 align-text-bottom" />
           <span className="sr-only"> (opens in a new tab)</span>
         </>
       )}
